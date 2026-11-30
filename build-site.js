@@ -527,7 +527,7 @@ ${FONT_HEAD}
 ${THEME_INIT}
 ${NAV_MOBILE_CRITICAL}
 <style>${SITE_CSS}</style>
-<script src="/assets/js/main.js?v=9" defer></script>
+<script src="/assets/js/main.js?v=10" defer></script>
 ${(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []).map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`).join("\n")}`;
 }
 
@@ -551,6 +551,7 @@ function header(active) {
         <div><p class="dd-h">Our products</p>
           <a href="/products/evolvora-campus/"><span class="di">${svg("cap")}</span><span><strong>Evolvora Campus</strong><span>All-in-one school management system</span></span></a>
           <a href="${SILAAI_PATH}"><span class="di">${svg("scissors")}</span><span><strong>SilaaiMarkaz</strong><span>Tailoring marketplace in Lahore</span></span></a>
+          <a href="${PRIME_PATH}"><span class="di">${svg("mobile")}</span><span><strong>Prime Cell</strong><span>ERP for phone importers &amp; wholesalers</span></span></a>
           <a href="/products/"><span class="di">${svg("rocket")}</span><span><strong>All products</strong><span>See what's live &amp; coming next</span></span></a>
         </div>
         <div><p class="dd-h">Campus solutions</p>
@@ -592,6 +593,7 @@ function footer() {
       <li><a href="/products/evolvora-campus/#features">Campus features</a></li>
       <li><a href="${PRICING_PATH}">Campus pricing</a></li>
       <li><a href="${SILAAI_PATH}">SilaaiMarkaz</a></li>
+      <li><a href="${PRIME_PATH}">Prime Cell</a></li>
       <li><a href="/products/">All products</a></li>
     </ul></div>
     <div><p class="footer-h">Solutions</p><ul>
@@ -733,6 +735,10 @@ const T = {
   sewing:      ["Sewing","https://en.wikipedia.org/wiki/Sewing"],
   shalwar:     ["Shalwar kameez","https://en.wikipedia.org/wiki/Shalwar_kameez"],
   lahore:      ["Lahore","https://en.wikipedia.org/wiki/Lahore"],
+  // Prime Cell
+  inventory:   ["Inventory management software","https://en.wikipedia.org/wiki/Inventory_management_software"],
+  imei:        ["International Mobile Equipment Identity","https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"],
+  wholesale:   ["Wholesaling","https://en.wikipedia.org/wiki/Wholesaling"],
   // Guides
   gateway:     ["Payment gateway","https://en.wikipedia.org/wiki/Payment_gateway"],
   raast:       ["Raast","https://en.wikipedia.org/wiki/Raast"],
@@ -743,6 +749,7 @@ const T = {
 const topic = (k) => {
   if (k === "campus") return { "@id": CAMPUS_SW_ID };
   if (k === "silaai") return { "@id": SILAAI_SW_ID };
+  if (k === "prime") return { "@id": PRIME_SW_ID };
   if (k === "org") return { "@id": ORG_ID };
   const [name, sameAs] = T[k];
   const node = { "@type":"Thing","@id":SITE+"/#topic-"+k,"name":name };
@@ -755,11 +762,12 @@ const topic = (k) => {
    This is what encodes the chain from software company through Evolvora Campus
    down to attendance, fees, payroll, admissions, parents and teachers. */
 const PAGE_TOPICS = {
-  "/":                                  { about:["softwareDev","sis"], mentions:["campus","silaai","customSw","webApp","mobileApp","saas","ux","cloud","devops","eduSoftware","sis","marketplace"] },
+  "/":                                  { about:["softwareDev","sis"], mentions:["campus","silaai","prime","customSw","webApp","mobileApp","saas","ux","cloud","devops","eduSoftware","sis","marketplace"] },
   "/about/":                            { about:["softwareDev"], mentions:["campus","silaai","softwareInd","customSw","saas","marketplace"] },
   "/services/":                         { about:["softwareDev"], mentions:["customSw","webApp","mobileApp","saas","ux","cloud","devops","campus"] },
   "/contact/":                          { about:[],              mentions:["campus","eduSoftware","sis"] },
-  "/products/":                         { about:["softwareDev"], mentions:["campus","silaai","eduSoftware","sis","edtech","lms","marketplace","mobileApp"] },
+  "/products/":                         { about:["softwareDev"], mentions:["campus","silaai","prime","eduSoftware","sis","edtech","lms","marketplace","mobileApp"] },
+  "/products/prime-cell/":              { about:["erp","inventory"], mentions:["imei","wholesale","mobileApp","webApp","saas"] },
   "/products/silaaimarkaz/":            { about:["marketplace","tailor"], mentions:["bespoke","sewing","shalwar","lahore","mobileApp","webApp"] },
   "/products/evolvora-campus/pricing/": { about:["sis"],         mentions:["campus","eduSoftware","tuition","school"] },
   "/school-management-system/":         { about:["sis","eduSoftware"], mentions:["attendance","grading","tuition","payroll","admissions","parent","teacher","school","timetable"] },
@@ -856,6 +864,50 @@ const SILAAI_DARZI = "https://app.silaaimarkaz.com/auth/darzi/signup";   // Darz
 const SILAAI_LOGIN = "https://app.silaaimarkaz.com/auth/login";          // customer entry: "Find a Darzi"
 const SILAAI_LOGO = SITE + "/assets/img/silaaimarkaz/silaaimarkaz-logo.png";   // 480x480
 const SILAAI_OG = SITE + "/assets/img/silaaimarkaz/silaaimarkaz-og.png";       // 1200x630
+
+/* Prime Cell: ERP for mobile phone importers and wholesalers. Like the others,
+   its entity @ids hang off our product page. There is no public URL for the
+   app itself (the only server is a testing one), so the software node has no
+   "url" of its own beyond this page, and no downloadUrl, offers or rating. */
+const PRIME_PATH = "/products/prime-cell/";
+const PRIME_URL = SITE + PRIME_PATH;
+const PRIME_SW_ID = PRIME_URL + "#software";
+const PRIME_OG = SITE + "/assets/img/prime-cell/prime-cell-og.png";   // 1200x630 (placeholder until a real card is made)
+const PRIME_FEATURES = [
+  "A barcode for every phone, with IMEI, model, colour, grade, cost and full history",
+  "Landed cost per phone: purchase price plus a share of freight and customs, and profit per phone",
+  "Phones sent to partner shops on credit, with credit limits, balances and statements",
+  "Partner shop portal: partners confirm shipments by scanning, sell phones and see their stock and what they owe",
+  "Shipments, repairs, write-offs, cash register and day close",
+  "Reports: what to buy, slow stock, partner health, supplier and profit reports",
+  "Scanning with a barcode scanner or the phone camera",
+  "Multi-currency (AED, USD, PKR, INR and more) with exchange rates, and times shown in each user's own time zone",
+  "Multi-tenant, with a platform admin, business owners, staff and partner logins, an audit log, backups and role-based access",
+  "Works on desktop and phone",
+];
+const primeLD = {
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "@id":PRIME_SW_ID,
+  "name":"Prime Cell",
+  "alternateName":["Prime Cell ERP","Prime Cell mobile phone ERP"],
+  "url":PRIME_URL,
+  "mainEntityOfPage":{ "@id":PRIME_URL+"#webpage" },
+  "description":"Prime Cell is an ERP for mobile phone importers and wholesalers. It tracks every phone by barcode and IMEI, works out landed cost and profit per phone, and manages credit, shipments and statements for partner shops.",
+  "applicationCategory":"BusinessApplication",
+  "applicationSubCategory":"ERP for mobile phone importers and wholesalers",
+  "operatingSystem":"Web",
+  "browserRequirements":"Requires a modern web browser with JavaScript enabled.",
+  "creator":{ "@id":ORG_ID },
+  "publisher":{ "@id":ORG_ID },
+  "provider":{ "@id":ORG_ID },
+  "audience":{ "@type":"Audience",
+    "audienceType":"Mobile phone importers, wholesalers, franchise networks and multi-shop owners buying in the US and Dubai and selling in Pakistan, India and the region" },
+  "keywords":"mobile phone inventory software, IMEI tracking software, mobile wholesale ERP, phone shop ERP Dubai, phone shop ERP Pakistan, partner credit management",
+  "about":[ topic("erp"), topic("inventory"), topic("imei") ],
+  "featureList":PRIME_FEATURES,
+  "image":{ "@type":"ImageObject","url":PRIME_OG,"contentUrl":PRIME_OG,"width":1200,"height":630,"caption":"Prime Cell, ERP for mobile phone importers and wholesalers" },
+};
 
 /* Where the company is based: city only (remote team, no public office). One
    constant so the structured data can never drift from the visible pages. */
@@ -964,6 +1016,7 @@ const orgLD = { "@context":"https://schema.org","@type":"Organization",
          catalogue cannot contradict the published pricing. */
       { "@type":"Offer","itemOffered":{ "@id":CAMPUS_SW_ID } },
       { "@type":"Offer","itemOffered":{ "@id":SILAAI_SW_ID } },
+      { "@type":"Offer","itemOffered":{ "@id":PRIME_SW_ID } },
     ] },
   "contactPoint":[
     { "@type":"ContactPoint","contactType":"sales",
@@ -1305,7 +1358,7 @@ pages.push({
 <section class="strip"><div class="container"><p>What makes us different: <strong>assign us the work, take that long vacation, and we handle it all.</strong></p></div></section>
 
 <section class="section section-alt"><div class="container">
-  <div class="section-head reveal"><span class="kicker">Our products</span><h2>Software we build and run ourselves</h2><p>Evolvora Campus runs day-to-day school life for Pakistani schools. SilaaiMarkaz connects people in Lahore with local Darzis.</p></div>
+  <div class="section-head reveal"><span class="kicker">Our products</span><h2>Software we build and run ourselves</h2><p>Evolvora Campus runs day-to-day school life for Pakistani schools. Prime Cell runs stock and partner credit for phone importers. SilaaiMarkaz connects people in Lahore with local Darzis.</p></div>
   <div class="feature-row reveal">
     <div class="feature-media tilt-3d" data-tilt-3d tabindex="0" role="img" aria-label="Evolvora Campus dashboard preview: press or drag for 3D view">${shot("homepage_evolvoracampus.png","Evolvora Campus","Evolvora Campus school management system dashboard: student and staff totals, attendance trend, fee submission breakdown and new admissions")}</div>
     <div class="feature-text"><span class="tag tag-blue">Flagship product · Live</span>
@@ -1317,6 +1370,19 @@ pages.push({
         <li>Web app today, with a mobile app on the roadmap</li>
       </ul>
       <div class="feature-actions"><a href="/products/evolvora-campus/" class="btn btn-primary">Explore Evolvora Campus ${svg("arrow")}</a><a href="/products/" class="btn btn-ghost">All products</a></div>
+    </div>
+  </div>
+  <div class="feature-row reveal">
+    <div class="feature-media">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell ERP dashboard for a mobile phone importer: stock, partner balances and profit at a glance")}</div>
+    <div class="feature-text"><span class="tag tag-cyan">ERP for phone importers</span>
+      <h3>Prime Cell</h3>
+      <p style="color:var(--muted);font-size:16px;margin-bottom:18px">An ERP for businesses that buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. Every phone gets a barcode, and every partner's credit stays in view.</p>
+      <ul class="ticks">
+        <li>IMEI, cost and <strong>full history for every phone</strong></li>
+        <li>Landed cost and profit per phone</li>
+        <li>Partner shops on credit, with limits, balances and statements</li>
+      </ul>
+      <div class="feature-actions"><a href="${PRIME_PATH}" class="btn btn-primary">Explore Prime Cell ${svg("arrow")}</a><a href="/contact/?product=prime-cell" class="btn btn-ghost">Book a demo</a></div>
     </div>
   </div>
   <div class="feature-row reverse reveal">
@@ -1402,9 +1468,10 @@ ${ctaBlock("See Evolvora Campus with your own school","Book a free walkthrough w
        shown as "Coming soon" on the page, so they are not asserted as offerings. */
     pageMainEntityNode:{ "@type":"ItemList","@id":SITE+"/products/#list","itemListElement":[
       { "@type":"ListItem","position":1,"item":{ "@id":CAMPUS_SW_ID } },
-      { "@type":"ListItem","position":2,"item":{ "@id":SILAAI_SW_ID } } ] },
+      { "@type":"ListItem","position":2,"item":{ "@id":SILAAI_SW_ID } },
+      { "@type":"ListItem","position":3,"item":{ "@id":PRIME_SW_ID } } ] },
     title:"Our Products: Software We Build & Run | Evolvora",
-    desc:"Products built by Evolvora, the software house: Evolvora Campus, a school management system, and SilaaiMarkaz, a tailoring marketplace in Lahore.",
+    desc:"Products built by Evolvora: Evolvora Campus for schools, Prime Cell, an ERP for mobile phone importers, and SilaaiMarkaz, a tailoring marketplace in Lahore.",
     jsonld:[cb.jsonld],
     body:`
 <section class="section" style="padding-top:52px"><div class="container">
@@ -1412,10 +1479,11 @@ ${ctaBlock("See Evolvora Campus with your own school","Book a free walkthrough w
   <div class="section-head reveal" style="margin-bottom:44px"><span class="kicker">Our products</span><h1>Software we've built &amp; run ourselves</h1><p>Evolvora isn't only a services company; we design and operate our own products. Here's what we've shipped, and what's coming next.</p></div>
   <div class="section-head reveal"><h2>Products built and run by Evolvora</h2></div>
 </div>
-<div class="coverflow" data-coverflow data-set-count="4" aria-label="Our products">
+<div class="coverflow" data-coverflow data-set-count="5" aria-label="Our products">
   <div class="coverflow-track">
     <article class="coverflow-card card flagship"><span class="badge-live">Live</span><span class="card-ic">${svg("cap")}</span><h3>Evolvora Campus</h3><p>The complete school management system: admissions, attendance, marks, fee collection, teacher payroll and instant parent communication, in one place.</p><a href="/products/evolvora-campus/" class="card-link">Explore Evolvora Campus ${svg("arrow")}</a></article>
     <article class="coverflow-card card flagship"><span class="badge-live">Live</span><span class="card-ic">${svg("scissors")}</span><h3>SilaaiMarkaz</h3><p>A tailoring marketplace for Lahore: compare Darzis, save your measurements, agree the price upfront, then visit the shop when the work is ready.</p><a href="${SILAAI_PATH}" class="card-link">Explore SilaaiMarkaz ${svg("arrow")}</a></article>
+    <article class="coverflow-card card flagship"><span class="badge-live">Live</span><span class="card-ic">${svg("mobile")}</span><h3>Prime Cell</h3><p>An ERP for mobile phone importers and wholesalers: a barcode and IMEI for every phone, landed cost and profit per phone, and credit, shipments and statements for partner shops.</p><a href="${PRIME_PATH}" class="card-link">Explore Prime Cell ${svg("arrow")}</a></article>
     <article class="coverflow-card card soon"><span class="badge-soon">Coming soon</span><span class="card-ic">${svg("book")}</span><h3>Evolvora Learn</h3><p>Assignments, learning resources and online classes: a learning platform that plugs straight into Evolvora Campus.</p></article>
     <article class="coverflow-card card soon"><span class="badge-soon">Coming soon</span><span class="card-ic">${svg("chart")}</span><h3>Evolvora Insights</h3><p>School analytics and reporting that turn attendance, results and fee data into decisions you can act on.</p></article>
   </div>
@@ -1529,6 +1597,124 @@ pages.push({ url:"/products/evolvora-campus/", skipWrite:true });
   });
 }
 
+/* ---- PRIME CELL (product) ----
+   ERP for mobile phone importers and wholesalers. Every claim on this page
+   comes from the product brief; do not add features, numbers or hosting
+   details that are not in it. The app itself is not linked: the only server
+   is a testing one, so every call to action leads to the contact form. */
+{
+  const cb = crumb([["Home","/"],["Products","/products/"],["Prime Cell",PRIME_PATH]]);
+  const DEMO = "/contact/?product=prime-cell";
+  const faq = faqBlock([
+    {q:"Does Prime Cell track IMEI numbers?",a:"Yes. Every phone gets its own barcode, and Prime Cell records its IMEI, model, colour, grade and cost, along with its full history from purchase to sale."},
+    {q:"Can partner shops log in?",a:"Yes. Partner shops get their own logins and a partner portal. In it they confirm shipments by scanning, sell phones, and see their stock and what they owe. Business owners create the partner logins, along with staff logins."},
+    {q:"Which currencies does it support?",a:"AED, USD, PKR, INR and more, with exchange rates. Every user also sees times in their own time zone, which helps when you buy in one country and sell in another."},
+    {q:"Does Prime Cell work on a mobile phone?",a:"Yes. It works on desktop and on phones, and you can scan barcodes with a barcode scanner or with the phone camera."},
+    {q:"Can Prime Cell be customised for my business?",a:"Prime Cell is built by Evolvora, a software house that also builds custom software. Tell us how your business runs, and we will say what fits as it is and what we would need to change."},
+    {q:"Where is Prime Cell hosted?",a:"Prime Cell is a web application, so you use it in a browser on a desktop or a phone. Backups are part of the platform. We agree the hosting setup with each business, so ask us on a demo call and we will explain it for your case."},
+  ]);
+  const feat = (ic, tone, h, items) => `<div class="card reveal"><span class="card-ic">${svg(ic)}</span><h3>${h}</h3><ul class="ticks sm">${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
+  const prob = (ic, h, p) => `<article class="benefit reveal"><span class="benefit-ic ic-amber">${svg(ic)}</span><h3>${h}</h3><p>${p}</p></article>`;
+  const who = (ic, tone, h, p) => `<article class="benefit reveal"><span class="benefit-ic ${tone}">${svg(ic)}</span><h3>${h}</h3><p>${p}</p></article>`;
+  const SZ = "(max-width: 800px) calc(100vw - 48px), 560px";
+  const fig = (img, cap, alt) => `<figure class="shot-fig reveal">${shot(img, "Prime Cell", alt, false, SZ)}<figcaption>${cap}</figcaption></figure>`;
+  pages.push({
+    file:"products/prime-cell/index.html", active:"products", url:PRIME_PATH,
+    pageAbout:PRIME_SW_ID,
+    og:PRIME_OG,
+    pageImage:{ "@type":"ImageObject","url":PRIME_OG,"contentUrl":PRIME_OG,"width":1200,"height":630 },
+    title:"Prime Cell: Mobile Phone Inventory & IMEI ERP | Evolvora",
+    desc:"Mobile phone inventory and IMEI tracking software for importers who buy in the US and Dubai and sell to partner shops in Pakistan and India.",
+    jsonld:[cb.jsonld, faq.jsonld, primeLD],
+    body:`
+<section class="section" style="padding-top:48px;padding-bottom:40px"><div class="container">
+  ${cb.html}
+  <div class="hero-inner" style="gap:48px">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="dot"></span> Our product · Prime Cell</span>
+      <h1>ERP for Mobile Phone <span class="grad-text">Importers and Wholesalers</span></h1>
+      <p class="lead"><strong>Prime Cell</strong> tracks every phone by barcode and IMEI, works out its landed cost and profit, and keeps your partner shops' credit under control.</p>
+      <div class="hero-cta"><a href="${DEMO}" class="btn btn-primary btn-lg">Book a demo</a><a href="#features" class="btn btn-ghost btn-lg">See features</a></div>
+    </div>
+    <div class="hero-shot reveal">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer",true)}</div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head reveal"><span class="kicker">The problem</span><h2>Phones, partners and payments, scattered across paper, Excel and WhatsApp</h2><p>If you buy phones abroad and sell them on to partner shops, the details live in too many places. Prime Cell puts them in one system.</p></div>
+  <div class="cards">
+    <article class="card reveal"><span class="card-ic">${svg("mobile")}</span><h3>Phones</h3><p>Stock sits in paper registers and Excel sheets. Which IMEI is where, and what did it really cost you?</p></article>
+    <article class="card reveal"><span class="card-ic">${svg("handshake")}</span><h3>Partners</h3><p>Shipments and balances are agreed over WhatsApp, so it is hard to say who holds which phones and how much credit they have left.</p></article>
+    <article class="card reveal"><span class="card-ic">${svg("fee")}</span><h3>Payments</h3><p>Who owes what is pieced together from notes and chats, and profit is a guess until someone has the time to add it up.</p></article>
+  </div>
+</div></section>
+
+<section class="section section-alt" id="features"><div class="container">
+  <div class="section-head reveal"><span class="kicker">Features</span><h2>Everything a phone importer needs, in one ERP</h2><p>Mobile phone inventory software with IMEI tracking at its core, plus the credit, shipping and reporting that wholesale needs.</p></div>
+  <div class="cards">
+    ${feat("mobile","","Inventory &amp; IMEI",["Every phone gets its own barcode","Tracks IMEI, model, colour, grade and cost","Full history for every phone","Landed cost: purchase price plus a share of freight and customs","Profit per phone"])}
+    ${feat("fee","","Partner credit",["Send phones to partner shops on credit","Credit limits for each partner","Balances and statements","Partner shop portal: partners sell phones and see their stock and what they owe"])}
+    ${feat("rocket","","Shipments &amp; scanning",["Track shipments","Partners confirm shipments by scanning","Scan with a barcode scanner or the phone camera"])}
+    ${feat("gear","","Repairs &amp; write-offs",["Send phones to repair shops and track the repairs","Record write-offs"])}
+    ${feat("chart","","Cash &amp; reports",["Cash register and day close","Reports on what to buy and slow stock","Partner health, supplier and profit reports"])}
+    ${feat("globe","","Multi-currency &amp; multi-tenant",["AED, USD, PKR, INR and more, with exchange rates","Every user sees times in their own time zone","A platform admin creates businesses and owner logins; owners create staff and partner logins","Role-based access, an audit log and backups"])}
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head reveal"><span class="kicker">How it works</span><h2>From purchase to payment in four steps</h2><p>Built for businesses that buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region.</p></div>
+  <div class="steps">
+    <div class="step reveal"><span class="step-num">1</span><h3>Buy</h3><p>Record the purchase. Freight and customs are shared across the phones, so each one has a landed cost.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step reveal"><span class="step-num">2</span><h3>Barcode</h3><p>Every phone gets its own barcode, with its IMEI, model, colour, grade and cost.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step reveal"><span class="step-num">3</span><h3>Send to partner</h3><p>Ship phones to a partner shop on credit, within their credit limit. The partner confirms by scanning.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step reveal"><span class="step-num">4</span><h3>Partner sells &amp; pays</h3><p>The partner sells the phones and sees what they owe. You see balances, statements and profit.</p></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="container">
+  <div class="section-head reveal"><span class="kicker">Screenshots</span><h2>A look inside Prime Cell</h2></div>
+  <div class="shot-grid">
+    ${fig("prime-cell/prime-cell-dashboard.jpg","The dashboard","Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer")}
+    ${fig("prime-cell/prime-cell-phones.jpg","The phones list","Prime Cell phones list: each phone with its IMEI, model, colour, grade, cost and status")}
+    ${fig("prime-cell/prime-cell-send-to-partner.jpg","Sending phones to a partner","Prime Cell send-to-partner screen: choosing phones to ship to a partner shop on credit")}
+    ${fig("prime-cell/prime-cell-phone-details.jpg","One phone's details and history","Prime Cell phone details: barcode, IMEI, landed cost, profit and the phone's full history")}
+  </div>
+</div></section>
+
+${/* TODO (Sheharyar): add a real client quote or video here. Do not publish until it is real.
+   Shows nothing on the live page until you remove the comment markers.
+<section class="section"><div class="container"><div class="section-head reveal"><span class="kicker">Customers</span><h2>What our customers say</h2></div>
+  <figure class="prose reveal">
+    <blockquote>TODO: client quote, or an embedded video</blockquote>
+    <figcaption>TODO: Name, Business, City</figcaption>
+  </figure>
+</div></section>
+*/""}
+
+<section class="section"><div class="container">
+  <div class="section-head reveal"><span class="kicker">Who it's for</span><h2>Built for phone importers, wholesalers and shop networks</h2></div>
+  <div class="benefit-grid">
+    ${who("globe","ic-blue","Importers","Buy phones in the US and Dubai and want to know the landed cost and profit of each one.")}
+    ${who("fee","ic-green","Wholesalers","Sell to partner shops on credit and need limits, balances and statements.")}
+    ${who("handshake","ic-purple","Franchise networks","Partner shops confirm shipments, sell phones and see what they owe, each through their own login.")}
+    ${who("shop","ic-cyan","Multi-shop owners","Give staff and partners their own logins, with role-based access and an audit log.")}
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="container"><div class="section-head reveal"><span class="kicker">FAQ</span><h2>Prime Cell: common questions</h2></div>${faq.html}</div></section>
+
+<section class="cta"><div class="cta-glow"></div><div class="container"><div class="cta-inner reveal">
+  <h2>Want this for your business? Talk to us.</h2><p>Tell us how you buy, ship and sell phones, and we will show you Prime Cell with your own setup. Need something different? <a href="/services/">Evolvora also builds custom software</a>.</p>
+  <div class="cta-actions">
+    <a href="${DEMO}" class="btn btn-primary btn-lg">Book a demo</a>
+    <a href="mailto:${EMAIL}?subject=Prime%20Cell%20Enquiry" class="btn btn-ghost btn-lg">${EMAIL}</a>
+  </div></div></div></section>`
+  });
+}
+
 /* ---- PRICING ---- */
 {
   const cb = crumb([["Home","/"],["Products","/products/"],["Evolvora Campus",CAMPUS_PATH],["Pricing",PRICING_PATH]]);
@@ -1579,16 +1765,23 @@ ${ctaBlock("Standard or Enterprise? We'll help you choose","Tell us how many stu
     body:`
 <section class="section" style="padding-top:52px"><div class="container">
   ${cb.html}
-  <div class="section-head reveal" style="margin-bottom:40px"><span class="kicker">Contact</span><h1>Let's get your school set up</h1><p>Book a free demo, ask about pricing, or tell us what you need. Call us on <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a> or use the form, and we usually reply within one business day. Building something other than a school system? Tell us about your project here too.</p></div>
+  <div class="section-head reveal" style="margin-bottom:40px"><span class="kicker">Contact</span><h1>Let's get you set up</h1><p>Book a free demo, ask about pricing, or tell us what you need. Call us on <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a> or use the form, and we usually reply within one business day. Building something other than a school system? Tell us about your project here too.</p></div>
   <div class="contact-wrap">
     <form class="reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact/?sent=1">
       <input type="hidden" name="form-name" value="contact">
       <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
       <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" required placeholder="e.g. Memona Khan"></div>
-      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@school.edu"></div>
-      <div class="field"><label for="school">School / organisation</label><input id="school" name="school" type="text" placeholder="e.g. The Educators"></div>
-      <div class="field"><label for="students">Approx. number of students</label><input id="students" name="students" type="text" placeholder="e.g. 400"></div>
-      <div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" required placeholder="Tell us a little about your school and what you're looking for…"></textarea></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+      <div class="field"><label for="interest">Interested in</label><select id="interest" name="interest">
+        <option value="School management" selected>School management</option>
+        <option value="Prime Cell ERP">Prime Cell ERP</option>
+        <option value="Custom software">Custom software</option>
+        <option value="Website">Website</option>
+        <option value="Other">Other</option>
+      </select></div>
+      <div class="field"><label for="school">Business / organisation</label><input id="school" name="school" type="text" placeholder="e.g. The Educators, or your company"></div>
+      <div class="field" data-school-field><label for="students">Approx. number of students (optional)</label><input id="students" name="students" type="text" placeholder="e.g. 400"></div>
+      <div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" required placeholder="Tell us a little about your business and what you're looking for…"></textarea></div>
       <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Send message</button>
       <p style="color:var(--faint);font-size:12.5px;margin-top:12px;text-align:center">Prefer email? Write to <a href="mailto:${EMAIL}" style="color:var(--sky)">${EMAIL}</a>. See our <a href="/privacy/" style="color:var(--sky)">privacy policy</a>.</p>
     </form>
@@ -1912,10 +2105,11 @@ ${ctaBlock("Let's build something great","Tell us about your project and we'll g
 <section class="section about-products"><div class="container">
   <div class="section-head reveal"><span class="kicker">Our products</span><h2>Software we've built ourselves</h2><p>The clearest proof of how we work is what we ship under our own name.</p></div>
 </div>
-<div class="coverflow" data-coverflow data-set-count="4" aria-label="Our products">
+<div class="coverflow" data-coverflow data-set-count="5" aria-label="Our products">
   <div class="coverflow-track">
     <article class="coverflow-card card flagship"><span class="badge-live">Live</span><span class="card-ic">${svg("cap")}</span><h3>Evolvora Campus</h3><p>All-in-one school management system for fees, attendance, payroll and parent communication.</p><a href="/products/evolvora-campus/" class="card-link">Explore ${svg("arrow")}</a></article>
     <article class="coverflow-card card flagship"><span class="badge-live">Live</span><span class="card-ic">${svg("scissors")}</span><h3>SilaaiMarkaz</h3><p>A tailoring marketplace in Lahore that connects customers with rated local Darzis.</p><a href="${SILAAI_PATH}" class="card-link">Explore ${svg("arrow")}</a></article>
+    <article class="coverflow-card card flagship"><span class="badge-live">Live</span><span class="card-ic">${svg("mobile")}</span><h3>Prime Cell</h3><p>An ERP for mobile phone importers and wholesalers: IMEI tracking, landed cost, and credit for partner shops.</p><a href="${PRIME_PATH}" class="card-link">Explore ${svg("arrow")}</a></article>
     <article class="coverflow-card card soon"><span class="badge-soon">Coming soon</span><span class="card-ic">${svg("book")}</span><h3>Evolvora Learn</h3><p>A learning platform for assignments, resources and online classes.</p></article>
     <article class="coverflow-card card soon"><span class="badge-soon">Coming soon</span><span class="card-ic">${svg("chart")}</span><h3>Evolvora Insights</h3><p>Analytics that turn everyday data into clear decisions.</p></article>
   </div>
@@ -3231,7 +3425,7 @@ fs.writeFileSync(path.join(ROOT, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY, "utf8");
    it; some AI assistants read it. Generated so prices and pages never drift. */
 fs.writeFileSync(path.join(ROOT, "llms.txt"), `# Evolvora Technologies
 
-> Evolvora Technologies is a software company in Lahore, Pakistan. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, and builds custom web, mobile and cloud software for clients. Evolvora Campus is not related to evolCampus (Evolmind).
+> Evolvora Technologies is a software company in Lahore, Pakistan. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, makes Prime Cell, an ERP for mobile phone importers and wholesalers, and builds custom web, mobile and cloud software for clients. Evolvora Campus is not related to evolCampus (Evolmind).
 
 Contact: ${EMAIL} · ${PHONE_DISPLAY} · ${ADDRESS_TEXT}. Founder: ${FOUNDER}.
 
@@ -3254,6 +3448,7 @@ Contact: ${EMAIL} · ${PHONE_DISPLAY} · ${ADDRESS_TEXT}. Founder: ${FOUNDER}.
 - [Software development services](${SITE}/services/)
 - [Products](${SITE}/products/)
 - [SilaaiMarkaz](${SILAAI_URL})
+- [Prime Cell](${PRIME_URL}): ERP for mobile phone importers and wholesalers who buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. A barcode and IMEI for every phone, landed cost and profit per phone, partner credit with limits and statements, a partner shop portal, shipments, repairs, cash register and reports, multi-currency, multi-tenant.
 - [About](${SITE}/about/)
 - [Contact](${SITE}/contact/)
 

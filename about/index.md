@@ -58,6 +58,14 @@ A tailoring marketplace in Lahore that connects customers with rated local Darzi
 
 [Explore](https://evolvoratech.com/products/silaaimarkaz/)
 
+Live
+
+### Prime Cell
+
+An ERP for mobile phone importers and wholesalers: IMEI tracking, landed cost, and credit for partner shops.
+
+[Explore](https://evolvoratech.com/products/prime-cell/)
+
 Coming soon
 
 ### Evolvora Learn

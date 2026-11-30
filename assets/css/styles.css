@@ -803,6 +803,10 @@ section{scroll-margin-top:90px}
 .step{flex:1;min-width:240px;max-width:340px;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:32px 26px;text-align:center}
 .step-num{width:50px;height:50px;border-radius:50%;background:var(--grad);color:#fff;font-family:'Space Grotesk','Space Grotesk Fallback';font-weight:700;font-size:21px;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 10px 24px -8px rgba(59,130,246,.6)}
 .step h3{font-size:18px;margin-bottom:9px}.step p{color:var(--muted);font-size:14.5px}
+.shot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.shot-fig{margin:0}
+.shot-fig figcaption{margin-top:12px;text-align:center;color:var(--muted);font-size:14.5px}
+@media (max-width:800px){.shot-grid{grid-template-columns:1fr}}
 .step-arrow{display:flex;align-items:center;font-size:28px;color:var(--sky);opacity:.7}
 
 /* ============ HERO PANEL (what we build) ============ */

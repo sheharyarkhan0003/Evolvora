@@ -30,7 +30,7 @@ Our products
 
 ## Software we build and run ourselves
 
-Evolvora Campus runs day-to-day school life for Pakistani schools. SilaaiMarkaz connects people in Lahore with local Darzis.
+Evolvora Campus runs day-to-day school life for Pakistani schools. Prime Cell runs stock and partner credit for phone importers. SilaaiMarkaz connects people in Lahore with local Darzis.
 
 _Evolvora Campus_
 
@@ -47,6 +47,22 @@ An all-in-one school management system for attendance, marks, fee collection, te
 -   Web app today, with a mobile app on the roadmap
 
 [Explore Evolvora Campus](https://evolvoratech.com/products/evolvora-campus/) [All products](https://evolvoratech.com/products/)
+
+_Prime Cell_
+
+[Image: Prime Cell ERP dashboard for a mobile phone importer: stock, partner balances and profit at a glance]
+
+ERP for phone importers
+
+### Prime Cell
+
+An ERP for businesses that buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. Every phone gets a barcode, and every partner's credit stays in view.
+
+-   IMEI, cost and **full history for every phone**
+-   Landed cost and profit per phone
+-   Partner shops on credit, with limits, balances and statements
+
+[Explore Prime Cell](https://evolvoratech.com/products/prime-cell/) [Book a demo](https://evolvoratech.com/contact/?product=prime-cell)
 
 _silaaimarkaz.com_
 
@@ -256,7 +272,7 @@ Book a free walkthrough with your own classes and fee structure. Building someth
 
 # Our Products: Software We Build & Run | Evolvora
 
-> Products built by Evolvora, the software house: Evolvora Campus, a school management system, and SilaaiMarkaz, a tailoring marketplace in Lahore.
+> Products built by Evolvora: Evolvora Campus for schools, Prime Cell, an ERP for mobile phone importers, and SilaaiMarkaz, a tailoring marketplace in Lahore.
 
 Source: https://evolvoratech.com/products/
 
@@ -285,6 +301,14 @@ Live
 A tailoring marketplace for Lahore: compare Darzis, save your measurements, agree the price upfront, then visit the shop when the work is ready.
 
 [Explore SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)
+
+Live
+
+### Prime Cell
+
+An ERP for mobile phone importers and wholesalers: a barcode and IMEI for every phone, landed cost and profit per phone, and credit, shipments and statements for partner shops.
+
+[Explore Prime Cell](https://evolvoratech.com/products/prime-cell/)
 
 Coming soon
 
@@ -686,6 +710,197 @@ Order from the app, or find a Darzi on silaaimarkaz.com and continue on your pho
 
 ---
 
+# Prime Cell: Mobile Phone Inventory & IMEI ERP | Evolvora
+
+> Mobile phone inventory and IMEI tracking software for importers who buy in the US and Dubai and sell to partner shops in Pakistan and India.
+
+Source: https://evolvoratech.com/products/prime-cell/
+
+[Home](https://evolvoratech.com/)/[Products](https://evolvoratech.com/products/)/Prime Cell
+
+Our product · Prime Cell
+
+# ERP for Mobile Phone Importers and Wholesalers
+
+**Prime Cell** tracks every phone by barcode and IMEI, works out its landed cost and profit, and keeps your partner shops' credit under control.
+
+[Book a demo](https://evolvoratech.com/contact/?product=prime-cell)See features
+
+_Prime Cell_
+
+[Image: Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer]
+
+The problem
+
+## Phones, partners and payments, scattered across paper, Excel and WhatsApp
+
+If you buy phones abroad and sell them on to partner shops, the details live in too many places. Prime Cell puts them in one system.
+
+### Phones
+
+Stock sits in paper registers and Excel sheets. Which IMEI is where, and what did it really cost you?
+
+### Partners
+
+Shipments and balances are agreed over WhatsApp, so it is hard to say who holds which phones and how much credit they have left.
+
+### Payments
+
+Who owes what is pieced together from notes and chats, and profit is a guess until someone has the time to add it up.
+
+Features
+
+## Everything a phone importer needs, in one ERP
+
+Mobile phone inventory software with IMEI tracking at its core, plus the credit, shipping and reporting that wholesale needs.
+
+### Inventory & IMEI
+
+-   Every phone gets its own barcode
+-   Tracks IMEI, model, colour, grade and cost
+-   Full history for every phone
+-   Landed cost: purchase price plus a share of freight and customs
+-   Profit per phone
+
+### Partner credit
+
+-   Send phones to partner shops on credit
+-   Credit limits for each partner
+-   Balances and statements
+-   Partner shop portal: partners sell phones and see their stock and what they owe
+
+### Shipments & scanning
+
+-   Track shipments
+-   Partners confirm shipments by scanning
+-   Scan with a barcode scanner or the phone camera
+
+### Repairs & write-offs
+
+-   Send phones to repair shops and track the repairs
+-   Record write-offs
+
+### Cash & reports
+
+-   Cash register and day close
+-   Reports on what to buy and slow stock
+-   Partner health, supplier and profit reports
+
+### Multi-currency & multi-tenant
+
+-   AED, USD, PKR, INR and more, with exchange rates
+-   Every user sees times in their own time zone
+-   A platform admin creates businesses and owner logins; owners create staff and partner logins
+-   Role-based access, an audit log and backups
+
+How it works
+
+## From purchase to payment in four steps
+
+Built for businesses that buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region.
+
+1
+
+### Buy
+
+Record the purchase. Freight and customs are shared across the phones, so each one has a landed cost.
+
+→
+
+2
+
+### Barcode
+
+Every phone gets its own barcode, with its IMEI, model, colour, grade and cost.
+
+→
+
+3
+
+### Send to partner
+
+Ship phones to a partner shop on credit, within their credit limit. The partner confirms by scanning.
+
+→
+
+4
+
+### Partner sells & pays
+
+The partner sells the phones and sees what they owe. You see balances, statements and profit.
+
+Screenshots
+
+## A look inside Prime Cell
+
+_Prime Cell_
+
+[Image: Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer]
+
+The dashboard
+
+_Prime Cell_
+
+[Image: Prime Cell phones list: each phone with its IMEI, model, colour, grade, cost and status]
+
+The phones list
+
+_Prime Cell_
+
+[Image: Prime Cell send-to-partner screen: choosing phones to ship to a partner shop on credit]
+
+Sending phones to a partner
+
+_Prime Cell_
+
+[Image: Prime Cell phone details: barcode, IMEI, landed cost, profit and the phone's full history]
+
+One phone's details and history
+
+Who it's for
+
+## Built for phone importers, wholesalers and shop networks
+
+### Importers
+
+Buy phones in the US and Dubai and want to know the landed cost and profit of each one.
+
+### Wholesalers
+
+Sell to partner shops on credit and need limits, balances and statements.
+
+### Franchise networks
+
+Partner shops confirm shipments, sell phones and see what they owe, each through their own login.
+
+### Multi-shop owners
+
+Give staff and partners their own logins, with role-based access and an audit log.
+
+FAQ
+
+## Prime Cell: common questions
+
+Yes. Every phone gets its own barcode, and Prime Cell records its IMEI, model, colour, grade and cost, along with its full history from purchase to sale.
+
+Yes. Partner shops get their own logins and a partner portal. In it they confirm shipments by scanning, sell phones, and see their stock and what they owe. Business owners create the partner logins, along with staff logins.
+
+AED, USD, PKR, INR and more, with exchange rates. Every user also sees times in their own time zone, which helps when you buy in one country and sell in another.
+
+Yes. It works on desktop and on phones, and you can scan barcodes with a barcode scanner or with the phone camera.
+
+Prime Cell is built by Evolvora, a software house that also builds custom software. Tell us how your business runs, and we will say what fits as it is and what we would need to change.
+
+Prime Cell is a web application, so you use it in a browser on a desktop or a phone. Backups are part of the platform. We agree the hosting setup with each business, so ask us on a demo call and we will explain it for your case.
+
+## Want this for your business? Talk to us.
+
+Tell us how you buy, ship and sell phones, and we will show you Prime Cell with your own setup. Need something different? [Evolvora also builds custom software](https://evolvoratech.com/services/).
+
+[Book a demo](https://evolvoratech.com/contact/?product=prime-cell) [contact@evolvoratech.com](mailto:contact@evolvoratech.com?subject=Prime%20Cell%20Enquiry)
+
+---
+
 # Evolvora Campus Pricing: Plans from Rs 50 per Student
 
 > Evolvora Campus pricing in rupees or dollars: Standard at Rs 50 per student per month with a free first month, and Enterprise for multi-campus school networks.
@@ -782,7 +997,7 @@ Source: https://evolvoratech.com/contact/
 
 Contact
 
-# Let's get your school set up
+# Let's get you set up
 
 Book a free demo, ask about pricing, or tell us what you need. Call us on [+92 314 0163628](tel:+923140163628) or use the form, and we usually reply within one business day. Building something other than a school system? Tell us about your project here too.
 
@@ -1150,6 +1365,14 @@ Live
 A tailoring marketplace in Lahore that connects customers with rated local Darzis.
 
 [Explore](https://evolvoratech.com/products/silaaimarkaz/)
+
+Live
+
+### Prime Cell
+
+An ERP for mobile phone importers and wholesalers: IMEI tracking, landed cost, and credit for partner shops.
+
+[Explore](https://evolvoratech.com/products/prime-cell/)
 
 Coming soon
 
@@ -2021,7 +2244,7 @@ Source: https://evolvoratech.com/guides/software-company-lahore/
 
 # Software companies in Lahore: a 2026 list and buyer's guide
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 16 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
 
 Lahore has hundreds of software companies, from Systems Limited, founded here in 1977, to small teams that run their own products. The right **software company in Lahore** for you is one that has shipped and still runs real software for Pakistani users, can show you its payment and integration work live, quotes in rupees after a proper discovery phase, and will still be supporting you two years after launch. Below is a short list of well-known Lahore firms and what each is known for, then the checks to run before you sign with any of them.
 
@@ -2363,7 +2586,7 @@ Source: https://evolvoratech.com/guides/software-development-cost-pakistan/
 
 # Software development cost in Pakistan (2026)
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 16 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
 
 In 2026, **software development in Pakistan** typically costs Rs 150,000 to 600,000 for a business website, Rs 1.5 to 5 million for the first version of a custom web application, Rs 2 to 6 million for a mobile app on Android and iOS, and Rs 4 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
 
@@ -2555,7 +2778,7 @@ Payments guide
 
 # JazzCash and EasyPaisa integration: a guide for businesses
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 16 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
 
 To accept **JazzCash and EasyPaisa** payments, you open a merchant account with each provider, or one account with an aggregator that covers both, then connect your website or app to their payment API. The part that decides whether it works in real life is on your side: confirming every payment on your own server and reconciling it against your orders each day.
 
@@ -2724,7 +2947,7 @@ Source: https://evolvoratech.com/guides/best-school-management-software-pakistan
 
 # How to choose the best school management software in Pakistan
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 16 November 2026 · Updated 17 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 16 November 2026 · Updated 30 November 2026
 
 The **best school management software in Pakistan** is the one that fits how Pakistani schools actually run: fees paid at the bank or through JazzCash and EasyPaisa, parents reached on WhatsApp and SMS, teachers paid every month, and a price in rupees that grows with your enrolment. This guide gives you a 10-point checklist, explains how pricing works, and lists the questions to ask in every demo, so you can compare any products side by side.
 

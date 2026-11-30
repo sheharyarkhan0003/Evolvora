@@ -1,6 +1,6 @@
 # Evolvora Technologies
 
-> Evolvora Technologies is a software company in Lahore, Pakistan. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, and builds custom web, mobile and cloud software for clients. Evolvora Campus is not related to evolCampus (Evolmind).
+> Evolvora Technologies is a software company in Lahore, Pakistan. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, makes Prime Cell, an ERP for mobile phone importers and wholesalers, and builds custom web, mobile and cloud software for clients. Evolvora Campus is not related to evolCampus (Evolmind).
 
 Contact: contact@evolvoratech.com · +92 314 0163628 · Lahore, Pakistan. Founder: Sheharyar Khan.
 
@@ -23,6 +23,7 @@ Contact: contact@evolvoratech.com · +92 314 0163628 · Lahore, Pakistan. Founde
 - [Software development services](https://evolvoratech.com/services/)
 - [Products](https://evolvoratech.com/products/)
 - [SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)
+- [Prime Cell](https://evolvoratech.com/products/prime-cell/): ERP for mobile phone importers and wholesalers who buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. A barcode and IMEI for every phone, landed cost and profit per phone, partner credit with limits and statements, a partner shop portal, shipments, repairs, cash register and reports, multi-currency, multi-tenant.
 - [About](https://evolvoratech.com/about/)
 - [Contact](https://evolvoratech.com/contact/)
 

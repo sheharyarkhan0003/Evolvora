@@ -8,7 +8,7 @@ Source: https://evolvoratech.com/contact/
 
 Contact
 
-# Let's get your school set up
+# Let's get you set up
 
 Book a free demo, ask about pricing, or tell us what you need. Call us on [+92 314 0163628](tel:+923140163628) or use the form, and we usually reply within one business day. Building something other than a school system? Tell us about your project here too.
 

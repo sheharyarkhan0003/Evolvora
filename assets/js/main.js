@@ -690,6 +690,29 @@ document.querySelectorAll('[data-apply]').forEach(a => a.addEventListener('click
   if (opt) opt.selected = true;
 }));
 
+// Contact form: "Interested in" is pre-filled from ?product=prime-cell, and the
+// school-only field (number of students) shows only for School management.
+// Without JS the field stays visible and the select defaults to School management.
+(() => {
+  const select = document.getElementById('interest');
+  if (!select) return;
+  const schoolFields = document.querySelectorAll('[data-school-field]');
+  const sync = () => {
+    const show = select.value === 'School management';
+    schoolFields.forEach(f => {
+      f.hidden = !show;
+      // A hidden field is also disabled, so it is not submitted with the form.
+      f.querySelectorAll('input').forEach(i => { i.disabled = !show; });
+    });
+  };
+  const wanted = { 'prime-cell': 'Prime Cell ERP' }[new URLSearchParams(location.search).get('product')];
+  if (wanted) select.value = wanted;
+  select.addEventListener('change', sync);
+  // form.reset() after a successful send puts the select back to its default.
+  select.form.addEventListener('reset', () => setTimeout(sync, 0));
+  sync();
+})();
+
 // Snackbar: short status message pinned to the bottom of the screen.
 let snackTimer;
 function showSnackbar(message, type = 'success') {

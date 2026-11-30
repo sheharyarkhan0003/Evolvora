@@ -24,7 +24,7 @@ Our products
 
 ## Software we build and run ourselves
 
-Evolvora Campus runs day-to-day school life for Pakistani schools. SilaaiMarkaz connects people in Lahore with local Darzis.
+Evolvora Campus runs day-to-day school life for Pakistani schools. Prime Cell runs stock and partner credit for phone importers. SilaaiMarkaz connects people in Lahore with local Darzis.
 
 _Evolvora Campus_
 
@@ -41,6 +41,22 @@ An all-in-one school management system for attendance, marks, fee collection, te
 -   Web app today, with a mobile app on the roadmap
 
 [Explore Evolvora Campus](https://evolvoratech.com/products/evolvora-campus/) [All products](https://evolvoratech.com/products/)
+
+_Prime Cell_
+
+[Image: Prime Cell ERP dashboard for a mobile phone importer: stock, partner balances and profit at a glance]
+
+ERP for phone importers
+
+### Prime Cell
+
+An ERP for businesses that buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. Every phone gets a barcode, and every partner's credit stays in view.
+
+-   IMEI, cost and **full history for every phone**
+-   Landed cost and profit per phone
+-   Partner shops on credit, with limits, balances and statements
+
+[Explore Prime Cell](https://evolvoratech.com/products/prime-cell/) [Book a demo](https://evolvoratech.com/contact/?product=prime-cell)
 
 _silaaimarkaz.com_
 

@@ -1,6 +1,6 @@
 # Our Products: Software We Build & Run | Evolvora
 
-> Products built by Evolvora, the software house: Evolvora Campus, a school management system, and SilaaiMarkaz, a tailoring marketplace in Lahore.
+> Products built by Evolvora: Evolvora Campus for schools, Prime Cell, an ERP for mobile phone importers, and SilaaiMarkaz, a tailoring marketplace in Lahore.
 
 Source: https://evolvoratech.com/products/
 
@@ -29,6 +29,14 @@ Live
 A tailoring marketplace for Lahore: compare Darzis, save your measurements, agree the price upfront, then visit the shop when the work is ready.
 
 [Explore SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)
+
+Live
+
+### Prime Cell
+
+An ERP for mobile phone importers and wholesalers: a barcode and IMEI for every phone, landed cost and profit per phone, and credit, shipments and statements for partner shops.
+
+[Explore Prime Cell](https://evolvoratech.com/products/prime-cell/)
 
 Coming soon
 

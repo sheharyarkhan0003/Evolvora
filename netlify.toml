@@ -52,6 +52,12 @@
   force = true
 
 [[redirects]]
+  from = "/products/prime-cell/index.html"
+  to = "/products/prime-cell/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/products/evolvora-campus/pricing/index.html"
   to = "/products/evolvora-campus/pricing/"
   status = 301
