@@ -13,6 +13,9 @@ Contact: contact@evolvoratech.com · +92 314 0163628 · Lahore, Pakistan. Founde
 - [School ERP](https://evolvoratech.com/school-erp/)
 - [Student attendance software](https://evolvoratech.com/student-attendance-software/)
 - [School fee management software](https://evolvoratech.com/school-fee-management-software/)
+- [School fee voucher software](https://evolvoratech.com/school-fee-voucher-software/): parents upload the paid bank voucher, the office verifies it. Evolvora Campus does not generate or print vouchers.
+- [School management system, in Urdu](https://evolvoratech.com/ur/school-management-system/)
+- [School fee management software, in Urdu](https://evolvoratech.com/ur/school-fee-management-software/)
 
 ## Company
 
@@ -28,6 +31,7 @@ Contact: contact@evolvoratech.com · +92 314 0163628 · Lahore, Pakistan. Founde
 - [Software Companies in Lahore: 2026 List and Buyer's Guide](https://evolvoratech.com/guides/software-company-lahore/): well-known software companies in Lahore and what each is known for, plus what to check before hiring one: services, real products, payment gateway and multi-campus experience, timelines and PKR price bands.
 - [Software Development Cost in Pakistan (2026)](https://evolvoratech.com/guides/software-development-cost-pakistan/): what websites, web apps, mobile apps and SaaS products cost in Pakistan in 2026, what drives the price, and the running costs most quotes leave out.
 - [JazzCash and EasyPaisa Integration: A Guide for Businesses](https://evolvoratech.com/guides/jazzcash-easypaisa-integration/): how JazzCash and EasyPaisa payments are added to a website or app in Pakistan: merchant accounts, direct integration or an aggregator, callbacks, reconciliation and refunds.
+- [How to Choose the Best School Management Software in Pakistan](https://evolvoratech.com/guides/best-school-management-software-pakistan/): the 10 things the best school management software in Pakistan must do, how pricing models compare, the questions to ask in every demo, and the warning signs to walk away from.
 
 ## Plain-text versions
 

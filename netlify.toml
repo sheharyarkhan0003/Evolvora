@@ -118,6 +118,24 @@
   force = true
 
 [[redirects]]
+  from = "/school-fee-voucher-software/index.html"
+  to = "/school-fee-voucher-software/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ur/school-management-system/index.html"
+  to = "/ur/school-management-system/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ur/school-fee-management-software/index.html"
+  to = "/ur/school-fee-management-software/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/guides/software-company-lahore/index.html"
   to = "/guides/software-company-lahore/"
   status = 301
@@ -132,6 +150,12 @@
 [[redirects]]
   from = "/guides/jazzcash-easypaisa-integration/index.html"
   to = "/guides/jazzcash-easypaisa-integration/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/best-school-management-software-pakistan/index.html"
+  to = "/guides/best-school-management-software-pakistan/"
   status = 301
   force = true
 

@@ -24,7 +24,11 @@ Read the guide](https://evolvoratech.com/guides/software-development-cost-pakist
 
 How JazzCash and EasyPaisa payments are added to a website or app in Pakistan: merchant accounts, direct integration or an aggregator, callbacks, reconciliation and refunds.
 
-Read the guide](https://evolvoratech.com/guides/jazzcash-easypaisa-integration/)
+Read the guide](https://evolvoratech.com/guides/jazzcash-easypaisa-integration/)[## How to Choose the Best School Management Software in Pakistan
+
+The 10 things the best school management software in Pakistan must do, how pricing models compare, the questions to ask in every demo, and the warning signs to walk away from.
+
+Read the guide](https://evolvoratech.com/guides/best-school-management-software-pakistan/)
 
 ## Planning a software project?
 

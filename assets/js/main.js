@@ -690,6 +690,84 @@ document.querySelectorAll('[data-apply]').forEach(a => a.addEventListener('click
   if (opt) opt.selected = true;
 }));
 
+// Snackbar: short status message pinned to the bottom of the screen.
+let snackTimer;
+function showSnackbar(message, type = 'success') {
+  let bar = document.getElementById('snackbar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'snackbar';
+    bar.className = 'snackbar';
+    bar.innerHTML = '<span class="snackbar-icon" aria-hidden="true"></span><p class="snackbar-msg"></p>' +
+      '<button type="button" class="snackbar-close" aria-label="Dismiss">&times;</button>';
+    bar.querySelector('.snackbar-close').addEventListener('click', () => bar.classList.remove('show'));
+    document.body.appendChild(bar);
+  }
+  bar.dataset.type = type;
+  bar.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  bar.querySelector('.snackbar-icon').textContent = type === 'error' ? '!' : '✓';
+  bar.querySelector('.snackbar-msg').textContent = message;
+  bar.classList.remove('show');
+  void bar.offsetWidth; // restart the slide-in when a second message replaces the first
+  bar.classList.add('show');
+  clearTimeout(snackTimer);
+  snackTimer = setTimeout(() => bar.classList.remove('show'), type === 'error' ? 9000 : 6000);
+}
+
+// Netlify forms: submit in the background and confirm with a snackbar instead of
+// reloading the page. Without JS the form still posts normally and lands on
+// ?sent=1, which is handled below.
+const FORM_MESSAGES = {
+  contact: {
+    ok: "Thanks! Your message has been sent. We'll reply within one business day.",
+    fail: "Sorry, your message couldn't be sent. Please try again or email contact@evolvoratech.com."
+  },
+  careers: {
+    ok: "Application submitted! We'll be in touch if you're shortlisted, usually within a week.",
+    fail: "Sorry, your application couldn't be submitted. Please try again or email your CV to contact@evolvoratech.com."
+  }
+};
+const CV_MAX_BYTES = 8 * 1024 * 1024;
+
+document.querySelectorAll('form').forEach(form => {
+  const formName = form.querySelector('input[name="form-name"]')?.value;
+  const msgs = FORM_MESSAGES[formName];
+  if (!msgs) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const file = form.querySelector('input[type="file"]')?.files?.[0];
+    if (file && file.size > CV_MAX_BYTES) {
+      showSnackbar('Your CV is larger than 8 MB. Please attach a smaller PDF or Word file.', 'error');
+      return;
+    }
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    try {
+      const data = new FormData(form);
+      // Forms with a file upload must go as multipart; the rest as urlencoded.
+      const opts = form.enctype === 'multipart/form-data'
+        ? { method: 'POST', body: data }
+        : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() };
+      const res = await fetch(location.pathname, opts);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      showSnackbar(msgs.ok, 'success');
+    } catch (err) {
+      showSnackbar(msgs.fail, 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
+  });
+});
+
+// No-JS fallback landed on ?sent=1: confirm, then tidy the URL.
+if (new URLSearchParams(location.search).get('sent') === '1') {
+  const name = document.querySelector('form input[name="form-name"]')?.value;
+  if (FORM_MESSAGES[name]) showSnackbar(FORM_MESSAGES[name].ok, 'success');
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+
 // Footer year
 const yr = document.getElementById('year');
 if (yr) yr.textContent = new Date().getFullYear();

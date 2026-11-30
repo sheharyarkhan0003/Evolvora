@@ -14,6 +14,8 @@ Evolvora Campus is a modern **school management system** that brings admissions,
 
 [Book a free demo](https://evolvoratech.com/contact/)[Explore the platform](https://evolvoratech.com/products/evolvora-campus/)
 
+[یہ صفحہ اردو میں پڑھیں](https://evolvoratech.com/ur/school-management-system/)
+
 _Evolvora Campus_
 
 [Image: School management system dashboard in Evolvora Campus]
@@ -23,6 +25,8 @@ _Evolvora Campus_
 A **school management system** is software that replaces the scattered registers, spreadsheets and message groups a school uses day to day. Instead of tracking attendance in one place, fees in another and results somewhere else, everything lives in one connected system that admins, teachers and parents can all access.
 
 Evolvora Campus was built for real schools. Set it up once (your classes, sections, staff and students) and information flows automatically. Teachers record attendance and marks from the classroom, the office tracks fees and salaries, and parents are notified instantly on their phones.
+
+Still comparing options? Our guide to [choosing the best school management software in Pakistan](https://evolvoratech.com/guides/best-school-management-software-pakistan/) lists what to check and the questions to ask in every demo.
 
 Capabilities
 

@@ -1812,3 +1812,30 @@ main>section:first-of-type .reveal{opacity:1;transform:none;transition:none}
 .company-table td:last-child{white-space:normal}
 #about-evolvora .prose a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 .compare-table td:last-child{white-space:normal}
+
+/* Snackbar: form submit confirmations (created by main.js) */
+.snackbar{position:fixed;left:50%;bottom:24px;z-index:1000;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:14px 14px 14px 16px;border-radius:14px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-2);box-shadow:var(--shadow);transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .35s var(--ease),visibility 0s linear .35s}
+.snackbar.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.snackbar-icon{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:14px;color:#06210f;background:var(--green)}
+.snackbar[data-type="error"]{border-color:rgba(248,113,113,.55)}
+.snackbar[data-type="error"] .snackbar-icon{background:#f87171;color:#2a0707}
+.snackbar-msg{margin:0;font-size:14.5px;line-height:1.45}
+.snackbar-close{flex:none;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:8px}
+.snackbar-close:hover{color:var(--text);background:var(--glass-hover)}
+@media (max-width:600px){.snackbar{bottom:16px}}
+@media (prefers-reduced-motion:reduce){.snackbar,.snackbar.show{transition:none}}
+button[type="submit"]:disabled{opacity:.7;cursor:progress}
+
+/* Urdu pages: right-to-left content in an Urdu typeface. The Latin web fonts
+   have no Urdu glyphs, so Urdu text uses the reader's installed Urdu font. */
+.lang-ur{--ur-font:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting','Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif}
+.lang-ur,.lang-ur h1,.lang-ur h2,.lang-ur h3,.lang-ur .btn,.lang-ur .eyebrow,.lang-ur .kicker{font-family:var(--ur-font);letter-spacing:0}
+.lang-ur{line-height:2}
+.lang-ur h1,.lang-ur h2,.lang-ur h3{line-height:1.7}
+.lang-ur .kicker,.lang-ur .eyebrow{text-transform:none}
+.lang-ur .faq-q{text-align:right;font-family:var(--ur-font)}
+.lang-ur .hero-copy,.lang-ur .lead,.lang-ur .price-table th,.lang-ur .price-table td{text-align:right!important}
+.lang-ur .card-link svg,.lang-ur .btn svg{transform:scaleX(-1)}
+.lang-ur [lang="en"]{font-family:'Inter','Inter Fallback','Segoe UI',sans-serif}
+.lang-switch{margin-top:18px;font-size:15px}
+.lang-switch a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}

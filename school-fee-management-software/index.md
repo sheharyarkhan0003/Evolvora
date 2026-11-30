@@ -15,6 +15,8 @@ Evolvora Campus is powerful **school fee management software** that shows exactl
 
 [Book a free demo](https://evolvoratech.com/contact/)[Explore the platform](https://evolvoratech.com/products/evolvora-campus/)
 
+[یہ صفحہ اردو میں پڑھیں](https://evolvoratech.com/ur/school-fee-management-software/)
+
 _Evolvora Campus_
 
 [Image: Fee Records screen in Evolvora Campus listing each student's class, fee cycle, amount and Paid, Pending or Waived status]
@@ -26,6 +28,8 @@ _Evolvora Campus_
 Evolvora Campus gives your office a live, whole-school view of fees: paid, pending and under review, plus the total outstanding amount right on the dashboard. Parents see their own child's fee status in the app, and reminders go out with a tap, so collection is faster and far less stressful.
 
 Parents can also pay online through JazzCash and EasyPaisa. If you are adding wallet payments to your own system, our [JazzCash and EasyPaisa integration guide](https://evolvoratech.com/guides/jazzcash-easypaisa-integration/) explains how it works.
+
+Parents who pay at the bank upload a photo of the paid voucher from their phone, and the office confirms it in one place. See how that works on our [school fee voucher software](https://evolvoratech.com/school-fee-voucher-software/) page.
 
 _Evolvora Campus · Parent_
 
@@ -94,13 +98,13 @@ Related
 
 ## Explore related solutions
 
-[### School Management System
+[### Fee Voucher Software
+
+Learn more](https://evolvoratech.com/school-fee-voucher-software/)[### School Management System
 
 Learn more](https://evolvoratech.com/school-management-system/)[### School ERP
 
-Learn more](https://evolvoratech.com/school-erp/)[### Student Attendance Software
-
-Learn more](https://evolvoratech.com/student-attendance-software/)
+Learn more](https://evolvoratech.com/school-erp/)
 
 ## See Evolvora Campus, your school fee management software
 

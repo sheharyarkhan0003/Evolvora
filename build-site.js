@@ -487,22 +487,27 @@ const stackGrid = () =>
   `<div class="stack-grid reveal" aria-label="Technologies we use">${STACK_SKILLS.map(stackCard).join("")}</div>`;
 
 /* ---------- head ---------- */
-function head({ title, desc, url, jsonld, og, ogType, published }) {
+function head({ title, desc, url, jsonld, og, ogType, published, lang, alternates }) {
   const canonical = SITE + url;
   /* A product page can carry its own share card; everything else uses the
      company one. Both are 1200x630, so the size tags below hold for either. */
   const ogImg = og || OG;
+  /* Pages that exist in English and Urdu list both versions (hreflang), each
+     pointing at the other, with English as the default for everyone else. */
+  const hreflang = alternates ? Object.entries(alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE + u}">`).join("\n")
+    + `\n<link rel="alternate" hreflang="x-default" href="${SITE + alternates.en}">\n` : "";
   return `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${canonical}">
-${url.endsWith("/") ? `<link rel="alternate" type="text/markdown" href="${url}index.md">` : ""}
+${hreflang}${url.endsWith("/") ? `<link rel="alternate" type="text/markdown" href="${url}index.md">` : ""}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#070b16">
 <meta property="og:type" content="${ogType || "website"}">${published ? `
 <meta property="article:published_time" content="${published}">` : ""}
 <meta property="og:site_name" content="Evolvora Technologies">
+<meta property="og:locale" content="${lang === "ur" ? "ur_PK" : "en_US"}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}">
@@ -522,7 +527,7 @@ ${FONT_HEAD}
 ${THEME_INIT}
 ${NAV_MOBILE_CRITICAL}
 <style>${SITE_CSS}</style>
-<script src="/assets/js/main.js?v=8" defer></script>
+<script src="/assets/js/main.js?v=9" defer></script>
 ${(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []).map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`).join("\n")}`;
 }
 
@@ -595,6 +600,8 @@ function footer() {
       <li><a href="/school-erp/">School ERP</a></li>
       <li><a href="/student-attendance-software/">Student Attendance Software</a></li>
       <li><a href="/school-fee-management-software/">Fee Management Software</a></li>
+      <li><a href="/school-fee-voucher-software/">Fee Voucher Software</a></li>
+      <li><a href="/ur/school-management-system/" lang="ur">اسکول مینجمنٹ سسٹم (اردو)</a></li>
     </ul></div>
   </div>
   <div class="footer-tagline-bar">
@@ -609,27 +616,31 @@ function footer() {
 
 /* ---------- page shell ---------- */
 function doc(page) {
+  /* Urdu pages: the document is Urdu and the content runs right to left, but
+     the site header and footer stay in English, so they are marked as such. */
+  const ur = page.lang === "ur";
+  const en = (html) => ur ? html.replace(/^<(header|footer)\b/, '<$1 lang="en" dir="ltr"').replace('<nav class="nav-links"', '<nav lang="en" dir="ltr" class="nav-links"') : html;
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${ur ? "ur" : "en"}">
 <head>
 ${head(page)}
 </head>
 <body>
-${header(page.active)}
-<main${page.mainClass ? ` class="${page.mainClass}"` : ""}>
+${en(header(page.active))}
+<main${(page.mainClass || ur) ? ` class="${[page.mainClass, ur && "lang-ur"].filter(Boolean).join(" ")}"` : ""}${ur ? ' dir="rtl"' : ""}>
 ${page.body}
 </main>
-${footer()}
+${en(footer())}
 </body>
 </html>`;
 }
 
 /* ---------- reusable blocks ---------- */
-function ctaBlock(h, p) {
+function ctaBlock(h, p, ui) {
   return `<section class="cta"><div class="cta-glow"></div><div class="container"><div class="cta-inner reveal">
   <h2>${h}</h2><p>${p}</p>
   <div class="cta-actions">
-    <a href="/contact/" class="btn btn-primary btn-lg">Book a free demo</a>
+    <a href="/contact/" class="btn btn-primary btn-lg">${ui ? ui.demo : "Book a free demo"}</a>
     <a href="mailto:${EMAIL}?subject=Evolvora%20Campus%20Enquiry" class="btn btn-ghost btn-lg">${EMAIL}</a>
   </div></div></div></section>`;
 }
@@ -756,6 +767,10 @@ const PAGE_TOPICS = {
   "/school-erp/":                       { about:["erp","sis"],   mentions:["payroll","tuition","attendance","grading","admissions","school"] },
   "/student-attendance-software/":      { about:["attendance","sis"], mentions:["school","teacher","parent","timetable","eduSoftware"] },
   "/school-fee-management-software/":   { about:["tuition","sis"],    mentions:["school","parent","payroll","eduSoftware"] },
+  "/school-fee-voucher-software/":      { about:["tuition","sis"],    mentions:["school","parent","gateway","eduSoftware"] },
+  "/ur/school-management-system/":      { about:["sis","eduSoftware"], mentions:["attendance","grading","tuition","payroll","admissions","parent","teacher","school"] },
+  "/ur/school-fee-management-software/":{ about:["tuition","sis"],    mentions:["school","parent","payroll","eduSoftware"] },
+  "/guides/best-school-management-software-pakistan/": { about:["sis","eduSoftware"], mentions:["org","campus","attendance","tuition","payroll","parent","teacher","school","gateway"] },
   "/careers/":                          { about:[], mentions:["softwareDev","lahore"] },
   "/guides/":                           { about:["softwareDev"], mentions:["customSw","sis","lahore"] },
   "/guides/software-development-cost-pakistan/": { about:["softwareDev","customSw"], mentions:["org","webApp","mobileApp","saas","cloud","gateway","campus"] },
@@ -797,7 +812,7 @@ function pageNode(p) {
     "url": url,
     "name": p.title,
     "description": p.desc,
-    "inLanguage": "en",
+    "inLanguage": p.lang || "en",
     "isPartOf": { "@id": SITE_ID },
     "about": { "@id": p.pageAbout || ORG_ID },
     "publisher": { "@id": ORG_ID },
@@ -1921,12 +1936,24 @@ const PK_POINTS = [
 ];
 /* "School ERP" keeps its acronym when the keyword is used mid-sentence. */
 const kwInline = (kw) => kw.toLowerCase().replace(/\berp\b/, "ERP");
-function solutionPage({file,url,kw,title,desc,h1,intro,whatH,whatP,media,media2,media2b,benefits,why,faqItems,related,capsH,whyH,pkLead,ctaH}) {
-  const cb = crumb([["Home","/"],["Solutions",related.length?"/products/":"/products/"],[kw,url]]);
+/* Interface text of a solution page. Urdu pages pass UI_UR; everything else
+   uses the English defaults. */
+const UI_EN = {
+  home:"Home", solutions:"Solutions", demo:"Book a free demo", explore:"Explore the platform",
+  caps:"Capabilities", capsH:"What you get with Evolvora Campus", whyH:"Why schools pick Evolvora Campus",
+  pkH:"Built for schools in Pakistan", demoShort:"Book a demo", pricing:"See pricing",
+  faq:"FAQ", faqH:(kw) => `${kw}: common questions`, related:"Related", relatedH:"Explore related solutions",
+  more:"Learn more", ctaP:"Book a free walkthrough with your own school data and see how much time Evolvora Campus saves your team.",
+};
+function solutionPage({file,url,kw,title,desc,h1,intro,whatH,whatP,media,media2,media2b,benefits,why,faqItems,related,capsH,whyH,pkLead,ctaH,lang,ui:uiIn,pkPoints,alternates,langLink}) {
+  const ui = { ...UI_EN, ...(uiIn || {}) };
+  const cb = crumb([[ui.home,"/"],[ui.solutions,"/products/"],[kw,url]]);
   const faq = faqBlock(faqItems);
-  const relCards = related.map(([s,t,ic])=>`<a class="card reveal" href="/${s}/"><span class="card-ic">${svg(ic)}</span><h3>${t}</h3><span class="card-link">Learn more ${svg("arrow")}</span></a>`).join("");
+  const relCards = related.map(([s,t,ic])=>`<a class="card reveal" href="/${s}/"><span class="card-ic">${svg(ic)}</span><h3>${t}</h3><span class="card-link">${ui.more} ${svg("arrow")}</span></a>`).join("");
+  /* A link to the same page in the other language, for pages that have one. */
+  const switcher = langLink ? `<p class="lang-switch"><a href="${langLink.href}" hreflang="${langLink.lang}" lang="${langLink.lang}">${langLink.text}</a></p>` : "";
   return {
-    file, active:"products", url, title, desc,
+    file, active:"products", url, title, desc, lang, alternates,
     pageAbout:CAMPUS_SW_ID,
     jsonld:[cb.jsonld, faq.jsonld],
     body:`
@@ -1937,7 +1964,8 @@ function solutionPage({file,url,kw,title,desc,h1,intro,whatH,whatP,media,media2,
       <span class="eyebrow"><span class="dot"></span> ${kw}</span>
       <h1>${h1}</h1>
       <p class="lead">${intro}</p>
-      <div class="hero-cta"><a href="/contact/" class="btn btn-primary btn-lg">Book a free demo</a><a href="/products/evolvora-campus/" class="btn btn-ghost btn-lg">Explore the platform</a></div>
+      <div class="hero-cta"><a href="/contact/" class="btn btn-primary btn-lg">${ui.demo}</a><a href="/products/evolvora-campus/" class="btn btn-ghost btn-lg">${ui.explore}</a></div>
+      ${switcher}
     </div>
     <div class="hero-shot reveal">${media.phones
       ? `<div class="phone-pair">${media.phones.map(p => `<div class="phone">${picture(p.img, { alt: p.alt, eager: true, sizes: PHONE_SIZES })}</div>`).join("")}</div>`
@@ -1952,23 +1980,23 @@ function solutionPage({file,url,kw,title,desc,h1,intro,whatH,whatP,media,media2,
 </div></div></section>
 
 <section class="section section-alt"><div class="container">
-  <div class="section-head reveal"><span class="kicker">Capabilities</span><h2>${capsH || "What you get with Evolvora Campus"}</h2></div>
+  <div class="section-head reveal"><span class="kicker">${ui.caps}</span><h2>${capsH || ui.capsH}</h2></div>
   <div class="benefit-grid">${benefits.map(b=>`<article class="benefit reveal"><span class="benefit-ic ${b.c}">${svg(b.ic)}</span><h3>${b.h}</h3><p>${b.p}</p></article>`).join("")}</div>
 </div></section>
 
 <section class="section"><div class="container"><div class="prose reveal">
-  <h2>${whyH || "Why schools pick Evolvora Campus"}</h2>
+  <h2>${whyH || ui.whyH}</h2>
   <ul>${why.map(w=>`<li>${w}</li>`).join("")}</ul>
-  <h2 style="margin-top:40px">Built for schools in Pakistan</h2>
-  <ul>${(pkLead ? [pkLead, ...PK_POINTS] : PK_POINTS).map(w=>`<li>${w}</li>`).join("")}</ul>
-  <p style="margin-top:24px"><a href="/contact/" class="btn btn-primary">Book a demo ${svg("arrow")}</a> <a href="${PRICING_PATH}" class="btn btn-ghost">See pricing</a></p>
+  <h2 style="margin-top:40px">${ui.pkH}</h2>
+  <ul>${(pkLead ? [pkLead, ...(pkPoints || PK_POINTS)] : (pkPoints || PK_POINTS)).map(w=>`<li>${w}</li>`).join("")}</ul>
+  <p style="margin-top:24px"><a href="/contact/" class="btn btn-primary">${ui.demoShort} ${svg("arrow")}</a> <a href="${PRICING_PATH}" class="btn btn-ghost">${ui.pricing}</a></p>
 </div></div></section>
 
-<section class="section section-alt"><div class="container"><div class="section-head reveal"><span class="kicker">FAQ</span><h2>${kw}: common questions</h2></div>${faq.html}</div></section>
+<section class="section section-alt"><div class="container"><div class="section-head reveal"><span class="kicker">${ui.faq}</span><h2>${ui.faqH(kw)}</h2></div>${faq.html}</div></section>
 
-<section class="section"><div class="container"><div class="section-head reveal"><span class="kicker">Related</span><h2>Explore related solutions</h2></div><div class="cards">${relCards}</div></div></section>
+<section class="section"><div class="container"><div class="section-head reveal"><span class="kicker">${ui.related}</span><h2>${ui.relatedH}</h2></div><div class="cards">${relCards}</div></div></section>
 
-${ctaBlock(ctaH || `See Evolvora Campus, your ${kwInline(kw)}`,"Book a free walkthrough with your own school data and see how much time Evolvora Campus saves your team.")}`
+${ctaBlock(ctaH || `See Evolvora Campus, your ${kwInline(kw)}`, ui.ctaP, ui)}`
   };
 }
 
@@ -1982,8 +2010,11 @@ pages.push(solutionPage({
   capsH:"Everything a school management system should cover",
   whyH:"Why schools move from registers and spreadsheets to Evolvora Campus",
   whatP:["A <strong>school management system</strong> is software that replaces the scattered registers, spreadsheets and message groups a school uses day to day. Instead of tracking attendance in one place, fees in another and results somewhere else, everything lives in one connected system that admins, teachers and parents can all access.",
-    "Evolvora Campus was built for real schools. Set it up once (your classes, sections, staff and students) and information flows automatically. Teachers record attendance and marks from the classroom, the office tracks fees and salaries, and parents are notified instantly on their phones."],
+    "Evolvora Campus was built for real schools. Set it up once (your classes, sections, staff and students) and information flows automatically. Teachers record attendance and marks from the classroom, the office tracks fees and salaries, and parents are notified instantly on their phones.",
+    "Still comparing options? Our guide to <a href=\"/guides/best-school-management-software-pakistan/\">choosing the best school management software in Pakistan</a> lists what to check and the questions to ask in every demo."],
   media:{img:"homepage_evolvoracampus.png",label:"Evolvora Campus",alt:"School management system dashboard in Evolvora Campus"},
+  alternates:{ en:"/school-management-system/", ur:"/ur/school-management-system/" },
+  langLink:{ href:"/ur/school-management-system/", lang:"ur", text:"یہ صفحہ اردو میں پڑھیں" },
   benefits:[
     {c:"ic-blue",ic:"cap",h:"Student &amp; class records",p:"Every student, class and section in one searchable place. Add them individually or import a whole class from Excel."},
     {c:"ic-cyan",ic:"clock",h:"Attendance tracking",p:"Mark a full class present, late or absent in seconds, with live totals and trends."},
@@ -2117,7 +2148,10 @@ pages.push(solutionPage({
   whyH:"Why schools stop chasing fee payments by hand",
   whatP:["<strong>School fee management software</strong> handles the money side of running a school: recording fee dues, tracking payments, flagging outstanding balances and communicating reminders to parents, without stacks of spreadsheets or manual follow-up calls.",
     "Evolvora Campus gives your office a live, whole-school view of fees: paid, pending and under review, plus the total outstanding amount right on the dashboard. Parents see their own child's fee status in the app, and reminders go out with a tap, so collection is faster and far less stressful.",
-    "Parents can also pay online through JazzCash and EasyPaisa. If you are adding wallet payments to your own system, our <a href=\"/guides/jazzcash-easypaisa-integration/\">JazzCash and EasyPaisa integration guide</a> explains how it works."],
+    "Parents can also pay online through JazzCash and EasyPaisa. If you are adding wallet payments to your own system, our <a href=\"/guides/jazzcash-easypaisa-integration/\">JazzCash and EasyPaisa integration guide</a> explains how it works.",
+    "Parents who pay at the bank upload a photo of the paid voucher from their phone, and the office confirms it in one place. See how that works on our <a href=\"/school-fee-voucher-software/\">school fee voucher software</a> page."],
+  alternates:{ en:"/school-fee-management-software/", ur:"/ur/school-fee-management-software/" },
+  langLink:{ href:"/ur/school-fee-management-software/", lang:"ur", text:"یہ صفحہ اردو میں پڑھیں" },
   media:{img:"fee_records_admin.jpg",label:"Evolvora Campus",alt:"Fee Records screen in Evolvora Campus listing each student's class, fee cycle, amount and Paid, Pending or Waived status"},
   media2:{img:"parent_fee_pending.jpg",label:"Evolvora Campus · Parent",alt:"Parent dashboard in Evolvora Campus showing the September fee as Pending with an Upload voucher button",
     caption:"What the parent sees: the month's fee, its due date and status, and a button to upload the paid bank voucher."},
@@ -2141,7 +2175,153 @@ pages.push(solutionPage({
     {q:"Is fee management separate or part of the platform?",a:"It's built into Evolvora Campus alongside attendance, marks, payroll and communication, so your fee data connects to the rest of the school."},
   ],
   pkLead:"<strong>Fewer trips to the office:</strong> parents pay through JazzCash or EasyPaisa, and unpaid fees trigger reminders on WhatsApp and SMS.",
-  related:[["school-management-system","School Management System","layers"],["school-erp","School ERP","shield"],["student-attendance-software","Student Attendance Software","clock"]]
+  related:[["school-fee-voucher-software","Fee Voucher Software","upload"],["school-management-system","School Management System","layers"],["school-erp","School ERP","shield"]]
+}));
+
+/* ---- School fee voucher software ----
+   Evolvora Campus does NOT generate or print fee vouchers. What it does is the
+   step after payment: the parent uploads a photo of the paid bank voucher, the
+   office reviews it and marks the fee paid. The page targets "fee voucher"
+   searches with that real workflow and says plainly, in the FAQ, that vouchers
+   are not printed by the system. If voucher generation is ever built, update
+   the intro and that FAQ answer. */
+pages.push(solutionPage({
+  file:"school-fee-voucher-software/index.html", url:"/school-fee-voucher-software/", kw:"School Fee Voucher Software",
+  title:"School Fee Voucher Software: Upload & Verify | Evolvora",
+  desc:"Parents upload the paid bank fee voucher from their phone, and your office checks it and marks the fee paid. Built for schools in Pakistan.",
+  h1:"School fee voucher software<br><span class=\"grad-text\">for the vouchers parents pay</span>",
+  intro:"With Evolvora Campus, parents who pay at the bank <strong>upload the paid fee voucher</strong> from their phone. Your office sees every uploaded voucher in one list, checks it against the bank, and marks the fee paid, with no more collecting paper slips or matching them to a register by hand.",
+  whatH:"What does fee voucher software do?",
+  capsH:"How the voucher workflow works",
+  whyH:"Why schools stop collecting paper voucher slips",
+  whatP:["Most schools in Pakistan still collect fees through a <strong>bank fee voucher</strong> (challan): the parent pays at the bank, gets a stamped copy, and the school has to find out about it, usually when the slip is handed in days later or when the bank statement arrives. Slips get lost, payments get missed, and parents get reminders for fees they have already paid.",
+    "<strong>School fee voucher software</strong> closes that gap. In Evolvora Campus, the parent sees the month's fee and its due date in the parent app, pays at the bank as usual, then taps <strong>Upload voucher</strong> and sends a photo of the stamped copy. The fee moves to <strong>Under review</strong>, the office checks it, and marks it <strong>Paid</strong>. The parent sees the new status in their app, so nobody has to call the office to ask whether the payment arrived.",
+    "Parents who would rather not go to the bank can pay through JazzCash or EasyPaisa instead. For everything else about fees (dues, reminders and reports) see our <a href=\"/school-fee-management-software/\">school fee management software</a> page."],
+  media:{img:"parent_fee_pending.jpg",label:"Evolvora Campus · Parent",alt:"Parent dashboard in Evolvora Campus showing the September fee as Pending with an Upload voucher button"},
+  media2:{img:"fee_records_admin.jpg",label:"Evolvora Campus · Office",alt:"Fee Records screen in Evolvora Campus listing each student's class, fee cycle, amount and Paid, Pending or Waived status",
+    caption:"The office view: every student's fee for the cycle, with its amount and status (Paid, Pending or Waived), in one list."},
+  media2b:{img:"parent_switch_child.jpg",label:"Evolvora Campus · Parent",alt:"Parent dashboard with the Switch child menu open, listing three children, and a pending September fee with an Upload voucher button",
+    caption:"Parents with more than one child at the school switch between them and upload each child's voucher from the same app."},
+  benefits:[
+    {c:"ic-blue",ic:"upload",h:"Upload from the phone",p:"Parents photograph the stamped bank voucher and upload it in the parent app. No trip to the school office."},
+    {c:"ic-amber",ic:"eye",h:"Review in one place",p:"Uploaded vouchers wait as Under review, so the office checks each one against the bank before marking it paid."},
+    {c:"ic-green",ic:"fee",h:"Status parents can see",p:"Pending, Under review and Paid show in the parent app, so families know their payment has arrived."},
+    {c:"ic-purple",ic:"bell",h:"Automatic reminders",p:"Parents whose fee is still pending get reminders on a schedule you set, so you stop chasing them by phone."},
+  ],
+  why:["<strong>No lost slips:</strong> the voucher arrives as a photo the day the parent pays, not a paper slip days later.",
+    "<strong>Fewer wrong reminders:</strong> a paid fee moves out of Pending as soon as the voucher is uploaded, so you stop chasing parents who have already paid.",
+    "<strong>Less office work:</strong> review uploaded vouchers in one list instead of matching slips to a register.",
+    "<strong>One app for every child:</strong> parents with several children at the school upload each child's voucher from the same account."],
+  pkLead:"<strong>Works with your current bank vouchers:</strong> keep issuing vouchers the way you do now. Parents pay at your bank as usual, then upload the stamped copy.",
+  faqItems:[
+    {q:"What is school fee voucher software?",a:"It is software that handles fee vouchers digitally. In Evolvora Campus, parents upload a photo of the paid bank voucher from the parent app, and the office reviews it and marks the fee paid."},
+    {q:"Does Evolvora Campus print fee vouchers?",a:"No. Evolvora Campus does not generate or print fee vouchers. Schools keep issuing vouchers as they do today, through their bank's challan books or the bank's own system. Evolvora Campus takes over after payment: the parent uploads the paid voucher and the office verifies it."},
+    {q:"How does the office verify an uploaded voucher?",a:"Uploaded vouchers appear with the status Under review. The office compares the voucher with the bank deposit, then marks the fee Paid. The parent sees the new status in their app straight away."},
+    {q:"Can parents pay without going to the bank?",a:"Yes. Parents can pay school fees online through JazzCash and EasyPaisa from their phones instead of paying at the bank with a voucher."},
+    {q:"What if a parent has more than one child at the school?",a:"They switch between children in the parent app and upload a voucher for each child's fee from the same account."},
+  ],
+  ctaH:"See the fee voucher workflow in action",
+  related:[["school-fee-management-software","Fee Management Software","fee"],["school-management-system","School Management System","layers"],["school-erp","School ERP","shield"]]
+}));
+
+/* =================================================================
+   URDU PAGES (/ur/)
+   Urdu versions of the two highest-intent school pages. Same facts as the
+   English pages, written in the everyday Urdu school owners search in, with
+   English loanwords where Pakistanis use them (سافٹ ویئر، ایپ، فیس). Each
+   pair is linked with hreflang. Have a native speaker review any change.
+   ================================================================= */
+const UI_UR = {
+  home:"ہوم", solutions:"سلوشنز", demo:"مفت ڈیمو بُک کریں", explore:"پورا سسٹم دیکھیں",
+  caps:"خصوصیات", capsH:"Evolvora Campus میں آپ کو کیا ملتا ہے", whyH:"اسکول Evolvora Campus کیوں چُنتے ہیں",
+  pkH:"پاکستان کے اسکولوں کے لیے بنایا گیا", demoShort:"ڈیمو بُک کریں", pricing:"قیمتیں دیکھیں",
+  faq:"سوالات", faqH:() => "اکثر پوچھے جانے والے سوالات", related:"مزید", relatedH:"متعلقہ صفحات",
+  more:"مزید جانیں", ctaP:"اپنے اسکول کے ڈیٹا کے ساتھ مفت ڈیمو دیکھیں، اور جانیں کہ Evolvora Campus آپ کے عملے کا کتنا وقت بچاتا ہے۔",
+};
+const PK_POINTS_UR = [
+  "<strong>واٹس ایپ اور ایس ایم ایس الرٹس:</strong> فیس کی یاددہانی، حاضری اور اعلانات والدین تک انہی ایپس پر پہنچتے ہیں جو وہ پہلے سے استعمال کرتے ہیں۔",
+  "<strong>JazzCash اور EasyPaisa:</strong> والدین اپنے موبائل سے آن لائن اسکول فیس ادا کر سکتے ہیں۔",
+  `<strong>روپوں میں قیمت:</strong> ہر ایکٹو طالب علم کے ${PRICE_PKR} روپے ماہانہ، اور پہلا مہینہ مفت۔ <a href="${PRICING_PATH}">قیمتیں دیکھیں</a>۔`,
+  `<strong>لاہور سے سپورٹ:</strong> اردو یا انگریزی میں <a href="${PHONE_TEL}" dir="ltr">${PHONE_DISPLAY}</a> پر کال کریں یا <a href="mailto:${EMAIL}">${EMAIL}</a> پر ای میل کریں۔`,
+];
+
+pages.push(solutionPage({
+  lang:"ur", ui:UI_UR, pkPoints:PK_POINTS_UR,
+  alternates:{ en:"/school-management-system/", ur:"/ur/school-management-system/" },
+  langLink:{ href:"/school-management-system/", lang:"en", text:"Read this page in English" },
+  file:"ur/school-management-system/index.html", url:"/ur/school-management-system/", kw:"اسکول مینجمنٹ سسٹم",
+  title:"اسکول مینجمنٹ سسٹم پاکستان | Evolvora Campus",
+  desc:"پاکستانی اسکولوں کے لیے مکمل اسکول مینجمنٹ سسٹم: حاضری، نتائج، فیس، اساتذہ کی تنخواہ اور والدین کو واٹس ایپ اور ایس ایم ایس الرٹس، سب ایک جگہ۔",
+  h1:"ایک اسکول مینجمنٹ سسٹم <span class=\"grad-text\">جو سب کچھ سنبھالے</span>",
+  intro:"Evolvora Campus ایک جدید <strong>اسکول مینجمنٹ سسٹم</strong> ہے جو داخلے، حاضری، نتائج، فیس، اساتذہ کی تنخواہ اور والدین سے رابطہ ایک آسان پلیٹ فارم پر لے آتا ہے، تاکہ آپ کا پورا اسکول ایک ہی اسکرین سے چلے۔",
+  whatH:"اسکول مینجمنٹ سسٹم کیا ہوتا ہے؟",
+  capsH:"ایک اچھے اسکول مینجمنٹ سسٹم میں کیا ہونا چاہیے",
+  whyH:"اسکول رجسٹر اور ایکسل شیٹس چھوڑ کر Evolvora Campus پر کیوں آتے ہیں",
+  whatP:["<strong>اسکول مینجمنٹ سسٹم</strong> وہ سافٹ ویئر ہے جو اسکول کے بکھرے ہوئے رجسٹر، ایکسل شیٹس اور واٹس ایپ گروپس کی جگہ لیتا ہے۔ حاضری ایک جگہ، فیس دوسری جگہ اور نتائج کسی تیسری جگہ رکھنے کے بجائے سب کچھ ایک ہی سسٹم میں ہوتا ہے، جسے ایڈمن، اساتذہ اور والدین سب استعمال کر سکتے ہیں۔",
+    "Evolvora Campus حقیقی اسکولوں کے لیے بنایا گیا ہے۔ ایک بار اپنی کلاسیں، سیکشن، عملہ اور طلبہ شامل کریں، پھر معلومات خود بخود آگے پہنچتی ہیں۔ اساتذہ کلاس روم سے حاضری اور نمبر درج کرتے ہیں، دفتر فیس اور تنخواہیں دیکھتا ہے، اور والدین کو فوراً ان کے فون پر اطلاع مل جاتی ہے۔",
+    "ابھی مختلف سسٹمز کا موازنہ کر رہے ہیں؟ ہماری گائیڈ <a href=\"/guides/best-school-management-software-pakistan/\" lang=\"en\">Best School Management Software in Pakistan</a> (انگریزی میں) بتاتی ہے کہ کن باتوں کو پرکھنا ہے اور ہر ڈیمو میں کیا پوچھنا ہے۔"],
+  media:{img:"homepage_evolvoracampus.png",label:"Evolvora Campus",alt:"Evolvora Campus میں اسکول مینجمنٹ سسٹم کا ڈیش بورڈ"},
+  benefits:[
+    {c:"ic-blue",ic:"cap",h:"طلبہ اور کلاسوں کا ریکارڈ",p:"ہر طالب علم، کلاس اور سیکشن ایک جگہ، آسانی سے تلاش کے قابل۔ طلبہ ایک ایک کر کے شامل کریں یا پوری کلاس ایکسل سے امپورٹ کریں۔"},
+    {c:"ic-cyan",ic:"clock",h:"حاضری",p:"پوری کلاس کو چند سیکنڈ میں حاضر، لیٹ یا غیر حاضر لگائیں، ساتھ ہی لائیو ٹوٹل اور رجحان دیکھیں۔"},
+    {c:"ic-green",ic:"fee",h:"فیس مینجمنٹ",p:"ادا شدہ، باقی اور واجب الادا فیس ایک نظر میں دیکھیں، اور ایک ٹیپ میں یاددہانی بھیجیں۔"},
+    {c:"ic-amber",ic:"salary",h:"عملہ اور تنخواہ",p:"ہر استاد کی تنخواہ، الاؤنس اور ٹیکس کی معلومات محفوظ کریں، اور تنخواہ خود بخود حساب ہو جاتی ہے۔"},
+  ],
+  why:["<strong>سب کچھ ایک جگہ:</strong> حاضری، نتائج، فیس، تنخواہ اور پیغامات ایک ہی سسٹم میں، الگ الگ ٹولز کی ضرورت نہیں۔",
+    "<strong>ہر ایک کے لیے:</strong> ایڈمن، اساتذہ اور والدین کے لیے الگ اسکرینیں، کسی ٹریننگ کی ضرورت نہیں۔",
+    "<strong>موبائل پر:</strong> والدین کو فون پر فوری اطلاع ملتی ہے، اور اساتذہ کلاس روم سے کام کرتے ہیں۔",
+    "<strong>جلد شروعات:</strong> طلبہ کو ایک ساتھ امپورٹ کریں، والدین کے لاگ اِن خود بخود بن جاتے ہیں۔"],
+  faqItems:[
+    {q:"اسکول مینجمنٹ سسٹم کیا کام کرتا ہے؟",a:"یہ اسکول کے روزمرہ کام، یعنی طلبہ کا ریکارڈ، حاضری، نتائج، فیس، عملہ اور تنخواہ، اور والدین سے رابطہ، ایک پلیٹ فارم پر لے آتا ہے۔ معلومات ایک بار درج ہوتی ہیں اور خود بخود ان سب تک پہنچتی ہیں جنہیں ان کی ضرورت ہے۔"},
+    {q:"کیا Evolvora Campus چھوٹے اسکولوں کے لیے بھی ہے؟",a:"جی ہاں۔ Evolvora Campus چھوٹے اسکولوں سے لے کر کئی سیکشنز والے بڑے کیمپس تک کام کرتا ہے۔ آپ صرف ایکٹو طلبہ کی ادائیگی کرتے ہیں، اور اساتذہ اور والدین کی رسائی ہمیشہ شامل ہوتی ہے۔"},
+    {q:"کیا والدین بھی یہ سسٹم استعمال کر سکتے ہیں؟",a:"جی ہاں۔ والدین کو اپنی ایپ ملتی ہے جس میں بچے کی حاضری، نتائج، فیس اور اساتذہ نظر آتے ہیں، ساتھ ہی فوری اطلاعات بھی۔ جب آپ طلبہ شامل کرتے ہیں تو والدین کے اکاؤنٹ خود بخود بن جاتے ہیں۔"},
+    {q:"سسٹم شروع کرنے میں کتنا وقت لگتا ہے؟",a:"زیادہ تر اسکول جلد کام شروع کر دیتے ہیں۔ آپ طلبہ اور عملے کو ایکسل فائل سے ایک ساتھ امپورٹ کر سکتے ہیں، اور والدین کے اکاؤنٹ آپ کے لیے بن جاتے ہیں۔"},
+    {q:"اس کی قیمت کتنی ہے؟",a:`Standard پلان ہر ایکٹو طالب علم کے ${PRICE_PKR} روپے ماہانہ ہے، اور پہلا مہینہ مفت ہے۔ مثال کے طور پر 500 طلبہ والا اسکول تقریباً ${(Number(PRICE_PKR) * 500).toLocaleString("en-US")} روپے ماہانہ ادا کرتا ہے۔`},
+  ],
+  ctaH:"Evolvora Campus، آپ کا اسکول مینجمنٹ سسٹم",
+  related:[["ur/school-fee-management-software","اسکول فیس مینجمنٹ سافٹ ویئر","fee"],["student-attendance-software","Student Attendance Software (انگریزی)","clock"],["school-erp","School ERP (انگریزی)","shield"]]
+}));
+
+pages.push(solutionPage({
+  lang:"ur", ui:UI_UR, pkPoints:PK_POINTS_UR,
+  alternates:{ en:"/school-fee-management-software/", ur:"/ur/school-fee-management-software/" },
+  langLink:{ href:"/school-fee-management-software/", lang:"en", text:"Read this page in English" },
+  file:"ur/school-fee-management-software/index.html", url:"/ur/school-fee-management-software/", kw:"اسکول فیس مینجمنٹ سافٹ ویئر",
+  title:"اسکول فیس مینجمنٹ سافٹ ویئر | Evolvora Campus",
+  desc:"Evolvora Campus سے اسکول کی فیس سنبھالیں: کس نے فیس دی، کس کی باقی ہے، سب ایک نظر میں، اور والدین کو ایک ٹیپ میں یاددہانی بھیجیں۔",
+  h1:"اسکول فیس مینجمنٹ سافٹ ویئر<br><span class=\"grad-text\">فیس کے پیچھے بھاگنا ختم</span>",
+  intro:"Evolvora Campus ایک مکمل <strong>اسکول فیس مینجمنٹ سافٹ ویئر</strong> ہے جو صاف دکھاتا ہے کہ کس نے فیس ادا کر دی، کس کی باقی ہے اور کتنی رقم واجب الادا ہے، اور آپ ایک ٹیپ میں والدین کو فیس کی یاددہانی بھیج سکتے ہیں۔",
+  whatH:"اسکول فیس مینجمنٹ سافٹ ویئر کیا ہوتا ہے؟",
+  capsH:"Evolvora Campus میں فیس کیسے جمع ہوتی ہے",
+  whyH:"اسکول فیس کے لیے فون کالز کرنا کیوں چھوڑ دیتے ہیں",
+  whatP:["<strong>اسکول فیس مینجمنٹ سافٹ ویئر</strong> اسکول کے پیسوں کا حساب رکھتا ہے: فیس کی رقم درج کرنا، ادائیگیوں کا ریکارڈ، باقی رقم کی نشاندہی اور والدین کو یاددہانی، وہ بھی ایکسل شیٹس کے ڈھیر یا بار بار فون کالز کے بغیر۔",
+    "Evolvora Campus آپ کے دفتر کو پورے اسکول کی فیس کی لائیو تصویر دیتا ہے: ادا شدہ، باقی اور زیرِ جائزہ، ساتھ ہی کُل واجب الادا رقم ڈیش بورڈ پر۔ والدین اپنی ایپ میں اپنے بچے کی فیس دیکھتے ہیں، اور یاددہانی ایک ٹیپ میں چلی جاتی ہے، اس لیے فیس جلد اور کم پریشانی سے جمع ہوتی ہے۔",
+    "والدین JazzCash اور EasyPaisa کے ذریعے آن لائن فیس بھی ادا کر سکتے ہیں۔ جو والدین بینک میں فیس جمع کرواتے ہیں، وہ ادا شدہ واؤچر کی تصویر ایپ میں اپلوڈ کر دیتے ہیں اور دفتر اسے چیک کر کے فیس کو ادا شدہ کر دیتا ہے۔ تفصیل ہمارے <a href=\"/school-fee-voucher-software/\" lang=\"en\">School Fee Voucher Software</a> صفحے (انگریزی میں) پر دیکھیں۔"],
+  media:{img:"fee_records_admin.jpg",label:"Evolvora Campus",alt:"Evolvora Campus کی فیس ریکارڈز اسکرین، جس میں ہر طالب علم کی کلاس، فیس کا مہینہ، رقم اور ادا شدہ، باقی یا معاف شدہ کی حیثیت درج ہے"},
+  media2:{img:"parent_fee_pending.jpg",label:"Evolvora Campus · والدین",alt:"Evolvora Campus میں والدین کا ڈیش بورڈ، جس میں ستمبر کی فیس باقی دکھائی گئی ہے اور واؤچر اپلوڈ کرنے کا بٹن ہے",
+    caption:"والدین کیا دیکھتے ہیں: مہینے کی فیس، آخری تاریخ اور حیثیت، اور ادا شدہ بینک واؤچر اپلوڈ کرنے کا بٹن۔"},
+  media2b:{img:"automatic-fee-reminder-settings.jpg",label:"Evolvora Campus · سیٹنگز",alt:"Evolvora Campus میں فیس کی خودکار یاددہانی کی سیٹنگز: ایپ نوٹیفکیشن یا ای میل، روزانہ، ہفتہ وار یا ماہانہ، پاکستان کے وقت کے مطابق",
+    caption:"فیس کی یاددہانی خود بخود: طریقہ، کتنی بار اور کس وقت (پاکستان کا وقت) چُنیں، اور جن والدین کی فیس باقی ہے انہیں خود یاد دہانی پہنچ جاتی ہے۔"},
+  benefits:[
+    {c:"ic-green",ic:"fee",h:"ہر فیس ایک نظر میں",p:"ادا شدہ، باقی اور زیرِ جائزہ فیس کا ٹوٹل، اور واجب الادا رقم ہوم ڈیش بورڈ پر۔"},
+    {c:"ic-cyan",ic:"bell",h:"ایک ٹیپ میں یاددہانی",p:"والدین کو فون کرنے کے بجائے سیدھی فیس کی یاددہانی بھیجیں۔"},
+    {c:"ic-blue",ic:"cap",h:"ہر طالب علم کا فیس ریکارڈ",p:"والدین کسی بھی وقت اپنی ایپ میں بچے کی فیس کی حیثیت دیکھ سکتے ہیں۔"},
+    {c:"ic-purple",ic:"chart",h:"واضح رپورٹنگ",p:"پورے اسکول میں فیس کی وصولی کی صورتحال فوری طور پر سمجھیں۔"},
+  ],
+  why:["<strong>پیچھے بھاگنا ختم:</strong> یاددہانی ایک ٹیپ میں جاتی ہے، فون کال کی ضرورت نہیں۔",
+    "<strong>مکمل وضاحت:</strong> پورے اسکول کی فیس کی صورتحال فوراً سامنے۔",
+    "<strong>والدین کے لیے شفاف:</strong> گھر والے جانتے ہیں کہ کتنی فیس باقی ہے اور کتنی ادا ہو چکی۔",
+    "<strong>سب جڑا ہوا:</strong> فیس کا ریکارڈ حاضری، نتائج اور تنخواہ کے ساتھ ایک ہی سسٹم میں۔"],
+  pkLead:"<strong>دفتر کے کم چکر:</strong> والدین JazzCash یا EasyPaisa سے فیس ادا کرتے ہیں، اور باقی فیس پر واٹس ایپ اور ایس ایم ایس سے یاددہانی جاتی ہے۔",
+  faqItems:[
+    {q:"Evolvora Campus میں فیس مینجمنٹ کیسے کام کرتی ہے؟",a:"دفتر پورے اسکول کی فیس کی لائیو صورتحال دیکھتا ہے، یعنی ادا شدہ، باقی اور زیرِ جائزہ، اور کُل واجب الادا رقم بھی۔ والدین اپنی ایپ میں بچے کی فیس دیکھتے ہیں، اور یاددہانی ایک ٹیپ میں بھیجی جا سکتی ہے۔"},
+    {q:"کیا ہم والدین کو فیس کی یاددہانی بھیج سکتے ہیں؟",a:"جی ہاں۔ فیس کی یاددہانی ایپ کے ذریعے اور واٹس ایپ اور ایس ایم ایس پر جاتی ہے، اس لیے والدین تک فوراً ان کے فون پر پہنچتی ہے۔"},
+    {q:"کیا والدین آن لائن فیس ادا کر سکتے ہیں؟",a:"جی ہاں۔ والدین JazzCash اور EasyPaisa کے ذریعے اپنے فون سے آن لائن اسکول فیس ادا کر سکتے ہیں۔"},
+    {q:"جو والدین بینک میں فیس جمع کرواتے ہیں، ان کا کیا؟",a:"وہ ادا شدہ بینک واؤچر کی تصویر پیرنٹ ایپ میں اپلوڈ کرتے ہیں۔ فیس زیرِ جائزہ ہو جاتی ہے، دفتر اسے چیک کر کے ادا شدہ کر دیتا ہے۔ Evolvora Campus خود واؤچر نہیں بناتا یا پرنٹ نہیں کرتا۔"},
+    {q:"کیا فیس مینجمنٹ الگ ہے یا پورے سسٹم کا حصہ؟",a:"یہ Evolvora Campus کا حصہ ہے، حاضری، نتائج، تنخواہ اور پیغامات کے ساتھ، اس لیے آپ کا فیس کا ڈیٹا اسکول کے باقی ریکارڈ سے جڑا رہتا ہے۔"},
+  ],
+  ctaH:"Evolvora Campus، آپ کا اسکول فیس مینجمنٹ سافٹ ویئر",
+  related:[["ur/school-management-system","اسکول مینجمنٹ سسٹم","layers"],["school-fee-voucher-software","School Fee Voucher Software (انگریزی)","upload"],["school-erp","School ERP (انگریزی)","shield"]]
 }));
 
 /* =================================================================
@@ -2164,6 +2344,10 @@ const GUIDES = [
     title:"JazzCash and EasyPaisa Integration: A Guide for Businesses",
     summary:"how JazzCash and EasyPaisa payments are added to a website or app in Pakistan: merchant accounts, direct integration or an aggregator, callbacks, reconciliation and refunds.",
     published:"2026-10-11" },
+  { url:"/guides/best-school-management-software-pakistan/",
+    title:"How to Choose the Best School Management Software in Pakistan",
+    summary:"the 10 things the best school management software in Pakistan must do, how pricing models compare, the questions to ask in every demo, and the warning signs to walk away from.",
+    published:"2026-11-16" },
 ];
 const guideAt = (url) => GUIDES.find(g => g.url === url);
 
@@ -2669,6 +2853,150 @@ ${articleCta("Need JazzCash or EasyPaisa in your app?","We build payment integra
   });
 }
 
+/* ---- GUIDE: best school management software in Pakistan ----
+   Supports /school-management-system/ by taking the "which one is best"
+   research intent. A buyer's checklist, deliberately without naming or rating
+   other products: claims about competitors' features and prices go stale and
+   could be wrong. Evolvora Campus appears as a worked example, with the
+   conflict of interest stated up front. Only list Campus capabilities the
+   product pages already state. */
+const SMS_CHECKS = [
+  ["Fee collection that matches how parents pay","Most fees are still paid at a bank against a voucher, and more parents now pay by JazzCash or EasyPaisa.","Ask to see a fee paid at the bank and one paid by wallet, start to finish, and how the office confirms each."],
+  ["Parent alerts on WhatsApp and SMS","Parents read WhatsApp and SMS. A notice that only appears inside an app is often never seen.","Ask what happens when a child is marked absent, and who pays for each message."],
+  ["Prices in rupees, per student","A price in dollars moves with the exchange rate. A per-student price grows and shrinks with your enrolment.","Ask for the full monthly cost for your number of students, including messages and setup."],
+  ["Attendance that takes seconds","If marking a class takes longer than a paper register, teachers stop using it.","Have a teacher mark a 30-student class on a phone during the demo."],
+  ["Teacher payroll","Salaries, allowances and deductions are the other big monthly job in the office.","Ask to see one teacher's salary calculated from their pay settings."],
+  ["Separate views for admin, teachers and parents","Each person should see only what they need: a teacher their classes, a parent their own children.","Log in as a teacher and as a parent, not only as the admin."],
+  ["Bulk import from Excel","Typing in hundreds of students by hand delays the launch by weeks.","Ask them to import a sample of your real student list during the demo."],
+  ["Multi-campus support","Growing schools add branches. Moving systems later is painful.","Ask how a second campus is added and what head office sees."],
+  ["Support in Urdu, in your hours","Staff need help in the language they think in, during school hours.","Call the support number before you sign and see who answers."],
+  ["Your data stays yours","You must be able to leave with your records if the product stops suiting you.","Ask for an export of all your data in a common format, and get it in writing."],
+];
+{
+  const g = guideAt("/guides/best-school-management-software-pakistan/");
+  const cb = crumb([["Home","/"],["Guides","/guides/"],["Best school management software in Pakistan",g.url]]);
+  const faq = faqBlock([
+    {q:"What is the best school management software in Pakistan?",a:"The best one is the one that fits how your school collects fees, talks to parents and pays teachers. For most Pakistani schools that means bank-voucher and JazzCash or EasyPaisa fee payments, parent alerts on WhatsApp and SMS, a price in rupees per student, and support in Urdu. Shortlist two or three products that do all of these and compare them in a demo with your own data."},
+    {q:"How much does school management software cost in Pakistan?",a:`Most modern systems charge a monthly fee per active student; older systems often charge a one-time licence plus yearly maintenance. As an example, Evolvora Campus costs Rs ${PRICE_PKR} per active student per month, so a 500-student school pays about Rs ${(Number(PRICE_PKR) * 500).toLocaleString("en-US")} a month. Always ask what is extra: SMS and WhatsApp messages, setup, training and data import.`},
+    {q:"Is free school management software good enough?",a:"Free software can work for a very small school, but check three things: who you call when it breaks, whether your data can be exported, and how the provider makes money. If the answer to the last one is unclear, your data or your parents' attention may be the product."},
+    {q:"Should a school build its own software?",a:"Rarely. Custom software usually costs millions of rupees to build and more each year to maintain, while an existing product can be running within days. Build only if your school works in a way no product supports."},
+    {q:"How long does it take to switch to a school management system?",a:"With an Excel import of students and staff, a school can usually start within a week or two. The longer part is habit: plan a short training session for teachers and the office, and start with attendance and fees before adding everything else."},
+  ]);
+  const toc = [
+    ["checklist","10 things the best school management software must do"],
+    ["pricing","How pricing works, and what it really costs"],
+    ["demo","Questions to ask in every demo"],
+    ["red-flags","Warning signs to walk away from"],
+    ["switching","How to switch without disrupting the school"],
+    ["example","How Evolvora Campus measures up"],
+  ];
+  const h2 = (id) => `<h2 id="${id}">${toc.find(t => t[0] === id)[1]}</h2>`;
+  pages.push({
+    file:"guides/best-school-management-software-pakistan/index.html", active:"guides", url:g.url,
+    mainClass:"article-page", ogType:"article", published:g.published,
+    title:"Best School Management Software in Pakistan: 2026 Guide",
+    desc:"How to choose the best school management software in Pakistan: 10 must-have features, real pricing in rupees, questions for every demo, and red flags.",
+    jsonld:[cb.jsonld, faq.jsonld, articleSchema(g,
+      "A buyer's checklist for choosing school management software in Pakistan: the features that matter for Pakistani schools, how pricing works, what to ask in a demo and the warning signs to avoid.",
+      ["sis","eduSoftware"], ["org","campus","attendance","tuition","payroll","parent","teacher","school","gateway"])],
+    body:`
+<section class="section" style="padding-top:48px;padding-bottom:24px"><div class="container"><div class="prose article">
+  ${cb.html}
+  <span class="kicker">2026 buyer's guide</span>
+  <h1>How to choose the best school management software in Pakistan</h1>
+  ${articleMeta(g)}
+  <p class="article-lead">The <strong>best school management software in Pakistan</strong> is the one that fits how Pakistani schools actually run: fees paid at the bank or through JazzCash and EasyPaisa, parents reached on WhatsApp and SMS, teachers paid every month, and a price in rupees that grows with your enrolment. This guide gives you a 10-point checklist, explains how pricing works, and lists the questions to ask in every demo, so you can compare any products side by side.</p>
+  <p><em>A note on bias: we make <a href="${CAMPUS_PATH}">Evolvora Campus</a>, a school management system. The checklist below applies to any product, ours included, and we have kept our own product to one clearly marked section at the end.</em></p>
+  <div class="takeaways">
+    <p class="takeaways-h">In short</p>
+    <ul>
+      <li>Judge software on <strong>fees, parent messages and attendance</strong> first. That is where a school spends its time.</li>
+      <li>Prefer a <strong>monthly price per student in rupees</strong>, and ask what is extra (messages, setup, training).</li>
+      <li>Run every demo with <strong>your own data</strong> and log in as a teacher and a parent, not just the admin.</li>
+      <li>Get a <strong>data export</strong> promise in writing before you sign.</li>
+    </ul>
+  </div>
+  <nav class="toc" aria-label="Contents"><p class="takeaways-h">Contents</p><ol>${toc.map(([id,t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
+</div></div></section>
+
+<section class="section" style="padding-top:8px"><div class="container"><div class="prose article">
+  ${h2("checklist")}
+  <p>A <a href="/school-management-system/">school management system</a> replaces the registers, spreadsheets and WhatsApp groups a school runs on. Feature lists all look alike, so test each product against what a Pakistani school does every day.</p>
+  <div class="table-wrap"><table class="price-table compare-table">
+    <thead><tr><th scope="col">What to check</th><th scope="col">Why it matters</th><th scope="col">How to test it in a demo</th></tr></thead>
+    <tbody>${SMS_CHECKS.map(([c,w,t],i) => `<tr><th scope="row">${i + 1}. ${c}</th><td data-label="Why it matters">${w}</td><td data-label="How to test it">${t}</td></tr>`).join("")}</tbody>
+  </table></div>
+  <p>The first three matter most. A system that is excellent at timetables but cannot show which fees are unpaid will not save the office any time. For more on the money side, see what good <a href="/school-fee-management-software/">school fee management software</a> and <a href="/school-fee-voucher-software/">fee voucher handling</a> look like.</p>
+
+  ${h2("pricing")}
+  <p>You will meet three pricing models in Pakistan:</p>
+  <ul>
+    <li><strong>Monthly, per active student:</strong> the usual model for modern, online systems. The cost follows your enrolment, updates are included, and there is no large payment up front. Check whether "active" means currently enrolled, so students who have left stop costing you.</li>
+    <li><strong>One-time licence plus yearly maintenance:</strong> common with older, installed software. The first payment is large, and the yearly maintenance fee often decides whether you get updates and support at all.</li>
+    <li><strong>Custom-built software:</strong> a software house builds a system just for you. It fits exactly, but costs millions of rupees and needs paid maintenance every year. Our <a href="/guides/software-development-cost-pakistan/">software development cost guide</a> has typical prices.</li>
+  </ul>
+  <p>Whatever the model, ask for the <strong>total monthly cost for your number of students</strong>, in writing, including:</p>
+  <ul>
+    <li>SMS and WhatsApp messages, which are usually charged per message;</li>
+    <li>setup, data import and training;</li>
+    <li>extra campuses or extra modules (payroll, exams, transport);</li>
+    <li>online payment fees, which JazzCash, EasyPaisa and banks set per transaction.</li>
+  </ul>
+
+  ${h2("demo")}
+  <ol>
+    <li><strong>"Can you import our student list now?"</strong> Bring a real Excel file with a few classes in it.</li>
+    <li><strong>"Show me a fee paid at the bank, from voucher to paid."</strong> Then the same for a JazzCash or EasyPaisa payment.</li>
+    <li><strong>"What does a parent see when their child is absent?"</strong> Ask to see the actual WhatsApp or SMS message.</li>
+    <li><strong>"Let a teacher mark attendance."</strong> Hand the phone to one of your teachers, not the salesperson.</li>
+    <li><strong>"How is a teacher's salary calculated?"</strong> Use one real teacher's pay and allowances.</li>
+    <li><strong>"Who do we call when something goes wrong, and in which language?"</strong></li>
+    <li><strong>"How do we get all our data out if we leave?"</strong></li>
+    <li><strong>"What will we pay in total each month, and what is not included?"</strong></li>
+  </ol>
+
+  ${h2("red-flags")}
+  <ul>
+    <li><strong>No price until after the demo</strong>, or a price that changes depending on who asks.</li>
+    <li><strong>A demo only on the vendor's sample data.</strong> If they will not try your data, assume it is hard to import.</li>
+    <li><strong>No parent view</strong>, or parents who must call the school to learn their child's fee status.</li>
+    <li><strong>Prices fixed in dollars</strong> with no rupee option.</li>
+    <li><strong>A long contract with no trial</strong> and no way to export your data.</li>
+    <li><strong>Support only by email</strong>, or only in English, or only outside school hours.</li>
+  </ul>
+
+  ${h2("switching")}
+  <ol>
+    <li><strong>Start between terms</strong> if you can, so teachers learn the system before the busiest weeks.</li>
+    <li><strong>Import students, classes and staff from Excel</strong> rather than typing them in.</li>
+    <li><strong>Go live with attendance and fees first.</strong> Add exams, payroll and the rest once those are settled.</li>
+    <li><strong>Tell parents in advance</strong> on WhatsApp, and explain how they will log in.</li>
+    <li><strong>Run the old register alongside for two weeks</strong>, then stop.</li>
+  </ol>
+
+  ${h2("example")}
+  <p>For transparency, here is how our own product, <a href="${CAMPUS_PATH}">Evolvora Campus</a>, answers the checklist above. Judge it the same way you judge any other.</p>
+  <ul>
+    <li><strong>Fees:</strong> a live view of paid, pending and outstanding fees; parents pay through JazzCash and EasyPaisa or upload the paid bank voucher for the office to verify. Fee reminders go out automatically.</li>
+    <li><strong>Parent alerts:</strong> attendance, marks, fee reminders and announcements reach parents in the parent app and on WhatsApp and SMS.</li>
+    <li><strong>Price:</strong> Rs ${PRICE_PKR} per active student per month, with the first month free and teacher and parent access included. <a href="${PRICING_PATH}">See pricing</a>.</li>
+    <li><strong>Attendance:</strong> teachers mark a class present, late or absent in seconds from their phone. <a href="/student-attendance-software/">How attendance works</a>.</li>
+    <li><strong>Payroll:</strong> salaries calculate from each teacher's stored pay, allowances and tax status. <a href="/school-erp/">See the school ERP features</a>.</li>
+    <li><strong>Roles:</strong> separate views for admins, teachers and parents; parent accounts are created automatically when students are added.</li>
+    <li><strong>Import:</strong> students and staff import from Excel.</li>
+    <li><strong>Multi-campus:</strong> each branch keeps its own classes, staff and fees, and head office sees them all. <a href="/campus-management-system/">Multi-campus management</a>.</li>
+    <li><strong>Support:</strong> from our team in Lahore, by phone and email, in English or Urdu.</li>
+  </ul>
+  <p>The best way to compare is to see it with your own data. <a href="/contact/">Book a free demo</a> and bring this checklist.</p>
+</div></div></section>
+
+<section class="section section-alt" id="faq"><div class="container"><div class="section-head"><span class="kicker">FAQ</span><h2>Choosing school management software: common questions</h2></div>${faq.html}</div></section>
+${authorBox()}
+${relatedGuides(g.url)}
+${ctaBlock("Compare Evolvora Campus against this checklist","Book a free demo with your own student list and see fees, attendance and parent alerts working for your school.")}`
+  });
+}
+
 /* ---- GUIDES INDEX ---- */
 {
   const cb = crumb([["Home","/"],["Guides","/guides/"]]);
@@ -2916,6 +3244,9 @@ Contact: ${EMAIL} · ${PHONE_DISPLAY} · ${ADDRESS_TEXT}. Founder: ${FOUNDER}.
 - [School ERP](${SITE}/school-erp/)
 - [Student attendance software](${SITE}/student-attendance-software/)
 - [School fee management software](${SITE}/school-fee-management-software/)
+- [School fee voucher software](${SITE}/school-fee-voucher-software/): parents upload the paid bank voucher, the office verifies it. Evolvora Campus does not generate or print vouchers.
+- [School management system, in Urdu](${SITE}/ur/school-management-system/)
+- [School fee management software, in Urdu](${SITE}/ur/school-fee-management-software/)
 
 ## Company
 
