@@ -1373,7 +1373,7 @@ pages.push({
     </div>
   </div>
   <div class="feature-row reveal">
-    <div class="feature-media">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell ERP dashboard for a mobile phone importer: stock, partner balances and profit at a glance")}</div>
+    <div class="feature-media">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell ERP dashboard for a mobile phone importer: profit for the last 30 days, what needs attention today, and where the money is")}</div>
     <div class="feature-text"><span class="tag tag-cyan">ERP for phone importers</span>
       <h3>Prime Cell</h3>
       <p style="color:var(--muted);font-size:16px;margin-bottom:18px">An ERP for businesses that buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. Every phone gets a barcode, and every partner's credit stays in view.</p>
@@ -1636,7 +1636,7 @@ pages.push({ url:"/products/evolvora-campus/", skipWrite:true });
       <p class="lead"><strong>Prime Cell</strong> tracks every phone by barcode and IMEI, works out its landed cost and profit, and keeps your partner shops' credit under control.</p>
       <div class="hero-cta"><a href="${DEMO}" class="btn btn-primary btn-lg">Book a demo</a><a href="#features" class="btn btn-ghost btn-lg">See features</a></div>
     </div>
-    <div class="hero-shot reveal">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer",true)}</div>
+    <div class="hero-shot reveal">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell dashboard: profit for the last 30 days with a profit chart, what needs attention today, and where the money is",true)}</div>
   </div>
 </div></section>
 
@@ -1677,10 +1677,10 @@ pages.push({ url:"/products/evolvora-campus/", skipWrite:true });
 <section class="section section-alt"><div class="container">
   <div class="section-head reveal"><span class="kicker">Screenshots</span><h2>A look inside Prime Cell</h2></div>
   <div class="shot-grid">
-    ${fig("prime-cell/prime-cell-dashboard.jpg","The dashboard","Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer")}
-    ${fig("prime-cell/prime-cell-phones.jpg","The phones list","Prime Cell phones list: each phone with its IMEI, model, colour, grade, cost and status")}
-    ${fig("prime-cell/prime-cell-send-to-partner.jpg","Sending phones to a partner","Prime Cell send-to-partner screen: choosing phones to ship to a partner shop on credit")}
-    ${fig("prime-cell/prime-cell-phone-details.jpg","One phone's details and history","Prime Cell phone details: barcode, IMEI, landed cost, profit and the phone's full history")}
+    ${fig("prime-cell/prime-cell-dashboard.jpg","The dashboard","Prime Cell dashboard: profit for the last 30 days with a profit chart, what needs attention today, and where the money is")}
+    ${fig("prime-cell/prime-cell-phones.jpg","The phones list","Prime Cell phones list: stock counts, a barcode scan bar, tabs by status, and a table of phones with IMEI, colour, grade and cost")}
+    ${fig("prime-cell/prime-cell-send-to-partner.jpg","Sending phones to a partner","Prime Cell send-to-partner screen: four phones sold on credit, the partner&apos;s credit-limit bar, a price and profit for each phone, and the total")}
+    ${fig("prime-cell/prime-cell-phone-details.jpg","One phone's details and history","Prime Cell phone details: barcode, IMEI, a breakdown of what the phone cost, and its history")}
   </div>
 </div></section>
 

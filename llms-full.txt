@@ -50,7 +50,7 @@ An all-in-one school management system for attendance, marks, fee collection, te
 
 _Prime Cell_
 
-[Image: Prime Cell ERP dashboard for a mobile phone importer: stock, partner balances and profit at a glance]
+[Image: Prime Cell ERP dashboard for a mobile phone importer: profit for the last 30 days, what needs attention today, and where the money is]
 
 ERP for phone importers
 
@@ -728,7 +728,7 @@ Our product · Prime Cell
 
 _Prime Cell_
 
-[Image: Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer]
+[Image: Prime Cell dashboard: profit for the last 30 days with a profit chart, what needs attention today, and where the money is]
 
 The problem
 
@@ -835,25 +835,25 @@ Screenshots
 
 _Prime Cell_
 
-[Image: Prime Cell dashboard: stock, partner balances and profit for a mobile phone importer]
+[Image: Prime Cell dashboard: profit for the last 30 days with a profit chart, what needs attention today, and where the money is]
 
 The dashboard
 
 _Prime Cell_
 
-[Image: Prime Cell phones list: each phone with its IMEI, model, colour, grade, cost and status]
+[Image: Prime Cell phones list: stock counts, a barcode scan bar, tabs by status, and a table of phones with IMEI, colour, grade and cost]
 
 The phones list
 
 _Prime Cell_
 
-[Image: Prime Cell send-to-partner screen: choosing phones to ship to a partner shop on credit]
+[Image: Prime Cell send-to-partner screen: four phones sold on credit, the partner's credit-limit bar, a price and profit for each phone, and the total]
 
 Sending phones to a partner
 
 _Prime Cell_
 
-[Image: Prime Cell phone details: barcode, IMEI, landed cost, profit and the phone's full history]
+[Image: Prime Cell phone details: barcode, IMEI, a breakdown of what the phone cost, and its history]
 
 One phone's details and history
 

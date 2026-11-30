@@ -44,7 +44,7 @@ An all-in-one school management system for attendance, marks, fee collection, te
 
 _Prime Cell_
 
-[Image: Prime Cell ERP dashboard for a mobile phone importer: stock, partner balances and profit at a glance]
+[Image: Prime Cell ERP dashboard for a mobile phone importer: profit for the last 30 days, what needs attention today, and where the money is]
 
 ERP for phone importers
 
