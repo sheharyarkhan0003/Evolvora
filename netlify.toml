@@ -11,6 +11,13 @@
   status = 302
   force = true
 
+# The open road game replaced the first road-trip game.
+[[redirects]]
+  from = "/drive/*"
+  to = "/open-road/"
+  status = 301
+  force = true
+
 # Pricing moved under the product it prices. Permanent so the old URL's
 # search equity follows it.
 [[redirects]]

@@ -1837,3 +1837,15 @@ button[type="submit"]:disabled{opacity:.7;cursor:progress}
 .lang-ur [lang="en"]{font-family:'Inter','Inter Fallback','Segoe UI',sans-serif}
 .lang-switch{margin-top:18px;font-size:15px}
 .lang-switch a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+
+/* "Play" link to the /open-road/ game: nav pill and home hero link */
+.nav-links>a.nav-play{gap:6px;padding:6px 13px 6px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);color:var(--text);font-weight:600}
+.nav-links>a.nav-play svg{width:14px;height:14px;fill:#38bdf8}
+.nav-links>a.nav-play:hover{border-color:rgba(56,189,248,.7);background:rgba(56,189,248,.16)}
+.hero-drive{display:inline-flex;align-items:center;gap:10px;margin:-20px 0 34px;font-size:15px;color:var(--muted);transition:color .2s}
+.hero-drive strong{color:var(--text);text-decoration:underline;text-decoration-color:rgba(56,189,248,.5);text-underline-offset:4px}
+.hero-drive:hover{color:var(--text)}
+.hero-drive:hover strong{text-decoration-color:#38bdf8}
+.hero-drive-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);transition:transform .25s var(--ease)}
+.hero-drive-ic svg{width:12px;height:12px;fill:#38bdf8;margin-left:2px}
+.hero-drive:hover .hero-drive-ic{transform:scale(1.1)}

@@ -102,6 +102,8 @@ Edit page copy/structure in `build-site.js`, or tweak styling in `assets/css/sty
 
 ---
 
+---
+
 ## 🎨 Logo
 
 The logo is a crisp inline **SVG** (defined once in `build-site.js`, used in the nav, footer and favicon). It's a recreation of your Evolvora "E" mark in the blue→purple gradient. To use your exact official artwork instead, either replace the `MARK` SVG string in `build-site.js`, or drop your PNG into `assets/img/` and swap the `${MARK}` usages for an `<img>`.
@@ -117,4 +119,15 @@ The contact form uses **Netlify Forms** (`data-netlify="true"`). Once deployed t
 ## 💲 Pricing
 
 Prices live in one block in `build-site.js` (search for `PKR_PER_USD`): Standard `PRICE`, Enterprise `ENT_PRICE`, `ENT_MIN`, `ENT_ONBOARD` and `ENT_YEARLY_OFF`, all in USD. Every rupee figure on the site, in the structured data and in `llms.txt` is converted from them at `PKR_PER_USD`. To follow the exchange rate, update `PKR_PER_USD` and `RATE_DATE` and rebuild. The pricing page shows rupees by default, with a PKR/USD switch (in `assets/js/main.js`).
-"# Evolvora" 
+"# Evolvora"
+
+## 🚙 Open road game: `/open-road/`
+
+An endless 3D drive that shows the company: billboards for every project, services, the tech stack, open positions and a contact stop at Evolvora HQ. After the last stop there is a long quiet stretch, then the boards come again. The **Play** button in the nav and the "Drive through Evolvora" link in the home hero open it.
+
+- **Content** comes from `DRIVE_WORLD` in `build-site.js`, which is built from the same constants as the site. Use only true facts in it. `build-site.js` writes it to `open-road-src/src/content.json`. A new project or job gets its boards, details page and list entry by itself. Do not edit `content.json` by hand.
+- **Build:** `npm run build` updates the content and builds the game into `open-road/`. `npm run build:road` builds only the game. `npm run dev:road` opens it while you work on it.
+- **Boost:** hold Shift (the Boost button on phones, RB on a gamepad). Its strength is `BOOST` and `BOOST_TOP` in `driving.ts`.
+- **Order and spacing of the boards:** `open-road-src/src/tour.ts`. **How boards look:** `boards.ts`. **Cars:** `vehicle.ts`.
+- **Testimonials** are left out on purpose until real, approved quotes exist (`TESTIMONIALS` in `build-site.js`).
+- **Without WebGL** the start page still opens the list with all the information.

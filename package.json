@@ -1,10 +1,19 @@
 {
   "scripts": {
-    "build": "node build-site.js"
+    "build": "node build-site.js && npm run build:road",
+    "dev:road": "vite -c open-road-src/vite.config.mts --open",
+    "build:road": "tsc --noEmit -p open-road-src && vite build -c open-road-src/vite.config.mts",
+    "typecheck": "tsc --noEmit -p open-road-src"
   },
   "dependencies": {
     "png-to-ico": "^3.0.2",
     "sharp": "^0.35.3",
     "turndown": "^7.2.4"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
   }
 }

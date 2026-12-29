@@ -1,0 +1,235 @@
+{
+  "company": {
+    "name": "Evolvora Technologies",
+    "tagline": "A software house in Lahore",
+    "intro": "We design and build custom web, mobile and cloud software for businesses in Pakistan, and run our own products.",
+    "about": "A remote team based in Lahore, working in English and Urdu. The people who build client projects also build and support our own products, so we know what it takes to keep software running after launch.",
+    "email": "contact@evolvoratech.com",
+    "phone": "+92 314 0163628",
+    "contactUrl": "/contact/",
+    "aboutUrl": "/about/",
+    "servicesUrl": "/services/",
+    "careersUrl": "/careers/",
+    "productsUrl": "/products/"
+  },
+  "projects": [
+    {
+      "id": "campus",
+      "name": "Evolvora Campus",
+      "tag": "School management system",
+      "status": "Live",
+      "color": "#3b82f6",
+      "url": "/products/evolvora-campus/",
+      "oneLine": "Fees, attendance, payroll and parent updates for Pakistani schools.",
+      "problem": "Schools juggle fee registers, attendance sheets, payroll and parent phone calls, often on paper, and nobody sees the whole picture.",
+      "built": "One platform with a tailored view for admins, teachers and parents.",
+      "bullets": [
+        "Fees, attendance, payroll and messaging in one place",
+        "Alerts to parents on WhatsApp and SMS",
+        "Fee payments through JazzCash and EasyPaisa"
+      ],
+      "now": "Live and used to run real schools. Rs 50 per active student per month, with a free first month.",
+      "image": "/assets/img/homepage_evolvoracampus-960.webp",
+      "image2": "/assets/img/teacher-dashboard-960.webp",
+      "imageAlt": "Evolvora Campus dashboard: student and staff totals, attendance trend and fee breakdown",
+      "links": [
+        {
+          "label": "Open Evolvora Campus",
+          "url": "/products/evolvora-campus/",
+          "primary": true
+        },
+        {
+          "label": "See pricing",
+          "url": "/products/evolvora-campus/pricing/"
+        },
+        {
+          "label": "Book a demo",
+          "url": "/contact/"
+        }
+      ]
+    },
+    {
+      "id": "prime",
+      "name": "Prime Cell",
+      "tag": "ERP for phone importers",
+      "status": "Ready to demo",
+      "color": "#22d3ee",
+      "url": "/products/prime-cell/",
+      "oneLine": "Every phone, its real cost and every partner's credit in one place.",
+      "problem": "Importers buy phones in the US and Dubai and sell to partner shops on credit. Tracking every phone, its real cost and what each partner owes is hard to do by hand.",
+      "built": "An ERP where every phone gets a barcode and every partner's credit stays in view.",
+      "bullets": [
+        "A barcode for every phone",
+        "Landed cost per phone",
+        "Phones sent to partner shops on credit"
+      ],
+      "now": "Works on desktop and phone, in many currencies (AED, USD, PKR, INR and more). Book a demo to see it with your own stock.",
+      "image": "/assets/img/prime-cell/prime-cell-dashboard-960.webp",
+      "image2": "/assets/img/prime-cell/prime-cell-phones-960.webp",
+      "imageAlt": "Prime Cell dashboard: profit for the last 30 days, what needs attention today, and where the money is",
+      "links": [
+        {
+          "label": "Open Prime Cell",
+          "url": "/products/prime-cell/",
+          "primary": true
+        },
+        {
+          "label": "Book a demo",
+          "url": "/contact/?product=prime-cell"
+        }
+      ]
+    },
+    {
+      "id": "silaai",
+      "name": "SilaaiMarkaz",
+      "tag": "Tailoring marketplace",
+      "status": "Live in Lahore",
+      "color": "#34d399",
+      "url": "/products/silaaimarkaz/",
+      "oneLine": "Find a Darzi in Lahore, save your measurements, agree the price first.",
+      "problem": "Finding a good Darzi (tailor) in Lahore runs on word of mouth, measurements taken again at every shop, and prices you only learn at the end.",
+      "built": "A marketplace where customers compare Darzis and agree the price before any work starts.",
+      "bullets": [
+        "Compare Darzis by portfolio, price and turnaround",
+        "Saved measurement profiles, reusable with any Darzi on the platform",
+        "Share reference photos and design notes with the Darzi",
+        "Price agreed before work starts"
+      ],
+      "now": "Live in Lahore on Android and the web, in English and Urdu.",
+      "image": "/assets/img/silaaimarkaz/tailoring-with-trust-960.webp",
+      "image2": "/assets/img/silaaimarkaz/bridal-640.webp",
+      "imageAlt": "SilaaiMarkaz: price agreed before work starts, saved measurements, rated Darzis",
+      "links": [
+        {
+          "label": "Open SilaaiMarkaz",
+          "url": "/products/silaaimarkaz/",
+          "primary": true
+        },
+        {
+          "label": "Visit silaaimarkaz.com",
+          "url": "https://silaaimarkaz.com/",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "text": "Fast, typed web apps that work on any screen.",
+      "items": [
+        {
+          "name": "Angular",
+          "color": "#DD0031",
+          "logo": "/assets/img/stack/angular.svg"
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178C6",
+          "logo": "/assets/img/stack/typescript.svg"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend & data",
+      "text": "APIs and databases that keep records right.",
+      "items": [
+        {
+          "name": ".NET",
+          "color": "#512BD4",
+          "logo": "/assets/img/stack/dotnet.svg"
+        },
+        {
+          "name": "Node.js",
+          "color": "#5FA04E",
+          "logo": "/assets/img/stack/nodedotjs.svg"
+        },
+        {
+          "name": "PostgreSQL",
+          "color": "#4169E1",
+          "logo": "/assets/img/stack/postgresql.svg"
+        },
+        {
+          "name": "Supabase",
+          "color": "#3FCF8E",
+          "logo": "/assets/img/stack/supabase.svg"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud & delivery",
+      "text": "Shipped in containers and served at the edge.",
+      "items": [
+        {
+          "name": "Docker",
+          "color": "#2496ED",
+          "logo": "/assets/img/stack/docker.svg"
+        },
+        {
+          "name": "Cloudflare",
+          "color": "#F38020",
+          "logo": "/assets/img/stack/cloudflare.svg"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "text": "Screens are designed and tested before code.",
+      "items": [
+        {
+          "name": "Figma",
+          "color": "#F24E1E",
+          "logo": "/assets/img/stack/figma.svg"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "Custom Software Development",
+      "text": "Bespoke systems built around your workflow, from internal tools to customer-facing platforms."
+    },
+    {
+      "name": "Web Application Development",
+      "text": "Responsive, high-performance web apps with clean architecture and modern frameworks."
+    },
+    {
+      "name": "Mobile App Development",
+      "text": "Cross-platform iOS and Android apps that feel native and ship fast."
+    },
+    {
+      "name": "SaaS Product Engineering",
+      "text": "Multi-tenant, subscription-ready products designed to scale from day one."
+    },
+    {
+      "name": "UI/UX Design",
+      "text": "Interface research, wireframes, prototypes and visual design."
+    },
+    {
+      "name": "Cloud & DevOps",
+      "text": "Deployment, CI/CD, monitoring and infrastructure that keeps software fast and online."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "dotnet-angular-developer",
+      "title": ".NET + Angular Developer",
+      "type": "Full-time",
+      "location": "Remote (Pakistan)",
+      "summary": "Build features across Evolvora Campus and client projects, from Angular screens to .NET APIs and PostgreSQL.",
+      "url": "/careers/#dotnet-angular-developer"
+    },
+    {
+      "id": "social-media-manager",
+      "title": "Social Media Manager",
+      "type": "Full-time",
+      "location": "Remote (Pakistan)",
+      "summary": "Own Evolvora's social channels and grow the audience for Evolvora Campus and SilaaiMarkaz.",
+      "url": "/careers/#social-media-manager"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const OG = SITE + "/assets/img/og-image.png";
    Google Fonts before it can paint. Two families carry the site (Inter for body,
    Space Grotesk for headings and buttons); Chakra Petch survives only as a 4 KB
    subset for the EVOLVORA wordmark and small uppercase labels.
-
+https://slowroads.io/#A2-f7c070d9@1
    The "Fallback" faces are Arial resized to each web font's metrics (measured
    with fontTools against real English text), so swapping from the fallback to
    the real font moves nothing on the page. That is what fixed the homepage's
@@ -564,6 +564,7 @@ function header(active) {
     </div>
     <a href="/about/"${on("about")}>About</a>
     <a href="/contact/"${on("contact")}>Contact</a>
+    <a href="/open-road/" class="nav-play" title="Explore the site as a road trip game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play</a>
     <a href="/contact/" class="btn btn-primary btn-sm">${PROJECT_PAGES.includes(active) ? "Start a project" : "Book a demo"}</a>
   </nav>`;
 }
@@ -1346,6 +1347,7 @@ pages.push({
         <a href="/contact/" class="btn btn-primary btn-lg">Book a free demo</a>
         <a href="/services/" class="btn btn-ghost btn-lg">Custom software projects</a>
       </div>
+      <a class="hero-drive" href="/open-road/"><span class="hero-drive-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>Prefer a road trip? <strong>Drive through Evolvora</strong></a>
       <div class="hero-trust">
         <div><strong><a href="${PRICING_PATH}">Rs ${PRICE_PKR}</a></strong><span>per student / month</span></div>
         <div><strong>WhatsApp · SMS</strong><span>alerts to parents</span></div>
@@ -3262,6 +3264,71 @@ const notFound = doc({
 });
 fs.writeFileSync(path.join(ROOT,"404.html"), notFound, "utf8");
 
+/* ================= /open-road/: the open road game =================
+   The game is a separate Vite + TypeScript project in open-road-src/, built
+   into open-road/ by `npm run build:road` (part of `npm run build`).
+   DRIVE_WORLD is its content, taken from the constants above, so the site and
+   the game can never say different things. */
+const driveImg = (stem) => {
+  // The 960px WebP copy is plenty for a billboard; fall back to the largest WebP.
+  for (const f of [`${stem}-960.webp`, `${stem}-640.webp`, `${stem}.webp`]) if (imgExists(f)) return "/assets/img/" + f;
+  return null;
+};
+const stackOf = (...names) => names.map(n => STACK_SKILLS.find(s => s.name === n)).filter(Boolean)
+  .map(s => ({ name:s.name, color:s.brand, logo:"/assets/img/stack/" + s.logo }));
+const DRIVE_WORLD = {
+  company: {
+    name:"Evolvora Technologies",
+    tagline:"A software house in Lahore",
+    intro:"We design and build custom web, mobile and cloud software for businesses in Pakistan, and run our own products.",
+    about:"A remote team based in Lahore, working in English and Urdu. The people who build client projects also build and support our own products, so we know what it takes to keep software running after launch.",
+    email:EMAIL, phone:PHONE_DISPLAY,
+    contactUrl:"/contact/", aboutUrl:"/about/", servicesUrl:"/services/", careersUrl:"/careers/", productsUrl:"/products/",
+  },
+  projects: [
+    { id:"campus", name:"Evolvora Campus", tag:"School management system", status:"Live", color:"#3b82f6",
+      url:CAMPUS_PATH,
+      oneLine:"Fees, attendance, payroll and parent updates for Pakistani schools.",
+      problem:"Schools juggle fee registers, attendance sheets, payroll and parent phone calls, often on paper, and nobody sees the whole picture.",
+      built:"One platform with a tailored view for admins, teachers and parents.",
+      bullets:["Fees, attendance, payroll and messaging in one place","Alerts to parents on WhatsApp and SMS","Fee payments through JazzCash and EasyPaisa"],
+      now:`Live and used to run real schools. Rs ${PRICE_PKR} per active student per month, with a free first month.`,
+      image:driveImg("homepage_evolvoracampus"), image2:driveImg("teacher-dashboard"),
+      imageAlt:"Evolvora Campus dashboard: student and staff totals, attendance trend and fee breakdown",
+      links:[{label:"Open Evolvora Campus",url:CAMPUS_PATH,primary:true},{label:"See pricing",url:PRICING_PATH},{label:"Book a demo",url:"/contact/"}] },
+    { id:"prime", name:"Prime Cell", tag:"ERP for phone importers", status:"Ready to demo", color:"#22d3ee",
+      url:PRIME_PATH,
+      oneLine:"Every phone, its real cost and every partner's credit in one place.",
+      problem:"Importers buy phones in the US and Dubai and sell to partner shops on credit. Tracking every phone, its real cost and what each partner owes is hard to do by hand.",
+      built:"An ERP where every phone gets a barcode and every partner's credit stays in view.",
+      bullets:PRIME_FEATURES.slice(0, 3).map(f => f.split(":")[0].split(", with")[0]),
+      now:"Works on desktop and phone, in many currencies (AED, USD, PKR, INR and more). Book a demo to see it with your own stock.",
+      image:driveImg("prime-cell/prime-cell-dashboard"), image2:driveImg("prime-cell/prime-cell-phones"),
+      imageAlt:"Prime Cell dashboard: profit for the last 30 days, what needs attention today, and where the money is",
+      links:[{label:"Open Prime Cell",url:PRIME_PATH,primary:true},{label:"Book a demo",url:"/contact/?product=prime-cell"}] },
+    { id:"silaai", name:"SilaaiMarkaz", tag:"Tailoring marketplace", status:"Live in Lahore", color:"#34d399",
+      url:SILAAI_PATH,
+      oneLine:"Find a Darzi in Lahore, save your measurements, agree the price first.",
+      problem:"Finding a good Darzi (tailor) in Lahore runs on word of mouth, measurements taken again at every shop, and prices you only learn at the end.",
+      built:"A marketplace where customers compare Darzis and agree the price before any work starts.",
+      bullets:SILAAI_FEATURES.slice(0, 4),
+      now:"Live in Lahore on Android and the web, in English and Urdu.",
+      image:driveImg("silaaimarkaz/tailoring-with-trust"), image2:driveImg("silaaimarkaz/bridal"),
+      imageAlt:"SilaaiMarkaz: price agreed before work starts, saved measurements, rated Darzis",
+      links:[{label:"Open SilaaiMarkaz",url:SILAAI_PATH,primary:true},{label:"Visit silaaimarkaz.com",url:SILAAI_HOME,external:true}] },
+  ],
+  stack: [
+    { id:"frontend", title:"Frontend", text:"Fast, typed web apps that work on any screen.", items:stackOf("Angular","TypeScript") },
+    { id:"backend", title:"Backend & data", text:"APIs and databases that keep records right.", items:stackOf(".NET","Node.js","PostgreSQL","Supabase") },
+    { id:"cloud", title:"Cloud & delivery", text:"Shipped in containers and served at the edge.", items:stackOf("Docker","Cloudflare") },
+    { id:"design", title:"Design", text:"Screens are designed and tested before code.", items:stackOf("Figma") },
+  ],
+  services: SERVICES.map(([name, text]) => ({ name, text })),
+  jobs: JOBS.map(j => ({ id:j.id, title:j.title, type:j.typeLabel, location:j.location, summary:j.summary, url:"/careers/#" + j.id })),
+};
+const roadSrc = path.join(ROOT, "open-road-src/src");
+if (fs.existsSync(roadSrc)) fs.writeFileSync(path.join(roadSrc, "content.json"), JSON.stringify(DRIVE_WORLD, null, 2) + "\n", "utf8");
+
 /* sitemap.xml */
 const urls = pages.map(p=>p.url).concat(["/"]).filter((v,i,a)=>a.indexOf(v)===i);
 /* lastmod is the same per-page date as that page's WebPage dateModified.
@@ -3298,6 +3365,13 @@ fs.writeFileSync(path.join(ROOT,"netlify.toml"), `# Evolvora Technologies static
   from = "/login"
   to = "${APP_TARGET}"
   status = 302
+  force = true
+
+# The open road game replaced the first road-trip game.
+[[redirects]]
+  from = "/drive/*"
+  to = "/open-road/"
+  status = 301
   force = true
 
 # Pricing moved under the product it prices. Permanent so the old URL's
