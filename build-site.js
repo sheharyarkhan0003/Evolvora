@@ -1335,7 +1335,7 @@ pages.push({
     <div class="hero-orb hero-orb--3"></div>
     <div class="hero-fade"></div>
   </div>
-  <div class="container hero-inner">
+  <div class="container hero-inner hero-inner--drive">
     <div class="hero-copy reveal">
       <span class="eyebrow"><span class="dot"></span> Made in Lahore · Building a smarter tomorrow</span>
       <h1 class="hero-title">
@@ -1347,12 +1347,19 @@ pages.push({
         <a href="/contact/" class="btn btn-primary btn-lg">Book a free demo</a>
         <a href="/services/" class="btn btn-ghost btn-lg">Custom software projects</a>
       </div>
-      <a class="hero-drive" href="/open-road/"><span class="hero-drive-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>Prefer a road trip? <strong>Drive through Evolvora</strong></a>
-      <div class="hero-trust">
-        <div><strong><a href="${PRICING_PATH}">Rs ${PRICE_PKR}</a></strong><span>per student / month</span></div>
-        <div><strong>WhatsApp · SMS</strong><span>alerts to parents</span></div>
-        <div><strong>Custom builds</strong><span>web · mobile · cloud</span></div>
-      </div>
+    </div>
+    <a class="drive-card" href="/open-road/">
+      <span class="drive-card-media">${picture("open-road-drive.jpg",{alt:"The Evolvora driving game: a red car on a country road, passing a roadside board about Evolvora Campus",eager:true,sizes:"(max-width: 1000px) calc(100vw - 36px), 580px"})}</span>
+      <span class="drive-card-body">
+        <strong class="drive-card-title">Drive through our work</strong>
+        <span class="drive-card-text">A 3D driving game in your browser. Pass our products, services and open jobs on the road, or let the car drive itself.</span>
+        <span class="drive-card-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Start driving</span>
+      </span>
+    </a>
+    <div class="hero-trust">
+      <div><strong><a href="${PRICING_PATH}">Rs ${PRICE_PKR}</a></strong><span>per student / month</span></div>
+      <div><strong>WhatsApp · SMS</strong><span>alerts to parents</span></div>
+      <div><strong>Custom builds</strong><span>web · mobile · cloud</span></div>
     </div>
   </div>
 </section>

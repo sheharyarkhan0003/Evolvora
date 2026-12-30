@@ -123,7 +123,7 @@ Prices live in one block in `build-site.js` (search for `PKR_PER_USD`): Standard
 
 ## 🚙 Open road game: `/open-road/`
 
-An endless 3D drive that shows the company: billboards for every project, services, the tech stack, open positions and a contact stop at Evolvora HQ. After the last stop there is a long quiet stretch, then the boards come again. The **Play** button in the nav and the "Drive through Evolvora" link in the home hero open it.
+An endless 3D drive that shows the company: billboards for every project, services, the tech stack, open positions and a contact stop at Evolvora HQ. After the last stop there is a long quiet stretch, then the boards come again. The **Play** button in the nav and the large "Drive through our work" card in the home hero open it (its picture is `assets/img/open-road-drive.jpg`, a real screenshot of the game).
 
 - **Content** comes from `DRIVE_WORLD` in `build-site.js`, which is built from the same constants as the site. Use only true facts in it. `build-site.js` writes it to `open-road-src/src/content.json`. A new project or job gets its boards, details page and list entry by itself. Do not edit `content.json` by hand.
 - **Build:** `npm run build` updates the content and builds the game into `open-road/`. `npm run build:road` builds only the game. `npm run dev:road` opens it while you work on it.

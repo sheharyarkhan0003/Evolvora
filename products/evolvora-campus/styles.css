@@ -182,7 +182,7 @@ body::before{
 .brand-name{font-size:20px;white-space:nowrap}
 .brand-name span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav-links{display:flex;align-items:center;gap:36px}
-@media (min-width:961px){
+@media (min-width:1101px){
   .nav > .container.nav-inner{padding-left:20px;padding-right:24px}
   .nav-action-btn{display:inline-flex}
   .nav-mobile-only{display:none!important}
@@ -194,6 +194,8 @@ body::before{
   .nav-links > *{pointer-events:auto}
   .nav-links a.btn{display:none}
 }
+/* Just enough room for the links between the logo and the buttons. */
+@media (min-width:1101px) and (max-width:1200px){.nav-links{left:calc(50% - 9px);gap:24px}}
 .nav-links a{font-size:15px;color:var(--muted);font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--text)}
 .nav-links a.btn{color:#fff}
@@ -707,7 +709,10 @@ main>section:first-of-type .reveal{opacity:1;transform:none;transition:none}
     line-height:1;
     transform:rotate(90deg);
   }
-  /* mobile nav (tablet and below) */
+}
+/* Menu button up to 1100px: below that the links do not fit beside the logo
+   and the two buttons. */
+@media (max-width:1100px){
   .nav-inner{flex-wrap:nowrap;gap:8px}
   .nav > .container.nav-inner{padding-left:12px;padding-right:14px}
   .nav-brand-group{gap:8px;max-width:calc(100% - 88px);min-width:0}
@@ -734,6 +739,8 @@ main>section:first-of-type .reveal{opacity:1;transform:none;transition:none}
   .nav-links a,.nav-links .btn{width:100%;padding:14px 24px;text-align:left;justify-content:flex-start}
   .nav-links a.btn{margin:10px 24px;width:calc(100% - 48px);justify-content:center;text-align:center}
   .nav-toggle{display:grid!important}
+}
+@media (max-width:960px){
   .hero-cta{flex-direction:column;align-items:stretch;max-width:420px;margin-left:auto;margin-right:auto}
   .hero-cta .btn{width:100%;white-space:normal}
 }

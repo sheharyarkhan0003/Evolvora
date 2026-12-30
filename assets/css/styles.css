@@ -180,6 +180,9 @@ section{scroll-margin-top:90px}
   }
   .nav-links > *{pointer-events:auto}
 }
+/* Narrow desktops: a menu centred on the screen would run into the logo, so centre
+   it in the space between the logo and the theme button instead. */
+@media (min-width:1001px) and (max-width:1160px){.nav-links{left:calc(50% + 66px)}}
 .nav-links>a,.nav-links .drop-btn{font-size:15px;color:var(--muted);font-weight:500;transition:color .2s;background:none;border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
 .nav-links>a:hover,.nav-links .drop-btn:hover,.nav-links a.active{color:var(--text)}
 .nav-links a.btn{color:#fff}
@@ -1838,14 +1841,34 @@ button[type="submit"]:disabled{opacity:.7;cursor:progress}
 .lang-switch{margin-top:18px;font-size:15px}
 .lang-switch a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
 
-/* "Play" link to the /open-road/ game: nav pill and home hero link */
+/* "Play" link to the /open-road/ game: nav pill and home hero card */
 .nav-links>a.nav-play{gap:6px;padding:6px 13px 6px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);color:var(--text);font-weight:600}
 .nav-links>a.nav-play svg{width:14px;height:14px;fill:#38bdf8}
 .nav-links>a.nav-play:hover{border-color:rgba(56,189,248,.7);background:rgba(56,189,248,.16)}
-.hero-drive{display:inline-flex;align-items:center;gap:10px;margin:-20px 0 34px;font-size:15px;color:var(--muted);transition:color .2s}
-.hero-drive strong{color:var(--text);text-decoration:underline;text-decoration-color:rgba(56,189,248,.5);text-underline-offset:4px}
-.hero-drive:hover{color:var(--text)}
-.hero-drive:hover strong{text-decoration-color:#38bdf8}
-.hero-drive-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);transition:transform .25s var(--ease)}
-.hero-drive-ic svg{width:12px;height:12px;fill:#38bdf8;margin-left:2px}
-.hero-drive:hover .hero-drive-ic{transform:scale(1.1)}
+/* Home hero: copy on the left, the game card on the right. On small screens the
+   card sits between the buttons and the three facts. */
+.hero.hero--visual .hero-inner--drive{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;grid-template-areas:"copy drive" "facts drive";gap:0 56px!important;align-items:center}
+.hero.hero--visual .hero-inner--drive .hero-copy{grid-area:copy;transform:none;margin:0!important}
+.hero-inner--drive .hero-trust{grid-area:facts}
+.drive-card{grid-area:drive;display:block;overflow:hidden;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border-2);box-shadow:var(--shadow);color:var(--text);transition:border-color .25s,transform .35s var(--ease)}
+.drive-card-media{display:block;overflow:hidden;aspect-ratio:8/5}
+.drive-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.drive-card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:22px 24px 24px}
+.drive-card-title{font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.drive-card-text{grid-column:1;font-size:15px;line-height:1.5;color:var(--muted)}
+.drive-card-btn{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px 14px 18px;border-radius:999px;background:#ffd15c;color:#1b1605;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:700;font-size:16px;white-space:nowrap;transition:background .2s}
+.drive-card-btn svg{width:18px;height:18px;fill:currentColor}
+.drive-card:hover{border-color:#ffd15c;transform:translateY(-4px)}
+.drive-card:hover .drive-card-media img{transform:scale(1.04)}
+.drive-card:hover .drive-card-btn{background:#ffdf8d}
+.drive-card:focus-visible{outline:3px solid #ffd15c;outline-offset:4px}
+@media (max-width:1000px){
+  .hero.hero--visual .hero-inner--drive{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"copy" "drive" "facts"}
+  .drive-card{margin-bottom:32px}
+}
+@media (max-width:640px){
+  .drive-card-body{grid-template-columns:minmax(0,1fr);padding:18px 18px 20px}
+  .drive-card-title{font-size:21px}
+  .drive-card-btn{grid-column:1;grid-row:auto;margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.drive-card,.drive-card-media img{transition:none}.drive-card:hover,.drive-card:hover .drive-card-media img{transform:none}}
