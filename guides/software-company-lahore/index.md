@@ -10,7 +10,7 @@ Source: https://evolvoratech.com/guides/software-company-lahore/
 
 # Software companies in Lahore: a 2026 list and buyer's guide
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
 
 Lahore has hundreds of software companies, from Systems Limited, founded here in 1977, to small teams that run their own products. The right **software company in Lahore** for you is one that has shipped and still runs real software for Pakistani users, can show you its payment and integration work live, quotes in rupees after a proper discovery phase, and will still be supporting you two years after launch. Below is a short list of well-known Lahore firms and what each is known for, then the checks to run before you sign with any of them.
 
@@ -20,7 +20,7 @@ In short
 -   For anything that takes money, insist on a **live JazzCash, EasyPaisa or card integration** you can try.
 -   Schools with several branches should test **multi-campus** handling: separate data per campus, one head-office view.
 -   Expect a discovery phase, weekly demos, code and hosting in **your name**, and support terms in writing.
--   A first version of a custom web app typically takes **2 to 4 months** and costs **Rs 1.5 to 5 million**.
+-   A first version of a custom web app typically takes **2 to 4 months** and costs **Rs 750,000 to 2.5 million**.
 
 Contents
 
@@ -231,43 +231,43 @@ Business website or landing site
 
 3 to 6 weeks
 
-Rs 150,000 to 600,000
+Rs 75,000 to 300,000
 
 UI/UX design sprint (research, wireframes, clickable prototype)
 
 2 to 4 weeks
 
-Rs 250,000 to 800,000
+Rs 125,000 to 400,000
 
 Custom web application, first version
 
 8 to 14 weeks
 
-Rs 1.5 to 5 million
+Rs 750,000 to 2.5 million
 
 Cross-platform mobile app (Android and iOS)
 
 10 to 16 weeks
 
-Rs 2 to 6 million
+Rs 1 to 3 million
 
 SaaS product, first version (multi-tenant, billing)
 
 4 to 6 months
 
-Rs 4 to 12 million and up
+Rs 2 to 6 million and up
 
 Cloud and DevOps setup or migration
 
 2 to 6 weeks
 
-Rs 250,000 to 1.2 million
+Rs 125,000 to 600,000
 
 Maintenance and support retainer
 
 Monthly, ongoing
 
-Rs 100,000 to 500,000 a month
+Rs 50,000 to 250,000 a month
 
 For schools, compare those figures with a ready product. Evolvora Campus costs Rs 50 per active student per month on Standard, so a 500-student school pays about Rs 25,000 a month with no build cost, and multi-campus networks can choose [Enterprise at Rs 75](https://evolvoratech.com/products/evolvora-campus/pricing/) with an account manager and on-site training. Building from scratch only makes sense when no product fits.
 
@@ -300,7 +300,7 @@ FAQ
 
 Well-known names include Systems Limited, the oldest, founded in Lahore in 1977; NetSol Technologies, which makes leasing and asset-finance software; Arbisoft and Devsinc, which build custom software and AI for international clients; Confiz, known for retail technology and Microsoft platforms; and Techlogix, known for ERP and digital banking. Smaller firms such as Evolvora Technologies focus on Pakistani businesses and schools and run their own products. The best fit depends on your project size and budget, not on a ranking.
 
-For Pakistani clients, a business website usually costs Rs 150,000 to 600,000, a first version of a custom web application Rs 1.5 to 5 million, and a cross-platform mobile app Rs 2 to 6 million. SaaS products start around Rs 4 million. Ongoing support is typically Rs 100,000 to 500,000 a month. A fixed quote should follow a paid or free discovery phase.
+For Pakistani clients, a business website usually costs Rs 75,000 to 300,000, a first version of a custom web application Rs 750,000 to 2.5 million, and a cross-platform mobile app Rs 1 to 3 million. SaaS products start around Rs 2 million. Ongoing support is typically Rs 50,000 to 250,000 a month. A fixed quote should follow a paid or free discovery phase.
 
 A small website takes 3 to 6 weeks. A first version of a web or mobile application takes roughly 2 to 4 months, and a SaaS product 4 to 6 months. Discovery and design usually take the first 2 to 5 weeks, and the build then runs in one- or two-week sprints with a working demo at the end of each.
 

@@ -14,7 +14,9 @@ Evolvora Technologies is the company behind Evolvora. We design, build and ship 
 
 [Get in touch](https://evolvoratech.com/contact/)
 
-What sets us apart is that we build and run our own products too. Our flagship, **Evolvora Campus**, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, **[SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)**, is a tailoring marketplace that connects customers in Lahore with local Darzis.
+What sets us apart is that we build and run our own products too. Our flagship, **Evolvora Campus**, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, **[SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)**, is a tailoring marketplace that connects customers in Lahore with local Darzis. Our third, **[Prime Cell](https://evolvoratech.com/products/prime-cell/)**, is an ERP for mobile phone importers and wholesalers.
+
+For clients we build [websites and web apps](https://evolvoratech.com/web-development-lahore/), mobile apps and custom software.
 
 That product mindset shapes everything we do for clients: clean architecture, thoughtful design, honest timelines, and a commitment to stick around long after launch.
 

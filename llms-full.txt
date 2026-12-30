@@ -142,7 +142,7 @@ Deployment, CI/CD, monitoring and infrastructure that keeps your software fast a
 
 [Explore our services](https://evolvoratech.com/services/)
 
-Comparing options? Read our [guide to software companies in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
+Need a website? See [web development in Lahore](https://evolvoratech.com/web-development-lahore/). Comparing options? Read our [guide to software companies in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
 
 How we work
 
@@ -262,7 +262,7 @@ We are a remote team based in Lahore, Pakistan. We work with clients online and 
 
 Businesses, startups and schools across Pakistan, in English and Urdu. Most projects are web or mobile applications that need local integrations such as JazzCash and EasyPaisa payments, or WhatsApp and SMS messaging.
 
-A first version of a custom web application typically costs Rs 1.5 to 5 million and takes 2 to 4 months; a business website costs Rs 150,000 to 600,000. We send a written scope and price in rupees after a short discovery call.
+A first version of a custom web application typically costs Rs 750,000 to 2.5 million and takes 2 to 4 months; a business website costs Rs 75,000 to 300,000. We send a written scope and price in rupees after a short discovery call.
 
 ## See Evolvora Campus with your own school
 
@@ -1178,9 +1178,9 @@ If we change this policy, we will update it on this page and change the date at 
 
 ---
 
-# Software Development Services | Evolvora Software House
+# Software & Web Development Services in Lahore | Evolvora
 
-> Evolvora's software services: custom software, web & mobile apps, SaaS product engineering, UI/UX design and cloud & DevOps, from idea to launch and beyond.
+> Software and web development services from Lahore: websites, web apps, mobile apps, custom software, SaaS products, UI/UX design and cloud, across Pakistan.
 
 Source: https://evolvoratech.com/services/
 
@@ -1188,9 +1188,9 @@ Source: https://evolvoratech.com/services/
 
 Services
 
-# Everything you need to build great software
+# Software and web development services in Lahore
 
-Whether you're starting from a blank page or scaling an existing product, we cover the whole journey: strategy, design, engineering and operations. Still comparing firms? See our [guide to choosing a software company in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
+We design, build and support websites, web apps, mobile apps and custom software for businesses across Pakistan. Need a website or web app? See [web development in Lahore](https://evolvoratech.com/web-development-lahore/) for prices and timelines. Still comparing firms? See our [guide to choosing a software company in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
 
 ## Our software development services
 
@@ -1324,7 +1324,9 @@ Evolvora Technologies is the company behind Evolvora. We design, build and ship 
 
 [Get in touch](https://evolvoratech.com/contact/)
 
-What sets us apart is that we build and run our own products too. Our flagship, **Evolvora Campus**, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, **[SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)**, is a tailoring marketplace that connects customers in Lahore with local Darzis.
+What sets us apart is that we build and run our own products too. Our flagship, **Evolvora Campus**, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, **[SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)**, is a tailoring marketplace that connects customers in Lahore with local Darzis. Our third, **[Prime Cell](https://evolvoratech.com/products/prime-cell/)**, is an ERP for mobile phone importers and wholesalers.
+
+For clients we build [websites and web apps](https://evolvoratech.com/web-development-lahore/), mobile apps and custom software.
 
 That product mindset shapes everything we do for clients: clean architecture, thoughtful design, honest timelines, and a commitment to stick around long after launch.
 
@@ -1406,9 +1408,9 @@ Source: https://evolvoratech.com/school-management-system/
 
 School Management System
 
-# A school management system that does it all
+# School management system for schools in Pakistan
 
-Evolvora Campus is a modern **school management system** that brings admissions, attendance, marks, fee collection, teacher payroll and parent communication into one simple platform so your whole school runs from a single screen.
+Evolvora Campus is a **school management system** made in Lahore for Pakistani schools. It covers admissions, attendance, marks, fee collection, teacher payroll and parent alerts on WhatsApp and SMS, and costs Rs 50 per active student per month with a free first month.
 
 [Book a free demo](https://evolvoratech.com/contact/)[Explore the platform](https://evolvoratech.com/products/evolvora-campus/)
 
@@ -2246,7 +2248,7 @@ Source: https://evolvoratech.com/guides/software-company-lahore/
 
 # Software companies in Lahore: a 2026 list and buyer's guide
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
 
 Lahore has hundreds of software companies, from Systems Limited, founded here in 1977, to small teams that run their own products. The right **software company in Lahore** for you is one that has shipped and still runs real software for Pakistani users, can show you its payment and integration work live, quotes in rupees after a proper discovery phase, and will still be supporting you two years after launch. Below is a short list of well-known Lahore firms and what each is known for, then the checks to run before you sign with any of them.
 
@@ -2256,7 +2258,7 @@ In short
 -   For anything that takes money, insist on a **live JazzCash, EasyPaisa or card integration** you can try.
 -   Schools with several branches should test **multi-campus** handling: separate data per campus, one head-office view.
 -   Expect a discovery phase, weekly demos, code and hosting in **your name**, and support terms in writing.
--   A first version of a custom web app typically takes **2 to 4 months** and costs **Rs 1.5 to 5 million**.
+-   A first version of a custom web app typically takes **2 to 4 months** and costs **Rs 750,000 to 2.5 million**.
 
 Contents
 
@@ -2467,43 +2469,43 @@ Business website or landing site
 
 3 to 6 weeks
 
-Rs 150,000 to 600,000
+Rs 75,000 to 300,000
 
 UI/UX design sprint (research, wireframes, clickable prototype)
 
 2 to 4 weeks
 
-Rs 250,000 to 800,000
+Rs 125,000 to 400,000
 
 Custom web application, first version
 
 8 to 14 weeks
 
-Rs 1.5 to 5 million
+Rs 750,000 to 2.5 million
 
 Cross-platform mobile app (Android and iOS)
 
 10 to 16 weeks
 
-Rs 2 to 6 million
+Rs 1 to 3 million
 
 SaaS product, first version (multi-tenant, billing)
 
 4 to 6 months
 
-Rs 4 to 12 million and up
+Rs 2 to 6 million and up
 
 Cloud and DevOps setup or migration
 
 2 to 6 weeks
 
-Rs 250,000 to 1.2 million
+Rs 125,000 to 600,000
 
 Maintenance and support retainer
 
 Monthly, ongoing
 
-Rs 100,000 to 500,000 a month
+Rs 50,000 to 250,000 a month
 
 For schools, compare those figures with a ready product. Evolvora Campus costs Rs 50 per active student per month on Standard, so a 500-student school pays about Rs 25,000 a month with no build cost, and multi-campus networks can choose [Enterprise at Rs 75](https://evolvoratech.com/products/evolvora-campus/pricing/) with an account manager and on-site training. Building from scratch only makes sense when no product fits.
 
@@ -2536,7 +2538,7 @@ FAQ
 
 Well-known names include Systems Limited, the oldest, founded in Lahore in 1977; NetSol Technologies, which makes leasing and asset-finance software; Arbisoft and Devsinc, which build custom software and AI for international clients; Confiz, known for retail technology and Microsoft platforms; and Techlogix, known for ERP and digital banking. Smaller firms such as Evolvora Technologies focus on Pakistani businesses and schools and run their own products. The best fit depends on your project size and budget, not on a ranking.
 
-For Pakistani clients, a business website usually costs Rs 150,000 to 600,000, a first version of a custom web application Rs 1.5 to 5 million, and a cross-platform mobile app Rs 2 to 6 million. SaaS products start around Rs 4 million. Ongoing support is typically Rs 100,000 to 500,000 a month. A fixed quote should follow a paid or free discovery phase.
+For Pakistani clients, a business website usually costs Rs 75,000 to 300,000, a first version of a custom web application Rs 750,000 to 2.5 million, and a cross-platform mobile app Rs 1 to 3 million. SaaS products start around Rs 2 million. Ongoing support is typically Rs 50,000 to 250,000 a month. A fixed quote should follow a paid or free discovery phase.
 
 A small website takes 3 to 6 weeks. A first version of a web or mobile application takes roughly 2 to 4 months, and a SaaS product 4 to 6 months. Discovery and design usually take the first 2 to 5 weeks, and the build then runs in one- or two-week sprints with a working demo at the end of each.
 
@@ -2588,9 +2590,9 @@ Source: https://evolvoratech.com/guides/software-development-cost-pakistan/
 
 # Software development cost in Pakistan (2026)
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
 
-In 2026, **software development in Pakistan** typically costs Rs 150,000 to 600,000 for a business website, Rs 1.5 to 5 million for the first version of a custom web application, Rs 2 to 6 million for a mobile app on Android and iOS, and Rs 4 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
+In 2026, **software development in Pakistan** typically costs Rs 75,000 to 300,000 for a business website, Rs 750,000 to 2.5 million for the first version of a custom web application, Rs 1 to 3 million for a mobile app on Android and iOS, and Rs 2 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
 
 In short
 
@@ -2623,43 +2625,43 @@ Business website or landing site
 
 3 to 6 weeks
 
-Rs 150,000 to 600,000
+Rs 75,000 to 300,000
 
 UI/UX design sprint (research, wireframes, clickable prototype)
 
 2 to 4 weeks
 
-Rs 250,000 to 800,000
+Rs 125,000 to 400,000
 
 Custom web application, first version
 
 8 to 14 weeks
 
-Rs 1.5 to 5 million
+Rs 750,000 to 2.5 million
 
 Cross-platform mobile app (Android and iOS)
 
 10 to 16 weeks
 
-Rs 2 to 6 million
+Rs 1 to 3 million
 
 SaaS product, first version (multi-tenant, billing)
 
 4 to 6 months
 
-Rs 4 to 12 million and up
+Rs 2 to 6 million and up
 
 Cloud and DevOps setup or migration
 
 2 to 6 weeks
 
-Rs 250,000 to 1.2 million
+Rs 125,000 to 600,000
 
 Maintenance and support retainer
 
 Monthly, ongoing
 
-Rs 100,000 to 500,000 a month
+Rs 50,000 to 250,000 a month
 
 Quotes far below these ranges usually mean a template with your logo on it, a single freelancer, or a scope that leaves out testing, deployment and support. Quotes far above usually come from firms set up for large international clients.
 
@@ -2730,9 +2732,9 @@ FAQ
 
 ## Software development cost: common questions
 
-In 2026, a first version of a custom web application usually costs Rs 1.5 to 5 million, a cross-platform mobile app Rs 2 to 6 million, and a SaaS product Rs 4 to 12 million or more. A business website costs Rs 150,000 to 600,000. The figure depends mostly on the number of user roles, integrations and screens.
+In 2026, a first version of a custom web application usually costs Rs 750,000 to 2.5 million, a cross-platform mobile app Rs 1 to 3 million, and a SaaS product Rs 2 to 6 million or more. A business website costs Rs 75,000 to 300,000. The figure depends mostly on the number of user roles, integrations and screens.
 
-Budget roughly 15 to 20 percent of the build cost each year for maintenance, or a monthly retainer of about Rs 100,000 to 500,000 for ongoing fixes, updates and small features. Hosting, app store fees and SMS or WhatsApp messages are extra.
+Budget roughly 15 to 20 percent of the build cost each year for maintenance, or a monthly retainer of about Rs 50,000 to 250,000 for ongoing fixes, updates and small features. Hosting, app store fees and SMS or WhatsApp messages are extra.
 
 Usually, at the start. A company costs more because the price includes design, testing, project management and someone to call when the developer is unavailable. For anything your business depends on every day, that continuity is usually worth the difference.
 
@@ -3183,3 +3185,126 @@ Read the guide](https://evolvoratech.com/guides/best-school-management-software-
 Tell us what you need and we'll reply within one business day with next steps.
 
 [Book a free demo](https://evolvoratech.com/contact/) [contact@evolvoratech.com](mailto:contact@evolvoratech.com?subject=Evolvora%20Campus%20Enquiry)
+
+---
+
+# Web Development Company in Lahore, Pakistan | Evolvora
+
+> Evolvora builds business websites and custom web apps in Lahore for clients across Pakistan. See typical prices in rupees, timelines and products we run.
+
+Source: https://evolvoratech.com/web-development-lahore/
+
+[Home](https://evolvoratech.com/)/[Services](https://evolvoratech.com/services/)/Web development in Lahore
+
+# Web development company in Lahore, Pakistan
+
+Evolvora Technologies is a **web development company in Lahore**. We design, build and look after business websites and custom web applications for clients across Pakistan. A business website typically costs Rs 75,000 to 300,000 and takes 3 to 6 weeks.
+
+[Start a project](https://evolvoratech.com/contact/)See our work
+
+_Prime Cell_
+
+[Image: Prime Cell, a web application built by Evolvora: profit for the last 30 days, what needs attention today, and where the money is]
+
+## What we build for the web
+
+### Business websites
+
+Pages that explain what you do, load fast on a phone and make it easy to call or message you.
+
+### Web applications
+
+Dashboards, customer portals and internal tools built around the way your business already works.
+
+### Online payments
+
+JazzCash and EasyPaisa connected to your website or app. Our [integration guide](https://evolvoratech.com/guides/jazzcash-easypaisa-integration/) explains how it works.
+
+### SaaS products
+
+Software you sell to many customers, with separate data for each one, user roles and billing.
+
+## Web products we built and run ourselves
+
+Look at how each one works and judge us by it.
+
+[### Evolvora Campus
+
+A school management system with separate views for admins, teachers and parents, fee payments and WhatsApp alerts.
+
+See Evolvora Campus](https://evolvoratech.com/products/evolvora-campus/)[### Prime Cell
+
+An ERP for phone importers: a barcode for every phone, its real cost, and the credit of every partner shop.
+
+See Prime Cell](https://evolvoratech.com/products/prime-cell/)[### SilaaiMarkaz
+
+A tailoring marketplace in Lahore, on the web and Android, in English and Urdu.
+
+See SilaaiMarkaz](https://evolvoratech.com/products/silaaimarkaz/)
+
+We also built a [3D driving game](https://evolvoratech.com/open-road/) that runs in the browser and takes you past our work.
+
+## Website and web app prices in Pakistan
+
+These are typical prices for working with a software company in Pakistan in 2026. Your own quote depends on the number of pages or screens, the types of user, and what has to be connected.
+
+Project
+
+Typical timeline
+
+Typical price (PKR)
+
+Business website or landing site
+
+3 to 6 weeks
+
+Rs 75,000 to 300,000
+
+Custom web application, first version
+
+8 to 14 weeks
+
+Rs 750,000 to 2.5 million
+
+SaaS product, first version (multi-tenant, billing)
+
+4 to 6 months
+
+Rs 2 to 6 million and up
+
+Maintenance and support retainer
+
+Monthly, ongoing
+
+Rs 50,000 to 250,000 a month
+
+Our [guide to software development cost in Pakistan](https://evolvoratech.com/guides/software-development-cost-pakistan/) explains what moves the price up or down, and the running costs to plan for.
+
+## How a project works
+
+1.  **Discover:** we learn your goals and your users, then send a written scope and price.
+2.  **Design:** you see wireframes and screens, and change them before anything is built.
+3.  **Build:** we work in short steps and show you a working demo along the way.
+4.  **Launch and support:** we put it online, watch it, and keep improving it.
+
+## Is Evolvora the right fit for you?
+
+We are a small team, founded in 2026. We suit small and mid-sized businesses, startups and schools that want to talk directly to the people who build their software. If you need hundreds of developers or an office you can visit, a larger firm is a better choice. Our [guide to software companies in Lahore](https://evolvoratech.com/guides/software-company-lahore/) lists several.
+
+## Web development: common questions
+
+A business website from a software company in Pakistan typically costs Rs 75,000 to 300,000 in 2026 and takes 3 to 6 weeks. A custom web application, with logins, roles and its own database, typically costs Rs 750,000 to 2.5 million and takes 8 to 14 weeks. A freelancer or a ready-made template costs less.
+
+No. We are a remote team based in Lahore and work with businesses across Pakistan and abroad. Calls, demos and support happen online, in English or Urdu.
+
+Yes. Evolvora Campus, our own product, takes school fee payments through JazzCash and EasyPaisa. You need a merchant account with the provider, and we connect it to your website or app.
+
+A website mainly shows information: your services, prices and contact details. A web application lets people do work in the browser, such as placing orders, tracking stock or managing students. Web applications take longer and cost more because every type of user needs their own screens and permissions.
+
+A short description of the problem, who will use the website or app, and anything it has to connect to, such as payments or WhatsApp. We ask the questions that are missing, then send a written scope and a price in rupees, usually within a week.
+
+## Tell us about your website or app
+
+We reply within one business day, in English or Urdu.
+
+[Start a project](https://evolvoratech.com/contact/) [contact@evolvoratech.com](mailto:contact@evolvoratech.com?subject=Web%20development%20project)

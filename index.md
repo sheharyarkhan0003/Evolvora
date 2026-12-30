@@ -136,7 +136,7 @@ Deployment, CI/CD, monitoring and infrastructure that keeps your software fast a
 
 [Explore our services](https://evolvoratech.com/services/)
 
-Comparing options? Read our [guide to software companies in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
+Need a website? See [web development in Lahore](https://evolvoratech.com/web-development-lahore/). Comparing options? Read our [guide to software companies in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
 
 How we work
 
@@ -256,7 +256,7 @@ We are a remote team based in Lahore, Pakistan. We work with clients online and 
 
 Businesses, startups and schools across Pakistan, in English and Urdu. Most projects are web or mobile applications that need local integrations such as JazzCash and EasyPaisa payments, or WhatsApp and SMS messaging.
 
-A first version of a custom web application typically costs Rs 1.5 to 5 million and takes 2 to 4 months; a business website costs Rs 150,000 to 600,000. We send a written scope and price in rupees after a short discovery call.
+A first version of a custom web application typically costs Rs 750,000 to 2.5 million and takes 2 to 4 months; a business website costs Rs 75,000 to 300,000. We send a written scope and price in rupees after a short discovery call.
 
 ## See Evolvora Campus with your own school
 

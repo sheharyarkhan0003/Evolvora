@@ -178,6 +178,12 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/web-development-lahore/index.html"
+  to = "/web-development-lahore/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

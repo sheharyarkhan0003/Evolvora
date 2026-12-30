@@ -10,9 +10,9 @@ Source: https://evolvoratech.com/guides/software-development-cost-pakistan/
 
 # Software development cost in Pakistan (2026)
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
 
-In 2026, **software development in Pakistan** typically costs Rs 150,000 to 600,000 for a business website, Rs 1.5 to 5 million for the first version of a custom web application, Rs 2 to 6 million for a mobile app on Android and iOS, and Rs 4 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
+In 2026, **software development in Pakistan** typically costs Rs 75,000 to 300,000 for a business website, Rs 750,000 to 2.5 million for the first version of a custom web application, Rs 1 to 3 million for a mobile app on Android and iOS, and Rs 2 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
 
 In short
 
@@ -45,43 +45,43 @@ Business website or landing site
 
 3 to 6 weeks
 
-Rs 150,000 to 600,000
+Rs 75,000 to 300,000
 
 UI/UX design sprint (research, wireframes, clickable prototype)
 
 2 to 4 weeks
 
-Rs 250,000 to 800,000
+Rs 125,000 to 400,000
 
 Custom web application, first version
 
 8 to 14 weeks
 
-Rs 1.5 to 5 million
+Rs 750,000 to 2.5 million
 
 Cross-platform mobile app (Android and iOS)
 
 10 to 16 weeks
 
-Rs 2 to 6 million
+Rs 1 to 3 million
 
 SaaS product, first version (multi-tenant, billing)
 
 4 to 6 months
 
-Rs 4 to 12 million and up
+Rs 2 to 6 million and up
 
 Cloud and DevOps setup or migration
 
 2 to 6 weeks
 
-Rs 250,000 to 1.2 million
+Rs 125,000 to 600,000
 
 Maintenance and support retainer
 
 Monthly, ongoing
 
-Rs 100,000 to 500,000 a month
+Rs 50,000 to 250,000 a month
 
 Quotes far below these ranges usually mean a template with your logo on it, a single freelancer, or a scope that leaves out testing, deployment and support. Quotes far above usually come from firms set up for large international clients.
 
@@ -152,9 +152,9 @@ FAQ
 
 ## Software development cost: common questions
 
-In 2026, a first version of a custom web application usually costs Rs 1.5 to 5 million, a cross-platform mobile app Rs 2 to 6 million, and a SaaS product Rs 4 to 12 million or more. A business website costs Rs 150,000 to 600,000. The figure depends mostly on the number of user roles, integrations and screens.
+In 2026, a first version of a custom web application usually costs Rs 750,000 to 2.5 million, a cross-platform mobile app Rs 1 to 3 million, and a SaaS product Rs 2 to 6 million or more. A business website costs Rs 75,000 to 300,000. The figure depends mostly on the number of user roles, integrations and screens.
 
-Budget roughly 15 to 20 percent of the build cost each year for maintenance, or a monthly retainer of about Rs 100,000 to 500,000 for ongoing fixes, updates and small features. Hosting, app store fees and SMS or WhatsApp messages are extra.
+Budget roughly 15 to 20 percent of the build cost each year for maintenance, or a monthly retainer of about Rs 50,000 to 250,000 for ongoing fixes, updates and small features. Hosting, app store fees and SMS or WhatsApp messages are extra.
 
 Usually, at the start. A company costs more because the price includes design, testing, project management and someone to call when the developer is unavailable. For anything your business depends on every day, that continuity is usually worth the difference.
 

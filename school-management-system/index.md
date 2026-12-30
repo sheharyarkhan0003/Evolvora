@@ -8,9 +8,9 @@ Source: https://evolvoratech.com/school-management-system/
 
 School Management System
 
-# A school management system that does it all
+# School management system for schools in Pakistan
 
-Evolvora Campus is a modern **school management system** that brings admissions, attendance, marks, fee collection, teacher payroll and parent communication into one simple platform so your whole school runs from a single screen.
+Evolvora Campus is a **school management system** made in Lahore for Pakistani schools. It covers admissions, attendance, marks, fee collection, teacher payroll and parent alerts on WhatsApp and SMS, and costs Rs 50 per active student per month with a free first month.
 
 [Book a free demo](https://evolvoratech.com/contact/)[Explore the platform](https://evolvoratech.com/products/evolvora-campus/)
 

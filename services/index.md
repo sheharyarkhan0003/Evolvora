@@ -1,6 +1,6 @@
-# Software Development Services | Evolvora Software House
+# Software & Web Development Services in Lahore | Evolvora
 
-> Evolvora's software services: custom software, web & mobile apps, SaaS product engineering, UI/UX design and cloud & DevOps, from idea to launch and beyond.
+> Software and web development services from Lahore: websites, web apps, mobile apps, custom software, SaaS products, UI/UX design and cloud, across Pakistan.
 
 Source: https://evolvoratech.com/services/
 
@@ -8,9 +8,9 @@ Source: https://evolvoratech.com/services/
 
 Services
 
-# Everything you need to build great software
+# Software and web development services in Lahore
 
-Whether you're starting from a blank page or scaling an existing product, we cover the whole journey: strategy, design, engineering and operations. Still comparing firms? See our [guide to choosing a software company in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
+We design, build and support websites, web apps, mobile apps and custom software for businesses across Pakistan. Need a website or web app? See [web development in Lahore](https://evolvoratech.com/web-development-lahore/) for prices and timelines. Still comparing firms? See our [guide to choosing a software company in Lahore](https://evolvoratech.com/guides/software-company-lahore/).
 
 ## Our software development services
 

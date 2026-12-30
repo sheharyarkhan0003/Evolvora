@@ -575,7 +575,7 @@ function footer() {
   <div class="footer-top">
     <div class="footer-brand">
       <a href="/" class="brand">${MARK}<span class="wm">EVOL<b>VORA</b></span></a>
-      <p>Evolvora Technologies is a Lahore software company. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, and builds custom software for clients. Evolvora Campus is not related to evolCampus.</p>
+      <p>Evolvora Technologies is a Lahore software company. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, and builds websites and custom software for clients. Evolvora Campus is not related to evolCampus.</p>
       <p class="footer-contact">Remote team based in ${ADDRESS_TEXT}<br><a href="${PHONE_TEL}">${PHONE_DISPLAY}</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p>
       <span class="footer-tagline">Building a smarter tomorrow</span>
       ${socialRow()}
@@ -583,6 +583,7 @@ function footer() {
     <div><p class="footer-h">Company</p><ul>
       <li><a href="/">Home</a></li>
       <li><a href="/services/">Services</a></li>
+      <li><a href="/web-development-lahore/">Web Development in Lahore</a></li>
       <li><a href="/products/">Products</a></li>
       <li><a href="/about/">About</a></li>
       <li><a href="/guides/">Guides</a></li>
@@ -644,7 +645,7 @@ function ctaBlock(h, p, ui) {
   <h2>${h}</h2><p>${p}</p>
   <div class="cta-actions">
     <a href="/contact/" class="btn btn-primary btn-lg">${ui ? ui.demo : "Book a free demo"}</a>
-    <a href="mailto:${EMAIL}?subject=Evolvora%20Campus%20Enquiry" class="btn btn-ghost btn-lg">${EMAIL}</a>
+    <a href="mailto:${EMAIL}?subject=${encodeURIComponent((ui && ui.subject) || "Evolvora Campus Enquiry")}" class="btn btn-ghost btn-lg">${EMAIL}</a>
   </div></div></div></section>`;
 }
 const PILLARS = `<div class="benefit-grid">
@@ -766,6 +767,7 @@ const PAGE_TOPICS = {
   "/":                                  { about:["softwareDev","sis"], mentions:["campus","silaai","prime","customSw","webApp","mobileApp","saas","ux","cloud","devops","eduSoftware","sis","marketplace"] },
   "/about/":                            { about:["softwareDev"], mentions:["campus","silaai","softwareInd","customSw","saas","marketplace"] },
   "/services/":                         { about:["softwareDev"], mentions:["customSw","webApp","mobileApp","saas","ux","cloud","devops","campus"] },
+  "/web-development-lahore/":           { about:["webApp","lahore"], mentions:["org","softwareDev","customSw","saas","ux","gateway","campus","prime","silaai"] },
   "/contact/":                          { about:[],              mentions:["campus","eduSoftware","sis"] },
   "/products/":                         { about:["softwareDev"], mentions:["campus","silaai","prime","eduSoftware","sis","edtech","lms","marketplace","mobileApp"] },
   "/products/prime-cell/":              { about:["erp","inventory"], mentions:["imei","wholesale","mobileApp","webApp","saas"] },
@@ -946,7 +948,7 @@ const orgLD = { "@context":"https://schema.org","@type":"Organization",
   "alternateName":["Evolvora","Evolvora Tech"],
   "legalName":"Evolvora Technologies",
   "url":SITE,
-  "description":"Evolvora Technologies is a software house that designs, builds and runs custom web, mobile and cloud software. Its own products are Evolvora Campus, an all-in-one school management system, and SilaaiMarkaz, a tailoring marketplace in Lahore.",
+  "description":"Evolvora Technologies is a software and web development company in Lahore, Pakistan. It builds websites, web apps, mobile apps and custom software for clients. Its own products are Evolvora Campus, a school management system, Prime Cell, an ERP for mobile phone importers, and SilaaiMarkaz, a tailoring marketplace in Lahore.",
   "disambiguatingDescription":"Evolvora Technologies is a software company in Lahore, Pakistan. It makes Evolvora Campus, a school management system for Pakistani schools, and SilaaiMarkaz, a tailoring marketplace.",
   "slogan":"Building a smarter tomorrow",
   /* Google requires the logo to be at least 112x112; this one is 512x512.
@@ -1303,7 +1305,7 @@ function homeAbout() {
     {q:"What does Evolvora Technologies do?",a:"Evolvora Technologies is a software company in Lahore. We design and build custom web applications, mobile apps and SaaS products, with UI/UX design and cloud and DevOps support, and we run our own products: Evolvora Campus, a school management system, and SilaaiMarkaz, a tailoring marketplace in Lahore."},
     {q:"Where is Evolvora based?",a:`We are a remote team based in Lahore, Pakistan. We work with clients online and meet in person in Lahore by appointment. Call ${PHONE_DISPLAY} or email ${EMAIL}.`},
     {q:"Who do you work with?",a:"Businesses, startups and schools across Pakistan, in English and Urdu. Most projects are web or mobile applications that need local integrations such as JazzCash and EasyPaisa payments, or WhatsApp and SMS messaging."},
-    {q:"How much does a software project cost?",a:"A first version of a custom web application typically costs Rs 1.5 to 5 million and takes 2 to 4 months; a business website costs Rs 150,000 to 600,000. We send a written scope and price in rupees after a short discovery call."},
+    {q:"How much does a software project cost?",a:"A first version of a custom web application typically costs Rs 750,000 to 2.5 million and takes 2 to 4 months; a business website costs Rs 75,000 to 300,000. We send a written scope and price in rupees after a short discovery call."},
   ]);
   return `<section class="section section-alt" id="about-evolvora"><div class="container">
   <div class="prose">
@@ -1437,7 +1439,7 @@ ${solutionsGrid()}
         </div>
         <div class="cards-scroll-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div>
       </div>
-      <div class="center services-scroll-cta"><a href="/services/" class="btn btn-primary">Explore our services ${svg("arrow")}</a><p class="guide-link">Comparing options? Read our <a href="/guides/software-company-lahore/">guide to software companies in Lahore</a>.</p></div>
+      <div class="center services-scroll-cta"><a href="/services/" class="btn btn-primary">Explore our services ${svg("arrow")}</a><p class="guide-link">Need a website? See <a href="/web-development-lahore/">web development in Lahore</a>. Comparing options? Read our <a href="/guides/software-company-lahore/">guide to software companies in Lahore</a>.</p></div>
     </div>
   </div>
 </section>
@@ -2021,13 +2023,13 @@ const CV_RETENTION = "6 months";
   pages.push({
     file:"services/index.html", active:"services", url:"/services/",
     pageType:"CollectionPage", pageMainEntity:SERVICE_ID,
-    title:"Software Development Services | Evolvora Software House",
-    desc:"Evolvora's software services: custom software, web & mobile apps, SaaS product engineering, UI/UX design and cloud & DevOps, from idea to launch and beyond.",
+    title:"Software & Web Development Services in Lahore | Evolvora",
+    desc:"Software and web development services from Lahore: websites, web apps, mobile apps, custom software, SaaS products, UI/UX design and cloud, across Pakistan.",
     jsonld:[cb.jsonld, { "@context":"https://schema.org","@type":"Service","@id":SERVICE_ID,"name":"Software development services","serviceType":"Software development","provider":{"@id":ORG_ID},"areaServed":"Worldwide","description":"Custom software, web and mobile app development, SaaS product engineering, UI/UX design and cloud & DevOps." }],
     body:`
 <section class="section" style="padding-top:52px;padding-bottom:20px"><div class="container">
   ${cb.html}
-  <div class="section-head reveal"><span class="kicker">Services</span><h1>Everything you need to build great software</h1><p>Whether you're starting from a blank page or scaling an existing product, we cover the whole journey: strategy, design, engineering and operations. Still comparing firms? See our <a href="/guides/software-company-lahore/">guide to choosing a software company in Lahore</a>.</p></div>
+  <div class="section-head reveal"><span class="kicker">Services</span><h1>Software and web development services in Lahore</h1><p>We design, build and support websites, web apps, mobile apps and custom software for businesses across Pakistan. Need a website or web app? See <a href="/web-development-lahore/">web development in Lahore</a> for prices and timelines. Still comparing firms? See our <a href="/guides/software-company-lahore/">guide to choosing a software company in Lahore</a>.</p></div>
 </div></section>
 
 <section class="section services-coverflow-section" style="padding-top:20px;padding-bottom:56px">
@@ -2095,7 +2097,8 @@ ${ctaBlock("Let's build something great","Tell us about your project and we'll g
   <div class="about-prose-float reveal">
     <span class="about-prose-border-light" aria-hidden="true"><span class="about-prose-light-dot"></span></span>
     <div class="prose">
-      <p>What sets us apart is that we build and run our own products too. Our flagship, <strong>Evolvora Campus</strong>, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, <strong><a href="${SILAAI_PATH}">SilaaiMarkaz</a></strong>, is a tailoring marketplace that connects customers in Lahore with local Darzis.</p>
+      <p>What sets us apart is that we build and run our own products too. Our flagship, <strong>Evolvora Campus</strong>, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, <strong><a href="${SILAAI_PATH}">SilaaiMarkaz</a></strong>, is a tailoring marketplace that connects customers in Lahore with local Darzis. Our third, <strong><a href="${PRIME_PATH}">Prime Cell</a></strong>, is an ERP for mobile phone importers and wholesalers.</p>
+      <p>For clients we build <a href="/web-development-lahore/">websites and web apps</a>, mobile apps and custom software.</p>
       <p>That product mindset shapes everything we do for clients: clean architecture, thoughtful design, honest timelines, and a commitment to stick around long after launch.</p>
       <p>Evolvora Technologies was founded by <strong>${FOUNDER}</strong> and works as a remote team based in ${ADDRESS_TEXT}. You can reach us on <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a> or at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
     </div>
@@ -2207,8 +2210,8 @@ pages.push(solutionPage({
   file:"school-management-system/index.html", url:"/school-management-system/", kw:"School Management System",
   title:"School Management System in Pakistan | Evolvora Campus",
   desc:"A complete school management system for Pakistani schools: attendance, marks, fee collection, teacher payroll and parent alerts on WhatsApp and SMS, in one platform.",
-  h1:"A school management system that <span class=\"grad-text\">does it all</span>",
-  intro:"Evolvora Campus is a modern <strong>school management system</strong> that brings admissions, attendance, marks, fee collection, teacher payroll and parent communication into one simple platform so your whole school runs from a single screen.",
+  h1:"School management system <span class=\"grad-text\">for schools in Pakistan</span>",
+  intro:`Evolvora Campus is a <strong>school management system</strong> made in Lahore for Pakistani schools. It covers admissions, attendance, marks, fee collection, teacher payroll and parent alerts on WhatsApp and SMS, and costs Rs ${PRICE_PKR} per active student per month with a free first month.`,
   whatH:"What is a school management system?",
   capsH:"Everything a school management system should cover",
   whyH:"Why schools move from registers and spreadsheets to Evolvora Campus",
@@ -2588,13 +2591,13 @@ const relatedGuides = (url) => `<section class="section section-alt"><div class=
    clients. These are our working estimates, not published prices: a real
    quote follows discovery. Edit here and the table and FAQ follow. */
 const ENGAGEMENT_BANDS = [
-  ["Business website or landing site","3 to 6 weeks","Rs 150,000 to 600,000"],
-  ["UI/UX design sprint (research, wireframes, clickable prototype)","2 to 4 weeks","Rs 250,000 to 800,000"],
-  ["Custom web application, first version","8 to 14 weeks","Rs 1.5 to 5 million"],
-  ["Cross-platform mobile app (Android and iOS)","10 to 16 weeks","Rs 2 to 6 million"],
-  ["SaaS product, first version (multi-tenant, billing)","4 to 6 months","Rs 4 to 12 million and up"],
-  ["Cloud and DevOps setup or migration","2 to 6 weeks","Rs 250,000 to 1.2 million"],
-  ["Maintenance and support retainer","Monthly, ongoing","Rs 100,000 to 500,000 a month"],
+  ["Business website or landing site","3 to 6 weeks","Rs 75,000 to 300,000"],
+  ["UI/UX design sprint (research, wireframes, clickable prototype)","2 to 4 weeks","Rs 125,000 to 400,000"],
+  ["Custom web application, first version","8 to 14 weeks","Rs 750,000 to 2.5 million"],
+  ["Cross-platform mobile app (Android and iOS)","10 to 16 weeks","Rs 1 to 3 million"],
+  ["SaaS product, first version (multi-tenant, billing)","4 to 6 months","Rs 2 to 6 million and up"],
+  ["Cloud and DevOps setup or migration","2 to 6 weeks","Rs 125,000 to 600,000"],
+  ["Maintenance and support retainer","Monthly, ongoing","Rs 50,000 to 250,000 a month"],
 ];
 
 /* Lahore software companies named in the guide: [name, website, known for, fit].
@@ -2624,7 +2627,7 @@ const TESTIMONIALS = [];
   const cb = crumb([["Home","/"],["Guides","/guides/"],["Choosing a software company in Lahore",g.url]]);
   const faq = faqBlock([
     {q:"What are the best-known software companies in Lahore?",a:"Well-known names include Systems Limited, the oldest, founded in Lahore in 1977; NetSol Technologies, which makes leasing and asset-finance software; Arbisoft and Devsinc, which build custom software and AI for international clients; Confiz, known for retail technology and Microsoft platforms; and Techlogix, known for ERP and digital banking. Smaller firms such as Evolvora Technologies focus on Pakistani businesses and schools and run their own products. The best fit depends on your project size and budget, not on a ranking."},
-    {q:"How much does it cost to hire a software company in Lahore?",a:"For Pakistani clients, a business website usually costs Rs 150,000 to 600,000, a first version of a custom web application Rs 1.5 to 5 million, and a cross-platform mobile app Rs 2 to 6 million. SaaS products start around Rs 4 million. Ongoing support is typically Rs 100,000 to 500,000 a month. A fixed quote should follow a paid or free discovery phase."},
+    {q:"How much does it cost to hire a software company in Lahore?",a:"For Pakistani clients, a business website usually costs Rs 75,000 to 300,000, a first version of a custom web application Rs 750,000 to 2.5 million, and a cross-platform mobile app Rs 1 to 3 million. SaaS products start around Rs 2 million. Ongoing support is typically Rs 50,000 to 250,000 a month. A fixed quote should follow a paid or free discovery phase."},
     {q:"How long does a custom software project take?",a:"A small website takes 3 to 6 weeks. A first version of a web or mobile application takes roughly 2 to 4 months, and a SaaS product 4 to 6 months. Discovery and design usually take the first 2 to 5 weeks, and the build then runs in one- or two-week sprints with a working demo at the end of each."},
     {q:"Should a school build custom software or buy a school management system?",a:`Most schools should buy. A ready school management system such as Evolvora Campus costs Rs ${PRICE_PKR} per active student per month, with a free first month, and is live in days. Custom development only makes sense when a school network has a workflow no product supports, and even then it is usually cheaper to extend an existing platform.`},
     {q:"Which payment gateways should a Pakistani software company know?",a:"At minimum JazzCash and EasyPaisa for mobile wallets, card payments through a local bank or acquirer, and bank transfers including Raast, the State Bank of Pakistan's instant payment system. Ask for a live project that takes real payments, not only a sandbox demo, and ask how they handle failed payments, refunds and reconciliation."},
@@ -2679,7 +2682,7 @@ const TESTIMONIALS = [];
       <li>For anything that takes money, insist on a <strong>live JazzCash, EasyPaisa or card integration</strong> you can try.</li>
       <li>Schools with several branches should test <strong>multi-campus</strong> handling: separate data per campus, one head-office view.</li>
       <li>Expect a discovery phase, weekly demos, code and hosting in <strong>your name</strong>, and support terms in writing.</li>
-      <li>A first version of a custom web app typically takes <strong>2 to 4 months</strong> and costs <strong>Rs 1.5 to 5 million</strong>.</li>
+      <li>A first version of a custom web app typically takes <strong>2 to 4 months</strong> and costs <strong>Rs 750,000 to 2.5 million</strong>.</li>
     </ul>
   </div>
   <nav class="toc" aria-label="Contents"><p class="takeaways-h">Contents</p><ol>${toc.map(([id,t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
@@ -2831,8 +2834,8 @@ ${relatedGuides(g.url)}
   const g = guideAt("/guides/software-development-cost-pakistan/");
   const cb = crumb([["Home","/"],["Guides","/guides/"],["Software development cost in Pakistan",g.url]]);
   const faq = faqBlock([
-    {q:"How much does custom software cost in Pakistan?",a:"In 2026, a first version of a custom web application usually costs Rs 1.5 to 5 million, a cross-platform mobile app Rs 2 to 6 million, and a SaaS product Rs 4 to 12 million or more. A business website costs Rs 150,000 to 600,000. The figure depends mostly on the number of user roles, integrations and screens."},
-    {q:"How much does maintenance cost after launch?",a:"Budget roughly 15 to 20 percent of the build cost each year for maintenance, or a monthly retainer of about Rs 100,000 to 500,000 for ongoing fixes, updates and small features. Hosting, app store fees and SMS or WhatsApp messages are extra."},
+    {q:"How much does custom software cost in Pakistan?",a:"In 2026, a first version of a custom web application usually costs Rs 750,000 to 2.5 million, a cross-platform mobile app Rs 1 to 3 million, and a SaaS product Rs 2 to 6 million or more. A business website costs Rs 75,000 to 300,000. The figure depends mostly on the number of user roles, integrations and screens."},
+    {q:"How much does maintenance cost after launch?",a:"Budget roughly 15 to 20 percent of the build cost each year for maintenance, or a monthly retainer of about Rs 50,000 to 250,000 for ongoing fixes, updates and small features. Hosting, app store fees and SMS or WhatsApp messages are extra."},
     {q:"Is a freelancer cheaper than a software company?",a:"Usually, at the start. A company costs more because the price includes design, testing, project management and someone to call when the developer is unavailable. For anything your business depends on every day, that continuity is usually worth the difference."},
     {q:"Should I choose a fixed price or pay by the hour?",a:"Fixed price suits a clearly scoped first version, agreed after a discovery phase. Time and materials suits ongoing work where priorities change. Many projects use both: a fixed price for version one, then a monthly retainer."},
   ]);
@@ -2860,7 +2863,7 @@ ${relatedGuides(g.url)}
   <span class="kicker">2026 price guide</span>
   <h1>Software development cost in Pakistan (2026)</h1>
   ${articleMeta(g)}
-  <p class="article-lead">In 2026, <strong>software development in Pakistan</strong> typically costs Rs 150,000 to 600,000 for a business website, Rs 1.5 to 5 million for the first version of a custom web application, Rs 2 to 6 million for a mobile app on Android and iOS, and Rs 4 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.</p>
+  <p class="article-lead">In 2026, <strong>software development in Pakistan</strong> typically costs Rs 75,000 to 300,000 for a business website, Rs 750,000 to 2.5 million for the first version of a custom web application, Rs 1 to 3 million for a mobile app on Android and iOS, and Rs 2 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.</p>
   <div class="takeaways">
     <p class="takeaways-h">In short</p>
     <ul>
@@ -3221,6 +3224,90 @@ ${ctaBlock("Planning a software project?","Tell us what you need and we'll reply
   });
 }
 
+/* ---- WEB DEVELOPMENT (service page) ----
+   The one page for "web development company / website developer in Lahore" and
+   the same searches for Pakistan. Keep it as one page: a copy per city with
+   only the name changed is what Google calls doorway pages. Prices come from
+   ENGAGEMENT_BANDS, so they always match the guides. */
+{
+  const url = "/web-development-lahore/";
+  const cb = crumb([["Home","/"],["Services","/services/"],["Web development in Lahore",url]]);
+  const band = (start) => { const b = ENGAGEMENT_BANDS.find(x => x[0].startsWith(start)); if (!b) throw new Error("No price band: " + start); return b; };
+  const site = band("Business website"), app = band("Custom web application");
+  const faq = faqBlock([
+    {q:"How much does a website cost in Pakistan?",a:"A business website from a software company in Pakistan typically costs " + site[2] + " in 2026 and takes " + site[1] + ". A custom web application, with logins, roles and its own database, typically costs " + app[2] + " and takes " + app[1] + ". A freelancer or a ready-made template costs less."},
+    {q:"Do you only work with clients in Lahore?",a:"No. We are a remote team based in Lahore and work with businesses across Pakistan and abroad. Calls, demos and support happen online, in English or Urdu."},
+    {q:"Can you add JazzCash and EasyPaisa payments to a website?",a:"Yes. Evolvora Campus, our own product, takes school fee payments through JazzCash and EasyPaisa. You need a merchant account with the provider, and we connect it to your website or app."},
+    {q:"What is the difference between a website and a web application?",a:"A website mainly shows information: your services, prices and contact details. A web application lets people do work in the browser, such as placing orders, tracking stock or managing students. Web applications take longer and cost more because every type of user needs their own screens and permissions."},
+    {q:"What do you need from me to give a price?",a:"A short description of the problem, who will use the website or app, and anything it has to connect to, such as payments or WhatsApp. We ask the questions that are missing, then send a written scope and a price in rupees, usually within a week."},
+  ]);
+  pages.push({
+    file:"web-development-lahore/index.html", active:"services", url,
+    pageMainEntity:SITE + url + "#service",
+    title:"Web Development Company in Lahore, Pakistan | Evolvora",
+    desc:"Evolvora builds business websites and custom web apps in Lahore for clients across Pakistan. See typical prices in rupees, timelines and products we run.",
+    jsonld:[cb.jsonld, faq.jsonld, { "@context":"https://schema.org","@type":"Service","@id":SITE + url + "#service",
+      "name":"Website and web application development","serviceType":"Web development","url":SITE + url,"provider":{"@id":ORG_ID},
+      "areaServed":[{ "@type":"City","name":"Lahore" },{ "@type":"Country","name":"Pakistan" }],
+      "description":"Business websites and custom web applications, designed, built and supported by a software company in Lahore, Pakistan." }],
+    body:`
+<section class="section" style="padding-top:48px;padding-bottom:40px"><div class="container">
+  ${cb.html}
+  <div class="hero-inner" style="gap:48px">
+    <div class="hero-copy reveal">
+      <h1>Web development company in Lahore, Pakistan</h1>
+      <p class="lead">Evolvora Technologies is a <strong>web development company in Lahore</strong>. We design, build and look after business websites and custom web applications for clients across Pakistan. A business website typically costs ${site[2]} and takes ${site[1]}.</p>
+      <div class="hero-cta"><a href="/contact/" class="btn btn-primary btn-lg">Start a project</a><a href="#work" class="btn btn-ghost btn-lg">See our work</a></div>
+    </div>
+    <div class="hero-shot reveal">${shot("prime-cell/prime-cell-dashboard.jpg","Prime Cell","Prime Cell, a web application built by Evolvora: profit for the last 30 days, what needs attention today, and where the money is",true)}</div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="container">
+  <div class="section-head reveal"><h2>What we build for the web</h2></div>
+  <div class="benefit-grid">
+    <article class="benefit reveal"><span class="benefit-ic ic-blue">${svg("globe")}</span><h3>Business websites</h3><p>Pages that explain what you do, load fast on a phone and make it easy to call or message you.</p></article>
+    <article class="benefit reveal"><span class="benefit-ic ic-cyan">${svg("monitor")}</span><h3>Web applications</h3><p>Dashboards, customer portals and internal tools built around the way your business already works.</p></article>
+    <article class="benefit reveal"><span class="benefit-ic ic-green">${svg("fee")}</span><h3>Online payments</h3><p>JazzCash and EasyPaisa connected to your website or app. Our <a href="/guides/jazzcash-easypaisa-integration/">integration guide</a> explains how it works.</p></article>
+    <article class="benefit reveal"><span class="benefit-ic ic-amber">${svg("layers")}</span><h3>SaaS products</h3><p>Software you sell to many customers, with separate data for each one, user roles and billing.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="work"><div class="container">
+  <div class="section-head reveal"><h2>Web products we built and run ourselves</h2><p>Look at how each one works and judge us by it.</p></div>
+  <div class="cards">
+    <a class="card reveal" href="${CAMPUS_PATH}"><span class="card-ic">${svg("cap")}</span><h3>Evolvora Campus</h3><p>A school management system with separate views for admins, teachers and parents, fee payments and WhatsApp alerts.</p><span class="card-link">See Evolvora Campus ${svg("arrow")}</span></a>
+    <a class="card reveal" href="${PRIME_PATH}"><span class="card-ic">${svg("mobile")}</span><h3>Prime Cell</h3><p>An ERP for phone importers: a barcode for every phone, its real cost, and the credit of every partner shop.</p><span class="card-link">See Prime Cell ${svg("arrow")}</span></a>
+    <a class="card reveal" href="${SILAAI_PATH}"><span class="card-ic">${svg("scissors")}</span><h3>SilaaiMarkaz</h3><p>A tailoring marketplace in Lahore, on the web and Android, in English and Urdu.</p><span class="card-link">See SilaaiMarkaz ${svg("arrow")}</span></a>
+  </div>
+  <p class="guide-link center" style="margin-top:28px">We also built a <a href="/open-road/">3D driving game</a> that runs in the browser and takes you past our work.</p>
+</div></section>
+
+<section class="section section-alt"><div class="container"><div class="prose article reveal">
+  <h2>Website and web app prices in Pakistan</h2>
+  <p>These are typical prices for working with a software company in Pakistan in 2026. Your own quote depends on the number of pages or screens, the types of user, and what has to be connected.</p>
+  <div class="table-wrap"><table class="price-table">
+    <thead><tr><th scope="col">Project</th><th scope="col">Typical timeline</th><th scope="col">Typical price (PKR)</th></tr></thead>
+    <tbody>${[site, app, band("SaaS product"), band("Maintenance")].map(([e,t,p]) => `<tr><th scope="row">${e}</th><td data-label="Timeline">${t}</td><td data-label="Price">${p}</td></tr>`).join("")}</tbody>
+  </table></div>
+  <p>Our <a href="/guides/software-development-cost-pakistan/">guide to software development cost in Pakistan</a> explains what moves the price up or down, and the running costs to plan for.</p>
+  <h2>How a project works</h2>
+  <ol>
+    <li><strong>Discover:</strong> we learn your goals and your users, then send a written scope and price.</li>
+    <li><strong>Design:</strong> you see wireframes and screens, and change them before anything is built.</li>
+    <li><strong>Build:</strong> we work in short steps and show you a working demo along the way.</li>
+    <li><strong>Launch and support:</strong> we put it online, watch it, and keep improving it.</li>
+  </ol>
+  <h2>Is Evolvora the right fit for you?</h2>
+  <p>We are a small team, founded in 2026. We suit small and mid-sized businesses, startups and schools that want to talk directly to the people who build their software. If you need hundreds of developers or an office you can visit, a larger firm is a better choice. Our <a href="/guides/software-company-lahore/">guide to software companies in Lahore</a> lists several.</p>
+</div></div></section>
+
+<section class="section"><div class="container"><div class="section-head reveal"><h2>Web development: common questions</h2></div>${faq.html}</div></section>
+
+${ctaBlock("Tell us about your website or app","We reply within one business day, in English or Urdu.",{ demo:"Start a project", subject:"Web development project" })}`
+  });
+}
+
 /* ---- attach page-level entities ----
    The generated page node supersedes the older standalone AboutPage /
    ContactPage / FAQPage blocks: those described the page without an @id, so the
@@ -3527,6 +3614,7 @@ Contact: ${EMAIL} · ${PHONE_DISPLAY} · ${ADDRESS_TEXT}. Founder: ${FOUNDER}.
 
 - [Home](${SITE}/)
 - [Software development services](${SITE}/services/)
+- [Web development in Lahore](${SITE}/web-development-lahore/): business websites and custom web applications for clients across Pakistan, with typical prices in rupees and timelines.
 - [Products](${SITE}/products/)
 - [SilaaiMarkaz](${SILAAI_URL})
 - [Prime Cell](${PRIME_URL}): ERP for mobile phone importers and wholesalers who buy phones in the US and Dubai and sell to partner shops in Pakistan, India and the region. A barcode and IMEI for every phone, landed cost and profit per phone, partner credit with limits and statements, a partner shop portal, shipments, repairs, cash register and reports, multi-currency, multi-tenant.
