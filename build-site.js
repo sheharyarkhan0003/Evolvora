@@ -162,6 +162,38 @@ const SITE_CSS = fs.readFileSync(path.join(ROOT, "assets/css/styles.css"), "utf8
   .replace(/\s*([{};])\s*/g, "$1")   // not ':' or ',' - a space there can be a descendant combinator
   .trim();
 
+/* Each page inlines only the rules it can use. A rule goes only when it needs a
+   class that is neither in the page's HTML nor anywhere in main.js, so classes
+   that scripts add (open, in, is-active, snackbar...) keep their styles. Write
+   class names whole in main.js: one glued together from parts is not seen. */
+const MAIN_JS_WORDS = new Set(fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8").match(/[\w-]+/g));
+const cssBlocks = (css) => { // top-level blocks: [selector or @rule, body]
+  const out = []; let depth = 0, start = 0, open = 0;
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === "{") { if (depth++ === 0) open = i; }
+    else if (css[i] === "}" && --depth === 0) { out.push([css.slice(start, open), css.slice(open + 1, i)]); start = i + 1; }
+  }
+  if (depth) throw new Error("styles.css: unbalanced braces");
+  return out;
+};
+const splitSelectors = (sel) => sel.split(/,(?![^(]*\))/);
+function cssFor(html) {
+  const used = new Set(MAIN_JS_WORDS);
+  for (const m of html.matchAll(/\sclass="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) used.add(c);
+  const canMatch = (sel) => /:(is|where|has)\(/.test(sel)
+    || (sel.replace(/:not\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").match(/\.[\w-]+/g) || []).every(c => used.has(c.slice(1)));
+  const trim = (css) => cssBlocks(css).map(([head, body]) => {
+    if (/^@(media|supports)/.test(head)) { const inner = trim(body); return inner && head + "{" + inner + "}"; }
+    if (head[0] === "@") return head + "{" + body + "}";
+    const keep = splitSelectors(head).filter(canMatch);
+    return keep.length ? keep.join(",") + "{" + body + "}" : "";
+  }).join("");
+  const css = trim(SITE_CSS);
+  // Animations that no remaining rule or inline style names.
+  const rest = css.replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*\}/g, "") + html;
+  return css.replace(/@keyframes ([\w-]+)\{(?:[^{}]*\{[^{}]*\})*\}/g, (all, name) => new RegExp("\\b" + name + "\\b").test(rest) ? all : "");
+}
+
 const NAV_MOBILE_CRITICAL =`<style>@media(max-width:1000px){.nav-links:not(.open){display:none!important}.nav-links.open{display:flex!important;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:99;flex-direction:column;background:var(--nav-mobile-bg);overflow-y:auto}.nav-toggle{display:grid!important}.nav-toggle .icon-menu{display:block!important}.nav-toggle:not(.open) .icon-close{display:none!important}.nav-toggle.open .icon-menu{display:none!important}.nav-toggle.open .icon-close{display:block!important}}</style>`;
 
 const NAV_TOGGLE = `<button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"><svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
@@ -526,9 +558,9 @@ ${hreflang}${url.endsWith("/") ? `<link rel="alternate" type="text/markdown" hre
 ${FONT_HEAD}
 ${THEME_INIT}
 ${NAV_MOBILE_CRITICAL}
-<style>${SITE_CSS}</style>
+<style>/*page-css*/</style>
 <script src="/assets/js/main.js?v=10" defer></script>
-${(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []).map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`).join("\n")}`;
+${(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []).map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}`;
 }
 
 /* ---------- header ---------- */
@@ -624,7 +656,7 @@ function doc(page) {
      the site header and footer stay in English, so they are marked as such. */
   const ur = page.lang === "ur";
   const en = (html) => ur ? html.replace(/^<(header|footer)\b/, '<$1 lang="en" dir="ltr"').replace('<nav class="nav-links"', '<nav lang="en" dir="ltr" class="nav-links"') : html;
-  return `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="${ur ? "ur" : "en"}">
 <head>
 ${head(page)}
@@ -637,6 +669,7 @@ ${page.body}
 ${en(footer())}
 </body>
 </html>`;
+  return html.replace("/*page-css*/", () => cssFor(html));
 }
 
 /* ---------- reusable blocks ---------- */
@@ -3542,7 +3575,7 @@ ${urls.map(u => `[[redirects]]
   } else {
     const openEnd = html.indexOf("-->", a) + 3;
     const block = "\n" + [campusPageLD, campusLD, websiteLD, orgLD]
-      .map(o => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n</script>`)
+      .map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`)
       .join("\n") + "\n";
     const next = html.slice(0, openEnd) + block + html.slice(b);
     if (next !== html) { fs.writeFileSync(p, next, "utf8"); console.log("Synced product page SoftwareApplication"); }
