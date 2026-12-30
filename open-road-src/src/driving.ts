@@ -14,7 +14,7 @@ export class Driving {
   x = 0; y = 0; z = 0; head = 0; vx = 0; vz = 0; vy = 0; yaw = 0; wheel = 0;
   pitch = 0; roll = 0; idx = 0; lat = 0; along = 0; side = 0; slip = 0; onRoad = true; air = false; braking = false; bump = 0; hit = 0;
   auto = true; cruise = 21; slowFor = -1; leftSide = true;
-  private rest = 0; private back = false; private time = 0;
+  private turnIn = 0; private turnV = 0; private rest = 0; private back = false; private time = 0;
 
   constructor(public world: World, public spec: Spec) {}
 
@@ -24,12 +24,18 @@ export class Driving {
   place(i: number, speed = 0) {
     const w = this.world; w.ensure(i + 200);
     this.head = w.th[i]; this.x = w.x[i] + Math.cos(this.head) * this.lane(); this.z = w.z[i] + Math.sin(this.head) * this.lane();
-    this.vx = Math.sin(this.head) * speed; this.vz = -Math.cos(this.head) * speed; this.vy = this.yaw = this.wheel = 0; this.idx = i;
+    this.vx = Math.sin(this.head) * speed; this.vz = -Math.cos(this.head) * speed; this.vy = this.yaw = this.wheel = this.turnIn = this.turnV = 0; this.idx = i;
     this.y = this.rest = w.ground(this.x, this.z, i); this.pitch = Math.atan((w.y[i + 1] - w.y[i]) / STEP); this.roll = 0; this.air = false;
   }
 
   private maxSteer(v: number, mu: number) {
     return Math.min(this.spec.turn, Math.atan(this.spec.base * mu * G * 1.08 / Math.max(v * v, 4)));
+  }
+
+  /* How far a person's steering goes. Less than the tyres can take, and never a
+     sudden spin at low speed, so a held key gives a calm, steady bend. */
+  private easySteer(v: number, mu: number) {
+    return Math.min(this.spec.turn, Math.atan(this.spec.base * Math.min(mu * G * 0.80 / Math.max(v * v, 4), 1.05 / Math.max(v, 1))));
   }
 
   /* The self-driving: aim at a point ahead in our lane, slow down before bends. */
@@ -62,8 +68,16 @@ export class Driving {
     this.braking = c.brake > 0.05 && !this.back;
 
     // Steering: quick at low speed, gentle at high speed.
-    const max = this.maxSteer(Math.abs(v), mu), want = c.steer * max, fast = Math.abs(want) < Math.abs(this.wheel) ? 7.5 : 4.2;
-    this.wheel += (want - this.wheel) * (1 - Math.exp(-dt * (this.auto ? 12 : fast)));
+    const av = Math.abs(v), max = this.auto || c.hand ? this.maxSteer(av, mu) : this.easySteer(av, mu);
+    if (this.auto) {
+      this.wheel += (c.steer * max - this.wheel) * (1 - Math.exp(-dt * 12));
+      this.turnIn = clamp(this.wheel / this.easySteer(av, mu), -1, 1); this.turnV = 0; // so taking over in a bend does not jerk
+    } else {
+      // A key is on or off. A soft spring turns that into a hand moving the wheel: it starts and ends gently.
+      const w = (Math.abs(c.steer) < Math.abs(this.turnIn) || c.steer * this.turnIn < 0 ? 10.5 : 7.5) - 2 * smooth(12, 45, av);
+      this.turnV += ((c.steer - this.turnIn) * w * w - 2 * w * this.turnV) * dt; this.turnIn += this.turnV * dt;
+      this.wheel += (this.turnIn * max - this.wheel) * (1 - Math.exp(-dt * 22));
+    }
 
     let a = 0;
     const drive = Math.min(sp.power * 0.55 * (c.boost ? BOOST : 1) / Math.max(Math.abs(v), 4), mu * G * (c.boost ? 0.85 : 0.62));

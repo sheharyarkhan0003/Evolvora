@@ -116,6 +116,8 @@ void Promise.race([Promise.all(['700 40px "Space Grotesk"', '600 40px Inter'].ma
 
 /* Go to a stop from the list. */
 guide.canDrive = true;
+// The list of stops starts open where it fits beside the game. On a phone it would cover the Drive button.
+if (matchMedia("(min-width: 900px)").matches) guide.toggleList(true, false);
 guide.onDrive = item => {
   if (!started) begin(true); world.ensure(Math.floor(drive.idx) + 4500);
   const l = world.stops.filter(s => s.item === item), s = l.find(x => x.i > drive.idx + 20) || l[l.length - 1]; if (!s) return;
@@ -126,7 +128,7 @@ let paused = false; guide.onOpen = o => { paused = o; keys.clear(); held.clear()
 async function rebuild(at = START) { shade.classList.remove("off"); await new Promise(r => setTimeout(r, 380)); makeWorld(at); }
 
 /* ---------- input ---------- */
-const keys = new Set<string>(), held = new Set<string>(); let look = 0, tilt = 0, lookIdle = 9, steerK = 0;
+const keys = new Set<string>(), held = new Set<string>(); let look = 0, tilt = 0, lookIdle = 9;
 const setAuto = (on: boolean, say = true) => { drive.auto = on; if (on) drive.cruise = Math.max(12, drive.speed || 20); sync(); if (say) toast(on ? "The car drives itself. Up and down change the speed." : "You are driving."); };
 const nextCam = () => { const l: Cam[] = ["chase", "far", "hood", "film"]; cam = l[(l.indexOf(cam) + 1) % 4]; snap = true; toast({ chase: "Camera: behind", far: "Camera: far behind", hood: "Camera: bonnet", film: "Camera: film" }[cam], 1400); };
 const setSound = (on: boolean) => { S.sound = on; sound.set(on); save(); sync(); };
@@ -154,8 +156,7 @@ ui.querySelectorAll<HTMLElement>("[data-t]").forEach(b => {
 let padWas: boolean[] = [], idle = -1, boosting = false;
 function controls(dt: number): Controls {
   const d = (...k: string[]) => k.some(x => keys.has(x)), raw = (d("arrowright", "d") || held.has("r") ? 1 : 0) - (d("arrowleft", "a") || held.has("l") ? 1 : 0);
-  steerK += clamp(raw - steerK, -dt * (raw ? 3.6 : 6), dt * (raw ? 3.6 : 6));
-  const c: Controls = { throttle: d("arrowup", "w") || held.has("g") ? 1 : 0, brake: d("arrowdown", "s") || held.has("b") ? 1 : 0, steer: steerK, hand: d(" "), boost: d("shift") || held.has("n") };
+  const c: Controls = { throttle: d("arrowup", "w") || held.has("g") ? 1 : 0, brake: d("arrowdown", "s") || held.has("b") ? 1 : 0, steer: raw, hand: d(" "), boost: d("shift") || held.has("n") };
   const p = navigator.getGamepads?.().find(x => x && x.mapping === "standard");
   if (p) {
     const ax = p.axes[0] || 0, s = Math.abs(ax) < 0.1 ? 0 : Math.sign(ax) * ((Math.abs(ax) - 0.1) / 0.9) ** 1.5; if (s) c.steer = s;
@@ -207,15 +208,15 @@ function begin(auto: boolean) {
 goBtn.onclick = () => begin(false); watchBtn.onclick = () => begin(true); sync();
 
 /* ---------- camera ---------- */
-const cp = new THREE.Vector3(), cl = new THREE.Vector3(), tp = new THREE.Vector3(), tl = new THREE.Vector3(), vel = new THREE.Vector3(); let camYaw = 0, film = new THREE.Vector3(), filmAt = -1, camY = 0;
+const cp = new THREE.Vector3(), cl = new THREE.Vector3(), tp = new THREE.Vector3(), tl = new THREE.Vector3(), vel = new THREE.Vector3(); let camYaw = 0, camTurn = 0, film = new THREE.Vector3(), filmAt = -1, camY = 0;
 const turnTo = (a: number, b: number, k: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 function placeCamera(dt: number) {
   const sp = car.spec, v = drive.speed; lookIdle += dt; if (lookIdle > 2.2 && drag === null) { const k = 1 - Math.exp(-dt * 2.4); look = turnTo(look, 0, k); tilt *= 1 - k; }
   let fov = 56 + clamp(v, 0, 60) * 0.26; const x = car.group.position.x, y = car.group.position.y, z = car.group.position.z;
   if (cam === "hood") {
-    const f = S.vehicle === "bus" ? 5.0 : 0.55, h = S.vehicle === "bus" ? 2.35 : S.vehicle === "wagon" ? 1.55 : 1.16, a = drive.head - look, q = Math.tan(drive.pitch);
-    camera.position.set(x + Math.sin(drive.head) * f, y + h + q * f + drive.bump, z - Math.cos(drive.head) * f); cl.set(camera.position.x + Math.sin(a) * 20, camera.position.y + q * 20 - 0.9 - tilt * 10, camera.position.z - Math.cos(a) * 20);
-    camera.up.set(0, 1, 0); camera.lookAt(cl); camera.rotateZ(-drive.roll * 0.8); snap = false; fov += 6;
+    const f = S.vehicle === "bus" ? 5.0 : 0.55, h = S.vehicle === "bus" ? 2.35 : S.vehicle === "wagon" ? 1.55 : 1.16, a = shown.head - look, q = Math.tan(shown.pitch);
+    camera.position.set(x + Math.sin(shown.head) * f, y + h + q * f + drive.bump, z - Math.cos(shown.head) * f); cl.set(camera.position.x + Math.sin(a) * 20, camera.position.y + q * 20 - 0.9 - tilt * 10, camera.position.z - Math.cos(a) * 20);
+    camera.up.set(0, 1, 0); camera.lookAt(cl); camera.rotateZ(-shown.roll * 0.8); snap = false; fov += 6;
   } else if (cam === "film") {
     // Stand by the road ahead and watch the car go past, then move on.
     const i = Math.floor(drive.idx);
@@ -223,17 +224,21 @@ function placeCamera(dt: number) {
     camera.position.copy(film); tl.set(x, y + 1.0, z); const dist = film.distanceTo(tl); camera.lookAt(tl); fov = clamp(1500 / Math.max(dist, 14), 26, 56);
   } else {
     const far = cam === "far" ? 1.75 : 1, travel = Math.abs(v) > 3 && v > 0 ? Math.atan2(drive.vx, -drive.vz) : drive.head;
-    camYaw = snap ? drive.head : turnTo(camYaw, turnTo(drive.head, travel, 0.35), 1 - Math.exp(-dt * 5)); camY = snap ? y : lerp(camY, y, 1 - Math.exp(-dt * 9));
-    const a = camYaw + look, d = sp.cam * far * (1 + clamp(v, 0, 60) * 0.0025), up = sp.camUp * (far > 1 ? 1.7 : 1) + tilt * d - Math.sin(drive.pitch) * d * 0.55;
+    // The camera follows on a soft spring, so it eases into a bend and out of it.
+    if (snap) { camYaw = shown.head; camTurn = 0; } else { const off = turnTo(0, camYaw - turnTo(shown.head, travel, 0.35), 1), w = 7.5, k = Math.exp(-w * dt), t = (camTurn + w * off) * dt; camYaw += (off + t) * k - off; camTurn = (camTurn - w * t) * k; } camY = snap ? y : lerp(camY, y, 1 - Math.exp(-dt * 9));
+    const a = camYaw + look, d = sp.cam * far * (1 + clamp(v, 0, 60) * 0.0025), up = sp.camUp * (far > 1 ? 1.7 : 1) + tilt * d - Math.sin(shown.pitch) * d * 0.55;
     tp.set(x - Math.sin(a) * d * Math.cos(tilt * 0.8), camY + up, z + Math.cos(a) * d * Math.cos(tilt * 0.8));
     const g = world.ground(tp.x, tp.z, drive.idx) + 0.7; if (tp.y < g) tp.y = g;
-    cp.copy(tp); camera.position.copy(cp); cl.set(x + Math.sin(a) * 5, camY + sp.camUp * 0.56 + Math.sin(drive.pitch) * 4, z - Math.cos(a) * 5); camera.lookAt(cl); snap = false;
+    cp.copy(tp); camera.position.copy(cp); cl.set(x + Math.sin(a) * 5, camY + sp.camUp * 0.56 + Math.sin(shown.pitch) * 4, z - Math.cos(a) * 5); camera.lookAt(cl); snap = false;
   }
   if (boosting && cam !== "film") fov += 9; if (camera.aspect < 0.8) fov += 14; if (Math.abs(camera.fov - fov) > 0.02) { camera.fov = lerp(camera.fov, fov, cam === "film" ? 1 : 1 - Math.exp(-dt * 3)); camera.updateProjectionMatrix(); }
 }
 
 /* ---------- the loop ---------- */
 let last = performance.now(), left = 0, hudT = 0, slow = 0, fine = 0, frames = 0, fps = 60; const euler = new THREE.Euler(0, 0, 0, "YXZ"); const H = 1 / 120;
+/* The physics runs in fixed small steps, which do not line up with the screen's frames.
+   Draw the car between the last two steps, or it shakes a little in every bend. */
+const pose = () => ({ x: drive.x, y: drive.y, z: drive.z, head: drive.head, pitch: drive.pitch, roll: drive.roll }); let prev = pose(), shown = pose();
 function step(dt: number, now: number) {
   U.uTime.value = (U.uTime.value + dt) % 36000; const snowing = S.season === "winter" && S.place !== "desert";
   if (S.moving && started) S.hour = (S.hour + dt / 50) % 24;
@@ -246,8 +251,9 @@ function step(dt: number, now: number) {
     if (idle >= 0 && (idle += dt) > 7) { idle = -1; if (!drive.auto) { setAuto(true, false); toast("The car drives itself until you steer."); } }
   }
   boosting = false;
-  if (!building && !paused) { const c = controls(dt); boosting = c.boost; left = Math.min(left + dt, 0.1); while (left >= H) { drive.step(H, c, sky.wet, U.uSnow.value > 0.5 ? 1 : 0); left -= H; } if (drive.lost) { toRoad(); toast("Back to the road."); } }
-  car.group.position.set(drive.x, drive.y, drive.z); euler.set(drive.pitch, -drive.head, -drive.roll); car.group.quaternion.setFromEuler(euler);
+  if (!building && !paused) { const c = controls(dt); boosting = c.boost; left = Math.min(left + dt, 0.1); while (left >= H) { prev = pose(); drive.step(H, c, sky.wet, U.uSnow.value > 0.5 ? 1 : 0); left -= H; } if (drive.lost) { toRoad(); toast("Back to the road."); } }
+  shown = pose(); if (!snap && Math.hypot(shown.x - prev.x, shown.z - prev.z) < 3) { const k = clamp(left / H, 0, 1); for (const n of Object.keys(shown) as (keyof typeof shown)[]) shown[n] = lerp(prev[n], shown[n], k); }
+  car.group.position.set(shown.x, shown.y, shown.z); euler.set(shown.pitch, -shown.head, -shown.roll); car.group.quaternion.setFromEuler(euler);
   car.update(building || paused ? 0 : dt, { speed: drive.speed, steer: drive.wheel, along: drive.along, side: drive.side, braking: drive.braking, night: Math.max(sky.night, S.weather === "fog" || S.weather === "rain" ? 0.35 : 0), bump: drive.bump });
   placeCamera(dt); vel.set(drive.vx, 0, drive.vz); sky.update(car.group.position, camera.position, vel, S.hour, S.weather, snowing); road.setNight(sky.night);
   land.update(camera.position.x, camera.position.z, building ? 40 : quality === "low" ? 3 : 4.5); road.update(Math.floor(drive.idx), Math.min(QUALITY[quality].view * 0.5, 2200), building ? 6 : 1); if (fonts) boards.update(drive.idx, sky.night, 420);

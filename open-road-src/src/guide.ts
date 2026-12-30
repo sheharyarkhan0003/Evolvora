@@ -31,7 +31,7 @@ export class Guide {
 
   get listOpen() { return this.list.classList.contains("on"); }
   get reading() { return this.sheet.open; }
-  toggleList(on = !this.listOpen) { if (on) this.drawList(); this.list.classList.toggle("on", on); if (on) this.list.querySelector<HTMLElement>("[data-shut]")!.focus(); else (document.activeElement as HTMLElement)?.blur?.(); }
+  toggleList(on = !this.listOpen, focus = true) { if (on) this.drawList(); this.list.classList.toggle("on", on); document.body.classList.toggle("list-open", on); if (on && focus) this.list.querySelector<HTMLElement>("[data-shut]")!.focus(); else if (on) return; else (document.activeElement as HTMLElement)?.blur?.(); }
 
   private drawList() {
     this.list.querySelector(".stops")!.innerHTML = `<p>${esc(company.intro)}</p>` + SECTIONS.map(([id, name]) => {
@@ -62,7 +62,8 @@ export class Guide {
       this.shown = id; this.card.hidden = !t;
       if (t) { this.card.style.setProperty("--accent", t.accent); this.card.innerHTML = `<p class="k">${esc(t.kicker)}</p><h2>${esc(t.title)}</h2><p>${esc(t.sub)}</p><button type="button" class="go">${t.section === "careers" ? "See the job" : t.section === "contact" ? "Get in touch" : "Read more"} <kbd>E</kbd></button>`; }
     }
-    return !!t && passed && this.mark(t);
+    if (!t || !passed || this.seen.has(t.id)) return false;
+    const all = this.mark(t); if (this.listOpen) this.drawList(); return all;
   }
   status(next: { title: string; metres: number } | null, miles: boolean) {
     const s = `<span>${this.seen.size} of ${topics.length} seen</span>` + (next ? `<b>${esc(next.title)}</b> <span>in ${miles ? `${Math.round(next.metres / 160.9) / 10} mi` : next.metres >= 950 ? `${(next.metres / 1000).toFixed(1)} km` : `${Math.max(10, Math.round(next.metres / 10) * 10)} m`}</span>` : "<b>All stops</b>");

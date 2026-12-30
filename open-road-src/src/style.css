@@ -74,3 +74,10 @@ kbd { font: 600 13px Inter, sans-serif; padding: 1px 6px; margin-left: 6px; bord
 @media (max-width: 640px) { .brand span { display: none; } .brand { padding: 0 6px; } .next { max-width: calc(100vw - 292px); min-width: 96px; font-size: 13px; padding: 4px 9px; overflow: hidden; } .next span:last-child:not(:first-child) { display: none; } .next b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lead { left: 12px; width: calc(100vw - 24px); } .bar { right: 12px; gap: 4px; } .bar button { width: 40px; } .card { padding: 12px 14px 14px; } .card h2 { font-size: 20px; } .shots { grid-template-columns: 1fr; } .shots img + img { display: none; } .more { margin-left: 0; } .start h1 { max-width: none; } }
 @media (max-height: 520px) { .card p:not(.k) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+/* The open list sits beside the game, so everything on the left moves over. */
+@media (min-width: 900px) {
+  .start, .lead, .speed, .toast { transition: opacity .4s, visibility .6s, transform .3s, padding .28s ease-out, left .28s ease-out; }
+  .list-open .start { padding-left: calc(430px + clamp(20px, 4vw, 56px)); } .list-open .start h1 { font-size: clamp(42px, 6vw, 98px); } .list-open [data-list] { display: none; }
+  .list-open .lead, .list-open .speed { left: 450px; } .list-open .toast { left: calc(50% + 215px); max-width: min(480px, calc(100vw - 480px)); }
+}
+@media (prefers-reduced-motion: reduce) { .start, .lead, .speed, .toast { transition: none; } }
