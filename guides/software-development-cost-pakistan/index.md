@@ -10,7 +10,7 @@ Source: https://evolvoratech.com/guides/software-development-cost-pakistan/
 
 # Software development cost in Pakistan (2026)
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 11 October 2026 · Updated 31 December 2026
 
 In 2026, **software development in Pakistan** typically costs Rs 75,000 to 300,000 for a business website, Rs 750,000 to 2.5 million for the first version of a custom web application, Rs 1 to 3 million for a mobile app on Android and iOS, and Rs 2 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
 
@@ -162,7 +162,7 @@ Fixed price suits a clearly scoped first version, agreed after a discovery phase
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 

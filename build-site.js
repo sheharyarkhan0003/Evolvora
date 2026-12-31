@@ -1004,7 +1004,7 @@ const orgLD = { "@context":"https://schema.org","@type":"Organization",
   "telephone":PHONE,
   "address":ADDRESS,
   "founder":{ "@type":"Person","@id":FOUNDER_ID,
-    "name":"Sheharyar Khan","jobTitle":"Founder",
+    "name":"Sheharyar Khan","jobTitle":["Founder","Director","President"],
     "worksFor":{ "@id":ORG_ID },
     "sameAs":["https://www.linkedin.com/in/sheharyar-khaan/"] },
   "foundingLocation":{ "@type":"Place","name":"Lahore, Pakistan",
@@ -2133,7 +2133,7 @@ ${ctaBlock("Let's build something great","Tell us about your project and we'll g
       <p>What sets us apart is that we build and run our own products too. Our flagship, <strong>Evolvora Campus</strong>, is a full school management system used to run real schools, so we know first-hand what it takes to design, launch and support software that people depend on every single day. Our second product, <strong><a href="${SILAAI_PATH}">SilaaiMarkaz</a></strong>, is a tailoring marketplace that connects customers in Lahore with local Darzis. Our third, <strong><a href="${PRIME_PATH}">Prime Cell</a></strong>, is an ERP for mobile phone importers and wholesalers.</p>
       <p>For clients we build <a href="/web-development-lahore/">websites and web apps</a>, mobile apps and custom software.</p>
       <p>That product mindset shapes everything we do for clients: clean architecture, thoughtful design, honest timelines, and a commitment to stick around long after launch.</p>
-      <p>Evolvora Technologies was founded by <strong>${FOUNDER}</strong> and works as a remote team based in ${ADDRESS_TEXT}. You can reach us on <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a> or at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+      <p>Evolvora Technologies was founded by <strong>${FOUNDER}</strong>, who is its Director and President, and works as a remote team based in ${ADDRESS_TEXT}. You can reach us on <a href="${PHONE_TEL}">${PHONE_DISPLAY}</a> or at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
     </div>
   </div>
 </div></section>
@@ -2592,11 +2592,11 @@ const guideAt = (url) => GUIDES.find(g => g.url === url);
 
 /* Shared article pieces, so every guide carries the same byline, dates,
    author box, call to action and Article schema. */
-const articleMeta = (g) => `<p class="article-meta">By <a href="/about/">${FOUNDER}</a>, founder of Evolvora Technologies · Published <time datetime="${g.published}">${longDate(g.published)}</time> · Updated <time class="updated" datetime="@@MODIFIED@@">@@MODIFIED_LONG@@</time></p>`;
+const articleMeta = (g) => `<p class="article-meta">By <a href="/about/">${FOUNDER}</a>, Founder, Director and President of Evolvora Technologies · Published <time datetime="${g.published}">${longDate(g.published)}</time> · Updated <time class="updated" datetime="@@MODIFIED@@">@@MODIFIED_LONG@@</time></p>`;
 const authorBox = () => `<section class="section"><div class="container"><div class="prose article">
   <aside class="author-box" aria-label="About the author">
     <p class="takeaways-h">About the author</p>
-    <p><strong>${FOUNDER}</strong> is the founder of <a href="/about/">Evolvora Technologies</a>, a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. <a href="https://www.linkedin.com/in/sheharyar-khaan/" target="_blank" rel="noopener">${FOUNDER} on LinkedIn</a>.</p>
+    <p><strong>${FOUNDER}</strong> is the founder, director and president of <a href="/about/">Evolvora Technologies</a>, a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. <a href="https://www.linkedin.com/in/sheharyar-khaan/" target="_blank" rel="noopener">${FOUNDER} on LinkedIn</a>.</p>
   </aside>
 </div></div></section>`;
 const articleCta = (h, p) => `<section class="cta"><div class="cta-glow"></div><div class="container"><div class="cta-inner reveal">
@@ -2706,7 +2706,7 @@ const TESTIMONIALS = [];
   ${cb.html}
   <span class="kicker">2026 list &amp; buyer's guide</span>
   <h1>Software companies in Lahore: a 2026 list and buyer's guide</h1>
-  <p class="article-meta">By <a href="/about/">${FOUNDER}</a>, founder of Evolvora Technologies · Published <time datetime="${g.published}">${longDate(g.published)}</time> · Updated <time class="updated" datetime="@@MODIFIED@@">@@MODIFIED_LONG@@</time></p>
+  <p class="article-meta">By <a href="/about/">${FOUNDER}</a>, Founder, Director and President of Evolvora Technologies · Published <time datetime="${g.published}">${longDate(g.published)}</time> · Updated <time class="updated" datetime="@@MODIFIED@@">@@MODIFIED_LONG@@</time></p>
   <p class="article-lead">Lahore has hundreds of software companies, from Systems Limited, founded here in 1977, to small teams that run their own products. The right <strong>software company in Lahore</strong> for you is one that has shipped and still runs real software for Pakistani users, can show you its payment and integration work live, quotes in rupees after a proper discovery phase, and will still be supporting you two years after launch. Below is a short list of well-known Lahore firms and what each is known for, then the checks to run before you sign with any of them.</p>
   <div class="takeaways">
     <p class="takeaways-h">In short</p>
@@ -3628,7 +3628,7 @@ fs.writeFileSync(path.join(ROOT, "llms.txt"), `# Evolvora Technologies
 
 > Evolvora Technologies is a software company in Lahore, Pakistan. It makes Evolvora Campus, a school management system for Pakistani schools, runs SilaaiMarkaz, a tailoring marketplace in Lahore, makes Prime Cell, an ERP for mobile phone importers and wholesalers, and builds custom web, mobile and cloud software for clients. Evolvora Campus is not related to evolCampus (Evolmind).
 
-Contact: ${EMAIL} · ${PHONE_DISPLAY} · ${ADDRESS_TEXT}. Founder: ${FOUNDER}.
+Contact: ${EMAIL} · ${PHONE_DISPLAY} · ${ADDRESS_TEXT}. Founder, Director and President: ${FOUNDER}.
 
 ## Evolvora Campus
 

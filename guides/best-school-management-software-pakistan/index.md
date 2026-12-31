@@ -10,7 +10,7 @@ Source: https://evolvoratech.com/guides/best-school-management-software-pakistan
 
 # How to choose the best school management software in Pakistan
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 16 November 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 16 November 2026 · Updated 31 December 2026
 
 The **best school management software in Pakistan** is the one that fits how Pakistani schools actually run: fees paid at the bank or through JazzCash and EasyPaisa, parents reached on WhatsApp and SMS, teachers paid every month, and a price in rupees that grows with your enrolment. This guide gives you a 10-point checklist, explains how pricing works, and lists the questions to ask in every demo, so you can compare any products side by side.
 
@@ -179,7 +179,7 @@ With an Excel import of students and staff, a school can usually start within a 
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 

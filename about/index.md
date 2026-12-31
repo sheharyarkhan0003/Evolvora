@@ -20,7 +20,7 @@ For clients we build [websites and web apps](https://evolvoratech.com/web-develo
 
 That product mindset shapes everything we do for clients: clean architecture, thoughtful design, honest timelines, and a commitment to stick around long after launch.
 
-Evolvora Technologies was founded by **Sheharyar Khan** and works as a remote team based in Lahore, Pakistan. You can reach us on [+92 314 0163628](tel:+923140163628) or at [contact@evolvoratech.com](mailto:contact@evolvoratech.com).
+Evolvora Technologies was founded by **Sheharyar Khan**, who is its Director and President, and works as a remote team based in Lahore, Pakistan. You can reach us on [+92 314 0163628](tel:+923140163628) or at [contact@evolvoratech.com](mailto:contact@evolvoratech.com).
 
 What we value
 

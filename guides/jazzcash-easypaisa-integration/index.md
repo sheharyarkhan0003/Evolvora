@@ -10,7 +10,7 @@ Payments guide
 
 # JazzCash and EasyPaisa integration: a guide for businesses
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 11 October 2026 · Updated 31 December 2026
 
 To accept **JazzCash and EasyPaisa** payments, you open a merchant account with each provider, or one account with an aggregator that covers both, then connect your website or app to their payment API. The part that decides whether it works in real life is on your side: confirming every payment on your own server and reconciling it against your orders each day.
 
@@ -139,7 +139,7 @@ Usually because the provider's confirmation never reached your server, or arrive
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 

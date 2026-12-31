@@ -1330,7 +1330,7 @@ For clients we build [websites and web apps](https://evolvoratech.com/web-develo
 
 That product mindset shapes everything we do for clients: clean architecture, thoughtful design, honest timelines, and a commitment to stick around long after launch.
 
-Evolvora Technologies was founded by **Sheharyar Khan** and works as a remote team based in Lahore, Pakistan. You can reach us on [+92 314 0163628](tel:+923140163628) or at [contact@evolvoratech.com](mailto:contact@evolvoratech.com).
+Evolvora Technologies was founded by **Sheharyar Khan**, who is its Director and President, and works as a remote team based in Lahore, Pakistan. You can reach us on [+92 314 0163628](tel:+923140163628) or at [contact@evolvoratech.com](mailto:contact@evolvoratech.com).
 
 What we value
 
@@ -2248,7 +2248,7 @@ Source: https://evolvoratech.com/guides/software-company-lahore/
 
 # Software companies in Lahore: a 2026 list and buyer's guide
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 11 October 2026 · Updated 31 December 2026
 
 Lahore has hundreds of software companies, from Systems Limited, founded here in 1977, to small teams that run their own products. The right **software company in Lahore** for you is one that has shipped and still runs real software for Pakistani users, can show you its payment and integration work live, quotes in rupees after a proper discovery phase, and will still be supporting you two years after launch. Below is a short list of well-known Lahore firms and what each is known for, then the checks to run before you sign with any of them.
 
@@ -2550,7 +2550,7 @@ Yes. Evolvora Technologies is a software company based in Lahore that works as a
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 
@@ -2590,7 +2590,7 @@ Source: https://evolvoratech.com/guides/software-development-cost-pakistan/
 
 # Software development cost in Pakistan (2026)
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 December 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 11 October 2026 · Updated 31 December 2026
 
 In 2026, **software development in Pakistan** typically costs Rs 75,000 to 300,000 for a business website, Rs 750,000 to 2.5 million for the first version of a custom web application, Rs 1 to 3 million for a mobile app on Android and iOS, and Rs 2 million or more for a SaaS product. The biggest price drivers are the number of user roles, the integrations and who maintains the software afterwards.
 
@@ -2742,7 +2742,7 @@ Fixed price suits a clearly scoped first version, agreed after a discovery phase
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 
@@ -2782,7 +2782,7 @@ Payments guide
 
 # JazzCash and EasyPaisa integration: a guide for businesses
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 11 October 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 11 October 2026 · Updated 31 December 2026
 
 To accept **JazzCash and EasyPaisa** payments, you open a merchant account with each provider, or one account with an aggregator that covers both, then connect your website or app to their payment API. The part that decides whether it works in real life is on your side: confirming every payment on your own server and reconciling it against your orders each day.
 
@@ -2911,7 +2911,7 @@ Usually because the provider's confirmation never reached your server, or arrive
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 
@@ -2951,7 +2951,7 @@ Source: https://evolvoratech.com/guides/best-school-management-software-pakistan
 
 # How to choose the best school management software in Pakistan
 
-By [Sheharyar Khan](https://evolvoratech.com/about/), founder of Evolvora Technologies · Published 16 November 2026 · Updated 30 November 2026
+By [Sheharyar Khan](https://evolvoratech.com/about/), Founder, Director and President of Evolvora Technologies · Published 16 November 2026 · Updated 31 December 2026
 
 The **best school management software in Pakistan** is the one that fits how Pakistani schools actually run: fees paid at the bank or through JazzCash and EasyPaisa, parents reached on WhatsApp and SMS, teachers paid every month, and a price in rupees that grows with your enrolment. This guide gives you a 10-point checklist, explains how pricing works, and lists the questions to ask in every demo, so you can compare any products side by side.
 
@@ -3120,7 +3120,7 @@ With an Excel import of students and staff, a school can usually start within a 
 
 About the author
 
-**Sheharyar Khan** is the founder of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
+**Sheharyar Khan** is the founder, director and president of [Evolvora Technologies](https://evolvoratech.com/about/), a software company in Lahore, and leads the team that builds and runs Evolvora Campus and SilaaiMarkaz, and the custom software projects Evolvora delivers for clients. [Sheharyar Khan on LinkedIn](https://www.linkedin.com/in/sheharyar-khaan/).
 
 Related guides
 
